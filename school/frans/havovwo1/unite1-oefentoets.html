@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oefentoets Frans: Unité 1</title>
+<style>
+:root{
+  --bg:#f4f6fb; --card:#ffffff; --text:#1c2333; --muted:#5b6478; --border:#d6dbe8;
+  --accent:#2b5fd9; --accent-text:#ffffff; --ok:#1b7f3b; --ok-bg:#e5f6ea;
+  --bad:#b3261e; --bad-bg:#fdeceb; --input-bg:#ffffff; --shadow:0 1px 3px rgba(20,30,60,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141f; --card:#1a2030; --text:#e8ecf6; --muted:#9aa4bd; --border:#2e3750;
+    --accent:#6c93ff; --accent-text:#0b1020; --ok:#6fd58c; --ok-bg:#16301f;
+    --bad:#ff8a80; --bad-bg:#3a1c1a; --input-bg:#121828; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141f; --card:#1a2030; --text:#e8ecf6; --muted:#9aa4bd; --border:#2e3750;
+  --accent:#6c93ff; --accent-text:#0b1020; --ok:#6fd58c; --ok-bg:#16301f;
+  --bad:#ff8a80; --bad-bg:#3a1c1a; --input-bg:#121828; --shadow:none;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:16px}
+header{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;margin-bottom:8px}
+h1{font-size:1.5rem;margin:.2em 0}
+.sub{color:var(--muted);margin:0 0 12px}
+.intro{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 16px;box-shadow:var(--shadow);margin-bottom:16px;font-size:.95rem}
+.intro ul{margin:.3em 0 0;padding-left:1.2em}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);min-height:48px;padding:10px 18px}
+button.primary{background:var(--accent);color:var(--accent-text);border-color:var(--accent);font-weight:600}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.q{background:var(--card);border:2px solid var(--border);border-radius:14px;padding:14px 16px;margin:14px 0;box-shadow:var(--shadow)}
+.q.ok{border-color:var(--ok);background:var(--ok-bg)}
+.q.bad{border-color:var(--bad);background:var(--bad-bg)}
+.qhead{display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.num{background:var(--accent);color:var(--accent-text);border-radius:50%;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+.tag{font-size:.78rem;color:var(--muted);border:1px solid var(--border);border-radius:99px;padding:1px 10px}
+.qtext{margin:.3em 0 .6em;font-weight:600}
+.opt{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;margin:6px 0;border:1px solid var(--border);border-radius:10px;cursor:pointer;background:var(--input-bg)}
+.opt input{width:22px;height:22px;flex:none;accent-color:var(--accent)}
+.opt:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+input[type=text]{width:100%;min-height:48px;font:inherit;font-size:18px;padding:8px 12px;border-radius:10px;border:1px solid var(--border);background:var(--input-bg);color:var(--text)}
+.fb{margin-top:8px;font-weight:600}
+.fb .ex{display:block;font-weight:400;color:var(--muted);margin-top:2px}
+.q.ok .fb .v{color:var(--ok)}
+.q.bad .fb .v{color:var(--bad)}
+.accents{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.accents button{min-height:44px;min-width:44px;padding:4px 10px;font-size:1.05rem}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.actions .primary{flex:1 1 180px}
+.actions button{flex:1 1 140px}
+#result{display:none;background:var(--card);border:2px solid var(--accent);border-radius:14px;padding:14px 16px;margin:10px 0;font-size:1.1rem}
+#result strong{font-size:1.5rem}
+.bar{height:12px;background:var(--border);border-radius:8px;overflow:hidden;margin-top:8px}
+.bar>i{display:block;height:100%;background:var(--accent);width:0}
+footer{color:var(--muted);font-size:.85rem;text-align:center;margin:24px 0}
+@media (max-width:480px){body{font-size:16px}.wrap{padding:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>Oefentoets Frans: Unité 1</h1>
+    <p class="sub">Dex, HAVO/VWO 1 &middot; Apprendre 1-10</p>
+  </div>
+  <button id="themeBtn" type="button" aria-label="Wissel tussen licht en donker">Donker</button>
+</header>
+
+<div class="intro">
+  <strong>Zo werkt het</strong>
+  <ul>
+    <li>Beantwoord alle 10 vragen en klik onderaan op <b>Controleer</b>.</li>
+    <li>Bij invulvragen maakt het niet uit of je hoofdletters, accenten of een apostrof gebruikt (j'habite of jhabite is allebei goed).</li>
+    <li>Een onbeantwoorde vraag telt als fout.</li>
+    <li>Met <b>Nieuwe vragen</b> krijg je een andere selectie uit een grote pool.</li>
+  </ul>
+</div>
+
+<div class="accents" id="accents" aria-label="Tekens invoegen"></div>
+
+<form id="quiz" autocomplete="off" onsubmit="return false"></form>
+
+<div id="result" role="status" aria-live="polite"></div>
+
+<div class="actions">
+  <button id="checkBtn" class="primary" type="button">Controleer</button>
+  <button id="resetBtn" type="button">Opnieuw</button>
+  <button id="newBtn" type="button">Nieuwe vragen</button>
+</div>
+
+<footer>Oefentoets voor Dex &middot; Unité 1 &middot; <span id="poolInfo"></span></footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- Thema ---------- */
+var root=document.documentElement, themeBtn=document.getElementById("themeBtn");
+function currentTheme(){
+  var t=root.getAttribute("data-theme");
+  if(t) return t;
+  return window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+}
+function paintThemeBtn(){ themeBtn.textContent=currentTheme()==="dark"?"Licht":"Donker"; }
+try{ var saved=localStorage.getItem("frans-theme"); if(saved==="light"||saved==="dark") root.setAttribute("data-theme",saved); }catch(e){}
+paintThemeBtn();
+themeBtn.addEventListener("click",function(){
+  var next=currentTheme()==="dark"?"light":"dark";
+  root.setAttribute("data-theme",next);
+  try{ localStorage.setItem("frans-theme",next); }catch(e){}
+  paintThemeBtn();
+});
+
+/* ---------- Normalisatie ---------- */
+function norm(s){
+  return String(s==null?"":s).toLowerCase()
+    .normalize("NFD").replace(/[̀-ͯ]/g,"")
+    .replace(/œ/g,"oe").replace(/æ/g,"ae")
+    .replace(/['’‘ʼ`´]/g,"")
+    .replace(/[-–—]/g," ")
+    .replace(/[.,!?;:"«»()\/]/g," ")
+    .replace(/\s+/g," ").trim();
+}
+
+/* ---------- Vraagpool ----------
+   M(grp,kind,vraag,[juist,fout,fout,fout],uitleg)  meerkeuze (juiste antwoord staat eerst, wordt geschud)
+   O(grp,kind,vraag,[toegestane antwoorden],uitleg) open
+   C(grp,kind,vraag,testfunctie,voorbeeld,uitleg)   open, eigen zin
+   kind: v = woordjes, g = grammatica/zinnen/toepassen */
+var POOL=[];
+function M(grp,kind,q,opts,ex){POOL.push({t:"m",grp:grp,kind:kind,q:q,opts:opts,ex:ex});}
+function O(grp,kind,q,ans,ex){POOL.push({t:"o",grp:grp,kind:kind,q:q,ans:ans,ex:ex});}
+function C(grp,kind,q,test,example,ex){POOL.push({t:"o",grp:grp,kind:kind,q:q,test:test,ans:[example],ex:ex});}
+
+/* === Woordjes (Apprendre 1, 2, 4, 6, 8, 10): [Nederlands, Frans, extra goede antwoorden] === */
+var VOC=[
+ /* Apprendre 1 */
+ ["dag (goedendag)","bonjour"],["hoi","salut"],["tot ziens","au revoir"],["hoe gaat het?","ça va ?",["ça va"]],
+ ["bedankt","merci"],["ja","oui"],["nee","non"],["de jongen","le garçon"],["het meisje","la fille"],
+ ["ik heet","je m'appelle"],["ik woon","j'habite"],["hier is / hier zijn","voici"],["daar is / daar zijn","voilà"],
+ ["meneer","monsieur"],["mevrouw","madame"],["er is / er zijn","il y a"],["het is / dat is","c'est"],
+ ["Frans (m)","français"],["Nederlands (v)","néerlandaise"],["waar?","où ?",["où"]],
+ /* Apprendre 2 */
+ ["de vriend","l'ami"],["de wijk","le quartier"],["de school","l'école"],["de middelbare school","le collège"],
+ ["de klas","la classe"],["het land","le pays"],["Frankrijk","la France"],["de stad","la ville"],["de straat","la rue"],
+ ["groot","grand"],["mooi","joli"],["ook","aussi"],["en jij?","et toi ?",["et toi"]],
+ /* Apprendre 4 */
+ ["voorstellen","présenter"],["tot later","à plus"],["leuk (chouette)","chouette"],["wie?","qui ?",["qui"]],
+ ["nieuw (m)","nouveau"],["daar, daarginds","là-bas"],["kijk!","regarde !",["regarde"]],["het gaat goed","ça va bien"],
+ ["de voornaam","le prénom"],["hoe?","comment ?",["comment"]],
+ /* Apprendre 6 */
+ ["in de brugklas","en sixième"],["in","dans"],["aardig","sympa"],["ik stel je voor","je te présente"],
+ ["heel erg","très"],["goed","bien"],["de minuut","la minute"],["nu","maintenant"],["het appartement","l'appartement"],
+ ["het huis","la maison"],["ver","loin"],["de tuin","le jardin"],["het zwembad","la piscine"],["en","et"],
+ ["maar","mais"],["met","avec"],["hij heet","il s'appelle"],
+ /* Apprendre 8 */
+ ["de zee","la mer"],["geweldig","super"],["klein","petit"],["van","de"],["dezelfde","le/la même",["le même","la même"]],
+ ["tevreden","content"],["of","ou"],["sportief","sportif"],["de bus","le bus"],["de achternaam","le nom de famille"],
+ ["de leeftijd","l'âge"],["het adres","l'adresse"],["de nationaliteit","la nationalité"],["de hobby","le hobby"],
+ ["dichtbij","près de"],["tennis","le tennis"],["dan, dus","alors"],
+ /* Apprendre 10 */
+ ["Bekijk de film.","Regarde le film."],["Lees de tekst.","Lis le texte."],["Luister naar de dialoog.","Écoute le dialogue."],
+ ["Schrijf een e-mail.","Écris un e-mail.",["Écris un email","Écris un mail"]],["Beantwoord de vragen.","Réponds aux questions."],
+ ["Vul de zinnen aan.","Complète les phrases."],["Combineer de plaatjes.","Combine les images."],["Werk samen.","Travaillez à deux."]
+];
+function isNoun(fr){return /^(le|la|l'|les) /.test(fr)||/^l'/.test(fr);}
+function isSentence(nl){return /\.$/.test(nl);}
+/* woorden die (bijna) hetzelfde betekenen mogen niet samen als antwoordopties voorkomen */
+var CONFLICT=[["joli","chouette","super"],["bien","ça va bien","ça va ?","très"],["bonjour","salut","au revoir"],
+              ["dans","en sixième"],["sympa","chouette","content"],["grand","petit"]];
+function conflicts(a,b){
+  return CONFLICT.some(function(g){return g.indexOf(a)>=0&&g.indexOf(b)>=0;});
+}
+function pickOthers(i,n){
+  var me=VOC[i], cls=function(v){return isSentence(v[0])?"s":(isNoun(v[1])?"n":"w");};
+  var pool=VOC.filter(function(v,k){return k!==i&&cls(v)===cls(me)&&v[0]!==me[0]&&v[1]!==me[1]&&!conflicts(me[1],v[1]);});
+  var out=[],used={};
+  while(out.length<n&&pool.length){
+    var k=Math.floor(Math.random()*pool.length), v=pool.splice(k,1)[0];
+    if(used[v[1]]) continue; used[v[1]]=1; out.push(v);
+  }
+  return out;
+}
+VOC.forEach(function(v,i){
+  var nl=v[0], fr=v[1], alts=v[2]||[fr];
+  var hint=isNoun(fr)?" (met lidwoord)":"";
+  var ex=fr+" = "+nl+".";
+  /* meerkeuze: afwisselend NL->FR en FR->NL; de opties worden bij het opbouwen van de toets gekozen */
+  POOL.push({t:"m",grp:"v:"+fr,kind:"v",vocab:i,dir:(i%2===0?"nlfr":"frnl"),ex:ex});
+  O("v:"+fr,"v","Vertaal in het Frans"+hint+": "+nl,alts,ex);
+});
+
+/* === Grammatica en zinnen: meerkeuze === */
+/* Apprendre 3: être */
+M("etreA","g","Welke vorm van être hoort bij 'nous'?",["sommes","êtes","sont","est"],"nous sommes = wij zijn. Vous êtes, ils/elles sont, il/elle/on est.");
+M("etreB","g","Vul in: Mes amis ___ très sympa.",["sont","est","êtes","sommes"],"Mes amis = ils/elles, dus sont (être). 'Est' hoort bij il/elle/on.");
+M("etreC","g","Vul in: Vous ___ néerlandais ?",["êtes","es","sommes","est"],"vous êtes = u bent / jullie zijn.");
+M("etreD","g","Vul in: Tu ___ en sixième ?",["es","est","suis","êtes"],"tu es = jij bent. Je suis = ik ben.");
+M("etreE","g","Welke zin is NIET goed voor 'Wij zijn vrienden'?",["Nous est amis.","Nous sommes amis.","On est amis.","Nous sommes des amis."],"Bij nous hoort sommes, nooit est. Met on gebruik je wel est: on est amis.");
+M("etreF","g","Hoe kun je 'Wij zijn in Parijs' op twee manieren zeggen?",["Nous sommes à Paris / On est à Paris","Nous êtes à Paris / On est à Paris","Nous sommes à Paris / On sont à Paris","Vous sommes à Paris / On est à Paris"],"Nous sommes of on est (on = wij, met de vorm van il/elle: est).");
+M("etreG","g","Hoe zeg je 'Dat is een dorp'?",["C'est un village.","Il est un village.","Est un village.","Ça sont un village."],"'Het is / dat is' bij een zelfstandig naamwoord met lidwoord = c'est.");
+M("etreH","g","Waarom kies je 'ils' en niet 'elles' bij 'Marie et Paul sont amis'?",["Omdat een gemengd gezelschap altijd ils is.","Omdat Marie een meisje is.","Omdat 'amis' op -s eindigt.","Omdat elles alleen bij dingen gebruikt wordt."],"Ils = jongens of een gemengd groepje. Elles = alleen vrouwen/meisjes (of vrouwelijke dingen).");
+M("etreI","g","Welk voornaamwoord past bij 'Lisa et Anne'?",["elles","ils","elle","il"],"Twee meisjes: elles (alleen vrouwen, meervoud).");
+M("etreJ","g","Hoe zeg je 'Ik ben Nederlands' als jij een meisje bent?",["Je suis néerlandaise.","Je suis néerlandais.","J'ai néerlandaise.","Je es néerlandaise."],"Être bij 'ik': je suis. Een meisje voegt een -e toe: néerlandaise.");
+/* Apprendre 5: lidwoorden */
+M("artA","g","Hoe zeg je 'de school'?",["l'école","la école","le école","les école"],"Voor een klinker of stomme h wordt le/la: l'. Dus l'école.");
+M("artB","g","Waarom is het 'le collège' en niet 'l'collège'?",["Omdat 'collège' met een medeklinker begint, dus le blijft staan.","Omdat collège vrouwelijk is.","Omdat collège meervoud is.","Omdat l' alleen bij vrouwelijke woorden past."],"L' gebruik je alleen voor een klinker of stomme h (l'ami, l'école).");
+M("artC","g","Hoe zeg je 'de vriend'?",["l'ami","le ami","la ami","un ami"],"Klinker: l'ami (l' kan zowel mannelijk als vrouwelijk zijn: l'ami / l'amie).");
+M("artD","g","Welk lidwoord vult de zin aan? J'habite dans ___ maison.",["une","un","des","le"],"Maison is vrouwelijk en het gaat om 'een huis', dus onbepaald: une maison.");
+M("artE","g","Welk lidwoord vult de zin aan? J'habite dans ___ appartement.",["un","une","la","des"],"Appartement is mannelijk: un appartement.");
+M("artF","g","Wat is het meervoud van 'un garçon'?",["des garçons","un garçons","les garçon","des garçon"],"Un/une wordt des in het meervoud (en het zelfstandig naamwoord krijgt -s).");
+M("artG","g","Wat is het verschil tussen 'le' en 'un'?",["Le is bepaald (de/het), un is onbepaald (een).","Le is meervoud, un is enkelvoud.","Le is vrouwelijk, un is mannelijk.","Er is geen verschil."],"Le/la/les = de/het (bepaald). Un/une/des = een (onbepaald).");
+M("artH","g","Welk woord is vrouwelijk?",["la ville","le quartier","le pays","le jardin"],"La ville (de stad) is vrouwelijk. Quartier, pays en jardin zijn mannelijk.");
+M("artI","g","Hoe zeg je 'de hobby's' (meer dan één)?",["les hobbys","le hobbys","des hobby","la hobbys"],"Meervoud bepaald: les + naamwoord met -s: les hobbys.");
+M("pronA","g","Le camping est joli. Welk voornaamwoord vervangt 'le camping'?",["il","elle","ils","elles"],"Le camping is mannelijk enkelvoud: il est joli.");
+M("pronB","g","Les chambres sont jolies. Welk voornaamwoord vervangt 'les chambres'?",["elles","il","elle","ils"],"Chambre is vrouwelijk, meervoud: elles sont jolies.");
+M("pronC","g","La piscine est petite. Hoe begin je de volgende zin: '___ est petite'?",["Elle","Il","Ils","Elles"],"La piscine is vrouwelijk enkelvoud: elle est petite. Ook bij dingen gebruik je il/elle.");
+M("pronD","g","Le jardin est grand. Welk voornaamwoord past?",["Il est grand.","Elle est grand.","Ils est grand.","Elles est grand."],"Le jardin is mannelijk enkelvoud: il est grand.");
+M("pronE","g","Les appartements sont chouettes. Welk voornaamwoord past?",["Ils","Elles","Il","Elle"],"Appartements is mannelijk meervoud: ils sont chouettes.");
+/* Apprendre 7 en 9: zinnen */
+M("zinA","g","Hoe vraag je 'Hoe heet je?'",["Comment t'appelles-tu ?","Comment tu es ?","Où t'appelles-tu ?","Qui t'appelles ?"],"Comment = hoe. Je kunt ook zeggen: Tu t'appelles comment ?");
+M("zinB","g","Hoe zeg je 'Ik heet Thomas'?",["Je m'appelle Thomas.","Je suis appelle Thomas.","Je m'appelles Thomas.","J'appelle Thomas."],"Je m'appelle = ik heet. (Il s'appelle = hij heet.)");
+M("zinC","g","Hoe zeg je 'Hij heet Thomas'?",["Il s'appelle Thomas.","Il m'appelle Thomas.","Il est Thomas appelle.","Il s'appellent Thomas."],"Il s'appelle: bij il hoort s'appelle.");
+M("zinD","g","Hoe vraag je 'In welke klas zit je?'",["Tu es en quelle classe ?","Tu habites en quelle classe ?","Tu m'appelles quelle classe ?","Où est la classe ?"],"Tu es en quelle classe ? Antwoord: Je suis en sixième.");
+M("zinE","g","Hoe zeg je 'Ik woon in Parijs'?",["J'habite à Paris.","Je habite à Paris.","Je suis habite Paris.","J'habites à Paris."],"Je + klinker/stomme h wordt j': j'habite. Bij een stad gebruik je à.");
+M("zinF","g","Waarom is het 'j'habite' en niet 'je habite'?",["Omdat habite met een stomme h (klinkerklank) begint, dus je wordt j'.","Omdat habite vrouwelijk is.","Omdat je altijd j' wordt.","Omdat habite meervoud is."],"Voor een klinker of stomme h wordt je j' (net als le/la wordt l').");
+M("zinG","g","Hoe vraag je 'Waar woon je?'",["Tu habites où ?","Tu es où habites ?","Où tu es habite ?","Tu habites qui ?"],"Tu habites où ? (Of: Où habites-tu ?)");
+M("zinH","g","Een Frans meisje antwoordt op 'Tu es néerlandaise ?'. Welk antwoord is correct?",["Non, je suis française.","Non, je suis français.","Non, je es française.","Oui, je suis française."],"Nee = non. Een meisje: française (met -e). Je suis = ik ben.");
+M("zinI","g","Wat betekent 'Le collège est à 10 minutes' ?",["De middelbare school is 10 minuten verderop.","De middelbare school duurt 10 minuten.","De klas is 10 minuten te laat.","De middelbare school heeft 10 klassen."],"À 10 minutes = op 10 minuten afstand.");
+M("zinJ","g","Hoe zeg je 'Ik hou van voetbal'?",["J'aime le foot.","Je suis le foot.","J'habite le foot.","Je m'appelle le foot."],"J'aime = ik hou van / ik vind leuk (j' voor een klinker).");
+M("zinK","g","Wat betekent 'Il y a une piscine' ?",["Er is een zwembad.","Hij heeft een zwembad.","Hier is het zwembad.","Het zwembad is groot."],"Il y a = er is / er zijn. (Voici = hier is, voilà = daar is.)");
+M("zinL","g","Welke zin betekent 'Hier is mijn vriend'?",["Voici mon ami.","Je suis mon ami.","Il y a mon ami ici.","Comment mon ami ?"],"Voici = hier is / hier zijn, voilà = daar is / daar zijn. Il y a = er is.");
+M("zinM","g","Welke zin bevat een fout?",["Elles est contentes.","Nous sommes amis.","Il est sportif.","Vous êtes français."],"Bij elles hoort sont: elles sont contentes.");
+M("zinN","g","Welke zin bevat een fout?",["Le école est grande.","L'école est grande.","La ville est jolie.","Le garçon est petit."],"École begint met een klinker: l'école est grande.");
+M("zinO","g","Welk woord hoort NIET bij een formulier met je gegevens?",["la piscine","le nom de famille","l'âge","l'adresse"],"Nom de famille, âge en adresse zijn gegevens. La piscine (zwembad) niet.");
+M("zinP","g","Wat is het verschil tussen 'Où ?' en 'Comment ?'",["Où vraagt naar de plaats (waar), comment naar de manier (hoe).","Où = hoe, comment = waar.","Ze betekenen allebei 'wie'.","Où gebruik je alleen in het meervoud."],"Où = waar? Comment = hoe? Qui = wie?");
+M("zinQ","g","Bij welke opdracht moet je iets opschrijven?",["Écris un e-mail.","Écoute le dialogue.","Regarde le film.","Travaillez à deux."],"Écris = schrijf. Écoute = luister, regarde = kijk, travaillez à deux = werk samen.");
+M("zinR","g","Wat betekent 'Travaillez à deux' ?",["Werk samen (met z'n tweeën).","Werk twee keer.","Werk hard.","Werk thuis."],"À deux = met z'n tweeën. Travaillez = werk (vous-vorm).");
+
+/* === Grammatica en zinnen: open === */
+[["Nous ___ amis.","sommes"],["Ils ___ au collège.","sont"],["Tu ___ content.","es"],["Vous ___ français.","êtes"],
+ ["Je ___ sportif.","suis"],["Elle ___ petite.","est"],["On ___ à Paris.","est"],["Elles ___ néerlandaises.","sont"]].forEach(function(x,i){
+  O("etreO"+i,"g","Vul de juiste vorm van être (zijn) in: "+x[0],[x[1]],x[0].replace("___",x[1])+" (être).");
+});
+[["___ garçon (de)","le","Garçon is mannelijk: le garçon."],
+ ["___ ville (de)","la","Ville is vrouwelijk: la ville."],
+ ["___ école (de)",["l'","l"],"Voor een klinker wordt la: l'école."],
+ ["___ amis (de)","les","Meervoud: les amis."],
+ ["___ garçon (een)","un","Garçon is mannelijk: un garçon."],
+ ["___ maison (een)","une","Maison is vrouwelijk: une maison."],
+ ["___ filles (een paar, onbepaald meervoud)","des","Meervoud van un/une is des: des filles."],
+ ["___ pays (het)","le","Pays is mannelijk: le pays."],
+ ["___ rue (de)","la","Rue is vrouwelijk: la rue."],
+ ["___ appartement (een)","un","Appartement is mannelijk: un appartement."]].forEach(function(x,i){
+  O("artO"+i,"g","Vul het lidwoord in: "+x[0],[].concat(x[1]),x[2]);
+});
+[["Le camping est joli. = ___ est joli.","il","Mannelijk enkelvoud: il."],
+ ["Les chambres sont jolies. = ___ sont jolies.","elles","Vrouwelijk meervoud: elles."],
+ ["Les garçons sont sportifs. = ___ sont sportifs.","ils","Mannelijk meervoud: ils."],
+ ["Lisa et Anne sont contentes. = ___ sont contentes.","elles","Alleen vrouwen: elles."],
+ ["Marie et Paul sont amis. = ___ sont amis.","ils","Gemengd gezelschap: ils."],
+ ["La maison est grande. = ___ est grande.","elle","Vrouwelijk enkelvoud: elle."],
+ ["Le collège est petit. = ___ est petit.","il","Le collège is mannelijk enkelvoud: il."],
+ ["Les piscines sont super. = ___ sont super.","elles","Piscine is vrouwelijk, meervoud: elles."]].forEach(function(x,i){
+  O("pronO"+i,"g","Vul il, elle, ils of elles in: "+x[0],[x[1]],x[2]);
+});
+[["Je es français.","Je suis français.","Bij je hoort suis (être)."],
+ ["Nous est amis.","Nous sommes amis.","Bij nous hoort sommes."],
+ ["Le école est grande.","L'école est grande.","Voor een klinker wordt le/la: l'."],
+ ["Je habite à Paris.","J'habite à Paris.","Je wordt j' voor een klinker of stomme h."],
+ ["Il est un village.","C'est un village.","'Het is' + lidwoord + naamwoord = c'est."],
+ ["La garçon est grand.","Le garçon est grand.","Garçon is mannelijk: le garçon."],
+ ["Elles est contentes.","Elles sont contentes.","Bij elles hoort sont."],
+ ["Il s'appellent Thomas.","Il s'appelle Thomas.","Bij il (enkelvoud) hoort s'appelle."]].forEach(function(x,i){
+  O("fixO"+i,"g","Er zit een fout in deze zin: '"+x[0]+"'. Schrijf de hele zin correct op.",[x[1]],x[2]);
+});
+/* vertalen (Apprendre 7 en 9) */
+[["Hoe heet je?",["Comment t'appelles-tu ?","Comment tu t'appelles ?","Tu t'appelles comment ?"],"Comment t'appelles-tu ? (of: Tu t'appelles comment ?)"],
+ ["Ik heet Thomas.",["Je m'appelle Thomas."],"Je m'appelle Thomas."],
+ ["In welke klas zit je?",["Tu es en quelle classe ?"],"Tu es en quelle classe ?"],
+ ["Ik zit in de brugklas.",["Je suis en sixième."],"Je suis en sixième."],
+ ["Waar woon je?",["Tu habites où ?","Où habites-tu ?"],"Tu habites où ? (of: Où habites-tu ?)"],
+ ["Ik woon in Parijs.",["J'habite à Paris."],"J'habite à Paris."],
+ ["Ben je Nederlands?",["Tu es néerlandais ?","Tu es néerlandaise ?","Es-tu néerlandais ?","Es-tu néerlandaise ?"],"Tu es néerlandais(e) ? Je + être: je suis, tu + être: tu es."],
+ ["Nee, ik ben Frans.",["Non, je suis français.","Non, je suis française."],"Non, je suis français(e)."],
+ ["Ik woon in een huis.",["J'habite dans une maison."],"J'habite dans une maison. (maison is vrouwelijk: une)"],
+ ["Ik woon in een appartement.",["J'habite dans un appartement."],"J'habite dans un appartement. (appartement is mannelijk: un)"],
+ ["Het is een dorp.",["C'est un village."],"C'est un village."],
+ ["De middelbare school is op 10 minuten afstand.",["Le collège est à 10 minutes.","Le collège est à dix minutes."],"Le collège est à 10 minutes."],
+ ["Ik hou van voetbal.",["J'aime le foot.","J'aime le football."],"J'aime le foot."],
+ ["Hij heet Thomas.",["Il s'appelle Thomas."],"Il s'appelle Thomas."],
+ ["Hier is mijn vriend.",["Voici mon ami."],"Voici mon ami. (voici = hier is)"],
+ ["Wij zijn vrienden.",["Nous sommes amis.","On est amis."],"Nous sommes amis, of on est amis."]].forEach(function(x,i){
+  O("trO"+i,"g","Vertaal in het Frans: "+x[0],x[1],x[2]);
+});
+/* zelf een zin maken */
+C("creaA","g","Maak zelf een zin waarin je jezelf voorstelt: 'Je m'appelle' + een voornaam.",
+  function(n){return /^je m?appelle [a-z]+$/.test(n)&&n.indexOf("je mappelle ")===0;},"Je m'appelle Dex.",
+  "Goed voorbeeld: Je m'appelle Dex.");
+C("creaB","g","Maak zelf een zin waarin je zegt dat je in een stad woont: 'J'habite à' + een stad.",
+  function(n){return /^jhabite a [a-z]+( [a-z]+)?$/.test(n);},"J'habite à Paris.",
+  "Goed voorbeeld: J'habite à Paris. (j' voor de stomme h, à voor een stad)");
+C("creaC","g","Maak zelf een zin met 'C'est' en een lidwoord (un of une) plus een zelfstandig naamwoord uit Unité 1, bijvoorbeeld een plaats. Kies zelf un of une.",
+  function(n){return /^cest (un (village|quartier|pays|garcon|appartement|jardin|college|bus|hobby|ami|e mail)|une (ville|rue|maison|piscine|ecole|classe|fille|mer|amie))$/.test(n);},"C'est un village.",
+  "Goed voorbeeld: C'est un village. / C'est une ville. (un/une hangt af van het woord)");
+C("creaD","g","Maak zelf een zin met 'Je suis en' + een klas (bijvoorbeeld de brugklas).",
+  function(n){return /^je suis en (sixieme|cinquieme|quatrieme|troisieme|seconde|premiere)$/.test(n);},"Je suis en sixième.",
+  "Goed voorbeeld: Je suis en sixième. (je suis = ik ben)");
+
+/* ---------- Toets opbouwen ---------- */
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+var seen={}, prevSet=[], current=[];
+
+function build(){
+  var usedId={}, usedGrp={}, chosen=[];
+  function idx(q){return POOL.indexOf(q);}
+  function pick(type,kind,n){
+    var cands=shuffle(POOL.filter(function(q){return q.t===type&&q.kind===kind;}));
+    var score=function(q){var i=idx(q);return (prevSet.indexOf(i)>=0?2:0)+(seen[i]?1:0);};
+    cands.sort(function(a,b){return score(a)-score(b);});
+    var got=[],i,q;
+    for(i=0;i<cands.length&&got.length<n;i++){
+      q=cands[i];
+      if(usedId[idx(q)]||usedGrp[q.grp]) continue;
+      got.push(q);usedId[idx(q)]=1;usedGrp[q.grp]=1;
+    }
+    for(i=0;i<cands.length&&got.length<n;i++){
+      q=cands[i];
+      if(usedId[idx(q)]) continue;
+      got.push(q);usedId[idx(q)]=1;
+    }
+    got.forEach(function(q){seen[idx(q)]=1;});
+    return got;
+  }
+  chosen=chosen.concat(pick("m","v",2),pick("m","g",3),pick("o","v",2),pick("o","g",3));
+  chosen=shuffle(chosen);
+  prevSet=chosen.map(idx);
+  current=chosen.map(function(q){
+    var o={q:q};
+    if(q.t==="m"){
+      var texts, text, ex=q.ex;
+      if(q.vocab!=null){
+        var me=VOC[q.vocab], others=pickOthers(q.vocab,3);
+        if(q.dir==="nlfr"){
+          text="Hoe zeg je '"+me[0]+"' in het Frans?";
+          texts=[me[1]].concat(others.map(function(v){return v[1];}));
+        }else{
+          text="Wat betekent '"+me[1]+"'?";
+          texts=[me[0]].concat(others.map(function(v){return v[0];}));
+        }
+        o.text=text;
+      }else{
+        o.text=q.q; texts=q.opts;
+      }
+      var opts=shuffle(texts.map(function(txt,i){return {txt:txt,right:i===0};}));
+      o.opts=opts;
+      o.correct=opts.filter(function(x){return x.right;})[0].txt;
+    }else{
+      o.text=q.q;
+    }
+    return o;
+  });
+}
+
+/* ---------- Weergeven ---------- */
+var form=document.getElementById("quiz"), result=document.getElementById("result");
+var lastInput=null;
+
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+
+function render(){
+  form.innerHTML="";
+  result.style.display="none";
+  lastInput=null;
+  current.forEach(function(item,i){
+    var q=item.q;
+    var sec=el("section","q"); sec.id="q"+i;
+    var head=el("div","qhead");
+    head.appendChild(el("span","num",String(i+1)));
+    head.appendChild(el("span","tag",q.t==="m"?"Meerkeuze":"Invullen"));
+    head.appendChild(el("span","tag",q.kind==="g"?"Grammatica en zinnen":"Woordjes"));
+    sec.appendChild(head);
+    sec.appendChild(el("p","qtext",item.text));
+    if(q.t==="m"){
+      item.opts.forEach(function(o,k){
+        var lab=el("label","opt");
+        var inp=document.createElement("input");
+        inp.type="radio";inp.name="q"+i;inp.value=String(k);
+        lab.appendChild(inp);
+        lab.appendChild(el("span",null,o.txt));
+        sec.appendChild(lab);
+      });
+    }else{
+      var t=document.createElement("input");
+      t.type="text";t.id="in"+i;t.setAttribute("aria-label","Antwoord vraag "+(i+1));
+      t.setAttribute("autocapitalize","none");t.setAttribute("autocomplete","off");
+      t.setAttribute("autocorrect","off");t.spellcheck=false;t.lang="fr";
+      t.placeholder="Typ je antwoord";
+      t.addEventListener("focus",function(){lastInput=t;});
+      sec.appendChild(t);
+    }
+    var fb=el("div","fb");fb.id="fb"+i;fb.setAttribute("aria-live","polite");
+    sec.appendChild(fb);
+    form.appendChild(sec);
+  });
+}
+
+function check(){
+  var score=0;
+  current.forEach(function(item,i){
+    var q=item.q, sec=document.getElementById("q"+i), fb=document.getElementById("fb"+i), ok=false, shown;
+    if(q.t==="m"){
+      var sel=form.querySelector("input[name=q"+i+"]:checked");
+      ok=!!sel&&item.opts[Number(sel.value)].right;
+      shown=item.correct;
+    }else{
+      var val=norm(document.getElementById("in"+i).value);
+      if(val){
+        if(q.test) ok=q.test(val);
+        else ok=q.ans.some(function(a){return norm(a)===val;});
+      }
+      shown=q.ans[0];
+    }
+    if(ok) score++;
+    sec.className="q "+(ok?"ok":"bad");
+    fb.innerHTML="";
+    var v=el("span","v",ok?"Goed!":"Fout. Juiste antwoord: "+shown);
+    if(!ok&&q.test) v.textContent="Fout. Een goed voorbeeld: "+shown;
+    fb.appendChild(v);
+    fb.appendChild(el("span","ex",q.ex));
+  });
+  var msg=score===10?"Perfect!":score>=8?"Sterk gedaan!":score>=6?"Voldoende, maar nog even oefenen.":"Nog wat oefenen en probeer het nog eens.";
+  result.innerHTML="";
+  var s=el("div");s.appendChild(document.createTextNode("Score: "));
+  s.appendChild(el("strong",null,score+" / 10"));
+  s.appendChild(document.createTextNode(" - "+msg));
+  result.appendChild(s);
+  var bar=el("div","bar"),fill=document.createElement("i");fill.style.width=(score*10)+"%";bar.appendChild(fill);
+  result.appendChild(bar);
+  result.style.display="block";
+  result.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function reset(){
+  current.forEach(function(item,i){
+    var sec=document.getElementById("q"+i);sec.className="q";
+    document.getElementById("fb"+i).innerHTML="";
+    if(item.q.t==="o") document.getElementById("in"+i).value="";
+  });
+  Array.prototype.forEach.call(form.querySelectorAll("input[type=radio]"),function(r){r.checked=false;});
+  result.style.display="none";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function fresh(){build();render();window.scrollTo({top:0,behavior:"smooth"});}
+
+document.getElementById("checkBtn").addEventListener("click",check);
+document.getElementById("resetBtn").addEventListener("click",reset);
+document.getElementById("newBtn").addEventListener("click",fresh);
+
+/* accent-knoppen */
+var acc=document.getElementById("accents");
+"à â ç é è ê ë î ï ô œ ù û".split(" ").forEach(function(ch){
+  var b=el("button",null,ch);b.type="button";b.setAttribute("aria-label","Voeg "+ch+" in");
+  b.addEventListener("mousedown",function(e){e.preventDefault();});
+  b.addEventListener("click",function(){
+    var t=lastInput||form.querySelector("input[type=text]");
+    if(!t) return;
+    var s=t.selectionStart==null?t.value.length:t.selectionStart, e=t.selectionEnd==null?s:t.selectionEnd;
+    t.value=t.value.slice(0,s)+ch+t.value.slice(e);
+    t.focus();t.setSelectionRange(s+1,s+1);
+  });
+  acc.appendChild(b);
+});
+
+document.getElementById("poolInfo").textContent=POOL.length+" vragen in de pool";
+build();render();
+})();
+</script>
+</body>
+</html>
