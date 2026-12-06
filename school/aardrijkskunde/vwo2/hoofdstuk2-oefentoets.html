@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oefentoets Aardrijkskunde H2 Steden (2.1 en 2.2) - VWO 2</title>
+<style>
+:root{
+  --bg:#f4f6fb; --card:#ffffff; --text:#1d2433; --muted:#5b6478; --border:#d9deea;
+  --accent:#2563eb; --accent-text:#ffffff; --ok:#15803d; --ok-bg:#e8f6ec; --bad:#b91c1c; --bad-bg:#fdecec;
+  --half:#a16207; --half-bg:#fdf6e3; --chip:#eef2ff; --chip-text:#3730a3; --input:#ffffff;
+}
+[data-theme="dark"]{
+  --bg:#0f141c; --card:#18202c; --text:#e6eaf2; --muted:#9aa4b8; --border:#2c3646;
+  --accent:#60a5fa; --accent-text:#0b1220; --ok:#4ade80; --ok-bg:#12301f; --bad:#f87171; --bad-bg:#3a1717;
+  --half:#facc15; --half-bg:#3a3110; --chip:#232c45; --chip-text:#c7d2fe; --input:#111821;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f141c; --card:#18202c; --text:#e6eaf2; --muted:#9aa4b8; --border:#2c3646;
+    --accent:#60a5fa; --accent-text:#0b1220; --ok:#4ade80; --ok-bg:#12301f; --bad:#f87171; --bad-bg:#3a1717;
+    --half:#facc15; --half-bg:#3a3110; --chip:#232c45; --chip-text:#c7d2fe; --input:#111821;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5;font-size:16px}
+.wrap{max-width:820px;margin:0 auto;padding:16px 14px 60px}
+header{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+h1{font-size:1.45rem;margin:0 0 4px}
+.sub{color:var(--muted);margin:0;font-size:.95rem}
+.themebtn{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:.9rem}
+.intro{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:16px;font-size:.95rem}
+.intro p{margin:.2em 0}
+.q{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px}
+.qhead{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.num{font-weight:700;margin-right:4px}
+.chip{background:var(--chip);color:var(--chip-text);border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:600}
+.qtext{margin:0 0 10px;white-space:pre-line}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--border);border-radius:10px;padding:10px 12px;cursor:pointer;background:var(--input)}
+.opt input{margin-top:4px;flex:none;width:18px;height:18px}
+.opt.sel{border-color:var(--accent)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+textarea{width:100%;min-height:96px;border:1px solid var(--border);border-radius:10px;padding:10px;font:inherit;background:var(--input);color:var(--text);resize:vertical}
+textarea:focus,.opt:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+.fb{display:none;margin-top:12px;border-radius:10px;padding:10px 12px;font-size:.95rem}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-bg);border-left:4px solid var(--ok)}
+.fb.bad{background:var(--bad-bg);border-left:4px solid var(--bad)}
+.fb.half{background:var(--half-bg);border-left:4px solid var(--half)}
+.fb strong.t{display:block;margin-bottom:4px}
+.fb .model{margin-top:6px}
+.bar{position:sticky;bottom:0;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:12px 0;background:linear-gradient(to top,var(--bg) 75%,transparent)}
+.btn{border:0;border-radius:12px;padding:12px 22px;font-size:1rem;font-weight:600;cursor:pointer}
+.btn.primary{background:var(--accent);color:var(--accent-text)}
+.btn.sec{background:var(--card);color:var(--text);border:1px solid var(--border)}
+.score{display:none;background:var(--card);border:2px solid var(--accent);border-radius:14px;padding:14px 16px;margin-bottom:16px;font-size:1.05rem}
+.score.show{display:block}
+.score b{font-size:1.3rem}
+@media (max-width:520px){
+  h1{font-size:1.2rem}
+  .btn{flex:1 1 40%;padding:12px 10px}
+  .q{padding:13px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Oefentoets Hoofdstuk 2: Steden</h1>
+      <p class="sub">Aardrijkskunde VWO 2 &middot; Paragraaf 2.1 en 2.2</p>
+    </div>
+    <button class="themebtn" id="themeBtn" type="button" aria-label="Wissel tussen licht en donker">Donker</button>
+  </header>
+
+  <div class="intro">
+    <p>Je krijgt 10 vragen: 5 meerkeuzevragen en 5 open vragen. Bij deze vragen moet je echt nadenken: vergelijken, verklaren, beoordelen en zelf iets bedenken.</p>
+    <p>Beantwoord alles en klik dan op <b>Controleer</b>. Bij open vragen kijk je je antwoord daarna zelf na met het modelantwoord. Wil je opnieuw oefenen? Klik op <b>Nieuwe vragen</b>.</p>
+  </div>
+
+  <div class="score" id="score" aria-live="polite"></div>
+  <form id="quiz" onsubmit="return false"></form>
+
+  <div class="bar">
+    <button class="btn primary" id="checkBtn" type="button">Controleer</button>
+    <button class="btn sec" id="newBtn" type="button">Nieuwe vragen</button>
+  </div>
+</div>
+
+<script>
+/* ---------- Vragenbank ---------- */
+/* mc: opts[0] is het goede antwoord (wordt gehusseld bij tonen) */
+/* open: kw = groepen zoekwoorden; per groep telt 1 treffer; need = aantal groepen nodig voor "goed" */
+var BANK = [
+/* ===== 2.1 Meerkeuze ===== */
+{id:"a1",p:"2.1",lvl:4,type:"mc",
+ q:"Lagos in Nigeria heeft meer dan 15 miljoen inwoners. De regering van Nigeria zit in Abuja. Vergelijk Lagos met de soorten steden uit 2.1. Welke uitspraak klopt?",
+ opts:["Lagos is een megastad, maar geen hoofdstad.","Lagos is een hoofdstad, omdat het de grootste stad is.","Lagos is een hoofdstad én een megastad.","Lagos is geen megastad, want het ligt in Afrika."],
+ uitleg:"Een megastad heeft meer dan 10 miljoen inwoners, dus Lagos is een megastad. De hoofdstad is de stad waar de regering zit, en dat is Abuja. De grootste stad is dus niet altijd de hoofdstad."},
+{id:"a2",p:"2.1",lvl:4,type:"mc",
+ q:"Land A: verstedelijkingsgraad 90%, verstedelijkingstempo 0,2% per jaar.\nLand B: verstedelijkingsgraad 40%, verstedelijkingstempo 3% per jaar.\nVergelijk de twee landen. Welke conclusie klopt?",
+ opts:["In land A woont een groter deel van de mensen in de stad, maar in land B groeien de steden sneller.","In land B wonen meer mensen in de stad dan in land A.","Land A verstedelijkt sneller dan land B.","Beide landen verstedelijken ongeveer even snel."],
+ uitleg:"De verstedelijkingsgraad laat zien welk deel van de bevolking in de stad woont (A is hoger). Het verstedelijkingstempo laat zien hoe snel dat groeit (B is veel sneller)."},
+{id:"a3",p:"2.1",lvl:4,type:"mc",
+ q:"Welke situatie is GEEN voorbeeld van urbanisatie?",
+ opts:["Een student verhuist van Utrecht naar Amsterdam.","Een boerenzoon uit een dorp in Peru verhuist naar Lima.","Een gezin uit een klein dorp in Drenthe verhuist naar Groningen-stad.","Een jonge vrouw verhuist van het platteland van India naar Mumbai."],
+ uitleg:"Urbanisatie is verhuizen van landelijk gebied naar de stad. Van Utrecht naar Amsterdam is van stad naar stad, dus daardoor wonen er niet méér mensen in steden."},
+{id:"a4",p:"2.1",lvl:4,type:"mc",
+ q:"Welke stad is wel een wereldstad, maar geen megastad?",
+ opts:["Amsterdam","Lagos","Dhaka","Karachi"],
+ uitleg:"Amsterdam is belangrijk voor de hele wereld (bedrijven, handel, toerisme), maar heeft veel minder dan 10 miljoen inwoners. Lagos, Dhaka en Karachi zijn megasteden, maar hebben minder invloed op de wereld."},
+{id:"a5",p:"2.1",lvl:5,type:"mc",
+ q:"Je klasgenoot zegt: 'Elke megastad is automatisch ook een wereldstad.' Beoordeel deze uitspraak.",
+ opts:["Onjuist: een megastad gaat over het aantal inwoners, een wereldstad over hoe belangrijk de stad is voor de wereld.","Juist: een stad met meer dan 10 miljoen inwoners is altijd belangrijk voor de wereld.","Juist: wereldsteden en megasteden zijn hetzelfde begrip.","Onjuist: een wereldstad moet altijd ook de hoofdstad zijn."],
+ uitleg:"Megastad = meer dan 10 miljoen inwoners. Wereldstad = belangrijk voor de wereld. Een stad kan heel groot zijn zonder veel invloed op de wereld (bijvoorbeeld Dhaka), en een kleinere stad kan wel een wereldstad zijn (Amsterdam)."},
+{id:"a6",p:"2.1",lvl:4,type:"mc",
+ q:"In Nederland woont al ongeveer 95% van de mensen in een stedelijk gebied. Verklaar waarom het verstedelijkingstempo in Nederland nu laag is.",
+ opts:["Er wonen al bijna alle mensen in de stad, dus er kan nog maar weinig bij.","In Nederland willen mensen liever op het platteland wonen.","Nederlandse steden mogen niet groter worden dan 1 miljoen inwoners.","In Nederland zijn geen voorzieningen in de steden."],
+ uitleg:"Als de verstedelijkingsgraad al bijna 100% is, is er weinig ruimte over om nog te groeien. Daarom gaat het tempo omlaag."},
+{id:"a7",p:"2.1",lvl:5,type:"mc",
+ q:"Je oom wil een nieuwe sneakerwinkel openen en twijfelt tussen een dorp in landelijk gebied en een stad. Welk advies is het best onderbouwd?",
+ opts:["Kies de stad: door de hoge bevolkingsdichtheid komen er veel meer mogelijke klanten langs.","Kies het dorp: daar zijn weinig voorzieningen, dus iedereen komt naar jouw winkel.","Kies het dorp: daar is de bevolkingsdichtheid hoger.","Het maakt niet uit, overal wonen evenveel mensen."],
+ uitleg:"In stedelijk gebied is de bevolkingsdichtheid hoog en zijn er veel voorzieningen. Een winkel heeft daar veel meer klanten in de buurt dan in landelijk gebied met een lage bevolkingsdichtheid."},
+{id:"a8",p:"2.1",lvl:4,type:"mc",
+ q:"Verstedelijkingsgraad van een land:\n2000: 30%   2010: 40%   2020: 55%\nAnalyseer de cijfers. Welke conclusie klopt?",
+ opts:["Het verstedelijkingstempo is na 2010 hoger geworden.","Het verstedelijkingstempo is na 2010 lager geworden.","De verstedelijkingsgraad is gedaald.","In 2020 woont de meerderheid van de mensen op het platteland."],
+ uitleg:"Van 2000 tot 2010 steeg de graad met 10 procentpunten, van 2010 tot 2020 met 15. De groei gaat dus sneller: het tempo is hoger geworden. In 2020 woont 55% in de stad, dus de meerderheid woont juist in de stad."},
+{id:"a9",p:"2.1",lvl:4,type:"mc",
+ q:"Welke stad is tegelijk een hoofdstad, een megastad én een wereldstad?",
+ opts:["Tokio","Amsterdam","New York","Lagos"],
+ uitleg:"Tokio is de hoofdstad van Japan, heeft veel meer dan 10 miljoen inwoners en is wereldwijd heel belangrijk. New York is geen hoofdstad, Amsterdam geen megastad en Lagos geen hoofdstad."},
+{id:"a10",p:"2.1",lvl:4,type:"mc",
+ q:"Land X heeft 10 miljoen inwoners en een verstedelijkingsgraad van 80%. Land Y heeft 200 miljoen inwoners en een verstedelijkingsgraad van 40%. Vergelijk: in welk land wonen de meeste mensen in een stad?",
+ opts:["Land Y, want 40% van 200 miljoen is 80 miljoen, en 80% van 10 miljoen is maar 8 miljoen.","Land X, want 80% is hoger dan 40%.","Ze hebben allebei evenveel stedelingen.","Dat kun je met deze gegevens niet uitrekenen."],
+ uitleg:"De verstedelijkingsgraad is een percentage. Een hoog percentage van een klein land kan minder mensen zijn dan een laag percentage van een groot land."},
+{id:"a11",p:"2.1",lvl:5,type:"mc",
+ q:"In Lima zie je dure appartementen met zwembad op een paar kilometer van wijken met zelfgebouwde huisjes. Welke verklaring past het best bij wat je in 2.1 leert over stedelijk gebied?",
+ opts:["In stedelijk gebied is er een grote variatie in welvaart en voorzieningen.","In stedelijk gebied is iedereen even rijk.","Lima ligt in landelijk gebied, daarom zijn er weinig voorzieningen.","Megasteden hebben altijd alleen arme wijken."],
+ uitleg:"Stedelijk gebied heeft een hoge bevolkingsdichtheid en een grote variatie in welvaart en voorzieningen. Rijk en arm wonen er soms vlak naast elkaar."},
+{id:"a12",p:"2.1",lvl:5,type:"mc",
+ q:"Welk voorbeeld laat het best zien dat de hoofdstad niet altijd de belangrijkste stad voor de economie van een land is?",
+ opts:["De regering van de VS zit in Washington, maar New York is veel belangrijker voor bedrijven en handel.","Tokio is de hoofdstad en de grootste stad van Japan.","Cairo is de hoofdstad van Egypte en een megastad.","Lima is de hoofdstad van Peru en de grootste stad."],
+ uitleg:"Bij Washington en New York zijn de rollen verdeeld: de regering zit in Washington, maar New York is de wereldstad met de grote bedrijven en de beurs."},
+{id:"a13",p:"2.1",lvl:4,type:"mc",
+ q:"Veel jongeren in arme landen trekken van het platteland naar de stad. Analyseer welke combinatie van redenen het best past.",
+ opts:["In de stad zijn meer banen, scholen en voorzieningen dan in landelijk gebied.","In de stad is de bevolkingsdichtheid lager, dus er is meer ruimte.","Op het platteland zijn juist te veel voorzieningen.","In de stad zijn de huizen altijd goedkoper en mooier."],
+ uitleg:"Landelijk gebied heeft weinig voorzieningen. Steden trekken mensen aan door werk, onderwijs en voorzieningen. Zo ontstaat urbanisatie."},
+{id:"a14",p:"2.1",lvl:5,type:"mc",
+ q:"De verstedelijkingsgraad van Nederland steeg van 70% (1980) naar 95% (2025). Iemand concludeert: 'Dan zijn de dorpen nu leeg.' Beoordeel deze conclusie.",
+ opts:["Onjuist: 5% van de mensen woont nog in landelijk gebied, en dorpen kunnen ook gegroeid zijn tot stedelijk gebied.","Juist: 95% betekent dat er niemand meer in een dorp woont.","Juist: de verstedelijkingsgraad laat zien hoeveel dorpen er nog zijn.","Onjuist: de verstedelijkingsgraad is in die tijd gedaald."],
+ uitleg:"95% in de stad betekent dat er nog steeds 5% in landelijk gebied woont. Bovendien groeien sommige dorpen zelf uit tot stedelijk gebied; dan verandert het gebied, niet alleen de mensen."},
+{id:"a15",p:"2.1",lvl:4,type:"mc",
+ q:"Cairo, Lima en Tokio hebben iets gemeen. Analyseer welke combinatie van kenmerken voor alle drie klopt.",
+ opts:["Hoofdstad en megastad","Wereldstad en kleiner dan 1 miljoen inwoners","Megastad, maar geen hoofdstad","Hoofdstad, maar minder dan 10 miljoen inwoners"],
+ uitleg:"Alle drie zijn de stad waar de regering van het land zit (hoofdstad) en hebben meer dan 10 miljoen inwoners (megastad)."},
+
+/* ===== 2.1 Open ===== */
+{id:"b1",p:"2.1",lvl:4,type:"open",
+ q:"Vergelijk een megastad met een wereldstad. Leg uit wat het verschil is en noem bij allebei een voorbeeld.",
+ kw:[["10 miljoen","tien miljoen","inwoners","groot","grootte","veel mensen"],["wereld","internationaal","invloed","belangrijk","economie","bedrijven"],["cairo","lima","tokio","new york","lagos","dhaka","mumbai","amsterdam","londen","parijs"]],need:2,
+ model:"Een megastad gaat over grootte: meer dan 10 miljoen inwoners (bijvoorbeeld Cairo of Lima). Een wereldstad gaat over belang: de stad is belangrijk voor de hele wereld, bijvoorbeeld door bedrijven, handel en cultuur (bijvoorbeeld Amsterdam of New York)."},
+{id:"b2",p:"2.1",lvl:4,type:"open",
+ q:"In Nederland stijgt de verstedelijkingsgraad nog maar langzaam. Verklaar waarom de verstedelijkingsgraad van Nederland bijna niet meer kan stijgen.",
+ kw:[["95","bijna iedereen","bijna alle","al in de stad","al in steden","hoog"],["100","maximum","weinig ruimte","weinig over","bijna vol","niet veel meer","kan niet hoger"]],need:2,
+ model:"In Nederland woont al ongeveer 95% van de mensen in de stad. Er zijn dus nog maar weinig mensen over die naar de stad kunnen verhuizen, en hoger dan 100% kan niet."},
+{id:"b3",p:"2.1",lvl:5,type:"open",
+ q:"De titel van paragraaf 2.1 is: 'Steden worden steeds belangrijker.' Beoordeel deze stelling. Geef twee argumenten en gebruik minstens één begrip uit de paragraaf.",
+ kw:[["verstedelijkingsgraad","urbanisatie","verstedelijking","meer mensen","steeds meer"],["werk","banen","economie","bedrijven","geld","handel"],["voorzieningen","school","ziekenhuis","winkels","universiteit"],["wereldstad","megastad","hoofdstad","regering"]],need:2,
+ model:"Ik ben het eens. 1) Door urbanisatie wonen steeds meer mensen in steden: de verstedelijkingsgraad stijgt overal. 2) In steden zitten de banen, bedrijven en voorzieningen (scholen, ziekenhuizen). Wereldsteden zijn bovendien belangrijk voor de economie van de hele wereld."},
+{id:"b4",p:"2.1",lvl:6,type:"open",
+ q:"Een dorp in Zeeland verliest veel jongeren aan steden als Rotterdam en Utrecht. Bedenk twee maatregelen waardoor jongeren in het dorp willen blijven wonen. Leg bij elke maatregel uit waarom die werkt.",
+ kw:[["voorziening","sport","winkel","bioscoop","jongerencentrum","uitgaan","cafe","festival","school"],["werk","baan","banen","bedrijf","stage"],["bus","trein","ov","openbaar vervoer","fiets","verbinding","internet","wifi","glasvezel"],["huis","huizen","woning","starter","goedkoop","betaalbaar"]],need:2,
+ model:"Bijvoorbeeld: 1) Betaalbare starterswoningen bouwen, zodat jongeren niet naar de stad hoeven voor een huis. 2) Betere busverbindingen en snel internet, zodat je in de stad kunt studeren of werken maar toch in het dorp woont. Ook kan het dorp meer voorzieningen bieden (sport, uitgaan), want landelijk gebied heeft er weinig."},
+{id:"b5",p:"2.1",lvl:6,type:"open",
+ q:"Je broertje van 12 snapt het verschil niet tussen verstedelijkingsgraad en verstedelijkingstempo. Bedenk een uitleg van twee of drie zinnen met een eigen voorbeeld (bijvoorbeeld uit sport of school) die het verschil duidelijk maakt.",
+ kw:[["procent","percentage","deel","hoeveel van","aandeel","%"],["snel","per jaar","groei","toename","stijgt","hoe hard"]],need:2,
+ model:"De verstedelijkingsgraad is welk deel (in %) van de mensen in de stad woont, zoals: 70% van je klas zit op voetbal. Het verstedelijkingstempo is hoe snel dat percentage per jaar groeit, zoals: elk jaar komt er 1% bij die op voetbal gaat."},
+{id:"b6",p:"2.1",lvl:4,type:"open",
+ q:"In veel arme landen is het verstedelijkingstempo veel hoger dan in Nederland. Verklaar dit met twee redenen.",
+ kw:[["laag","weinig mensen in de stad","nog veel mensen op het platteland","platteland","landelijk"],["werk","banen","geld","school","onderwijs","voorzieningen","ziekenhuis","kansen"]],need:2,
+ model:"1) In arme landen woont nog een groot deel van de mensen op het platteland (de verstedelijkingsgraad is laag), dus er kunnen nog veel mensen naar de stad trekken. 2) In de stad zijn meer banen, scholen en voorzieningen dan in landelijk gebied, dus veel mensen verhuizen naar de stad."},
+{id:"b7",p:"2.1",lvl:5,type:"open",
+ q:"Iemand zegt: 'Tokio is de hoofdstad van Japan, dus het is vanzelf een wereldstad.' Beoordeel deze redenering. Klopt het argument?",
+ kw:[["niet vanzelf","niet automatisch","niet altijd","klopt niet","onjuist","niet omdat","geen reden","nee"],["wereld","internationaal","invloed","belangrijk voor","bedrijven","economie"]],need:2,
+ model:"De conclusie klopt (Tokio is een wereldstad), maar de redenering niet. Een hoofdstad is waar de regering zit; dat maakt een stad niet automatisch belangrijk voor de wereld. Tokio is een wereldstad door zijn internationale invloed op economie, bedrijven en cultuur."},
+{id:"b8",p:"2.1",lvl:6,type:"open",
+ q:"Je bent burgemeester van een megastad met 15 miljoen inwoners. Elke dag komen er nieuwe mensen bij door urbanisatie. Bedenk twee problemen die dit oplevert en ontwerp voor één ervan een oplossing.",
+ kw:[["file","verkeer","druk","drukte","ov vol"],["woning","huizen","sloppenwijk","krottenwijk","huisvesting"],["vervuiling","smog","afval","water","lucht"],["metro","trein","bus","bouwen","satellietstad","nieuwe stad","flats","plan"]],need:3,
+ model:"Problemen: 1) te weinig woningen, waardoor sloppenwijken ontstaan; 2) files en drukte in het verkeer (en luchtvervuiling). Oplossing: een metrolijn aanleggen en buiten de stad een satellietstad bouwen met betaalbare woningen, verbonden met de metro."},
+{id:"b9",p:"2.1",lvl:4,type:"open",
+ q:"Mila woonde in een dorp in Brabant. Haar familie verhuist naar Eindhoven, omdat haar vader daar een baan krijgt. Analyseer deze verhuizing: welk begrip uit 2.1 past erbij, en welke verschillen tussen landelijk en stedelijk gebied spelen een rol?",
+ kw:[["urbanisatie","verstedelijking"],["werk","baan","voorziening","winkels","school"],["dichtheid","druk","veel mensen","weinig mensen","rustig"]],need:2,
+ model:"Dit is urbanisatie: verhuizen van landelijk gebied naar de stad. In de stad zijn meer banen en voorzieningen. Het dorp heeft een lage bevolkingsdichtheid en weinig voorzieningen, Eindhoven een hoge dichtheid en veel voorzieningen."},
+{id:"b10",p:"2.1",lvl:5,type:"open",
+ q:"Stel: je bent 25 en mag kiezen tussen wonen in landelijk gebied of in stedelijk gebied. Beargumenteer je keuze met twee argumenten. Gebruik de kenmerken van landelijk en stedelijk gebied.",
+ kw:[["voorziening","winkels","uitgaan","sport","school","ziekenhuis"],["dichtheid","druk","rust","rustig","ruimte","natuur"],["werk","baan","welvaart","geld","duur","goedkoop"]],need:2,
+ model:"Bijvoorbeeld: ik kies stedelijk gebied, omdat er veel voorzieningen zijn (uitgaan, sport, winkels) en veel werk. Of: ik kies landelijk gebied, omdat de bevolkingsdichtheid laag is en het dus rustiger is met meer ruimte en natuur, ook al zijn er minder voorzieningen."},
+{id:"b11",p:"2.1",lvl:4,type:"open",
+ q:"Amsterdam is een hoofdstad en een wereldstad, maar geen megastad. Analyseer welke kenmerken Amsterdam wel en niet heeft om aan deze drie soorten te voldoen.",
+ kw:[["hoofdstad","belangrijkste stad","regering"],["wereld","internationaal","belangrijk","bedrijven","toerisme","schiphol"],["10 miljoen","tien miljoen","te weinig inwoners","minder inwoners","klein","niet groot"]],need:2,
+ model:"Amsterdam is de hoofdstad en de belangrijkste stad van Nederland. Het is een wereldstad, omdat het belangrijk is voor de wereld (bedrijven, Schiphol, toerisme). Het is geen megastad, want het heeft veel minder dan 10 miljoen inwoners."},
+{id:"b12",p:"2.1",lvl:6,type:"open",
+ q:"Ontwerp een infographic voor Instagram over urbanisatie in de wereld. Bedenk drie korte teksten of feiten die je erop zet, en gebruik daarbij minstens twee begrippen uit 2.1.",
+ kw:[["verstedelijkingsgraad","graad"],["verstedelijkingstempo","tempo"],["urbanisatie","verstedelijking"],["megastad","wereldstad","hoofdstad"],["landelijk","stedelijk"]],need:2,
+ model:"Bijvoorbeeld: 1) 'Urbanisatie: steeds meer mensen verhuizen van het platteland naar de stad.' 2) 'Verstedelijkingsgraad Nederland: van 70% (1980) naar 95% (2025).' 3) 'Megasteden zoals Cairo en Tokio hebben meer dan 10 miljoen inwoners.'"},
+{id:"b13",p:"2.1",lvl:5,type:"open",
+ q:"Een land heeft een verstedelijkingstempo van 0%. Twee leerlingen discussiëren. Sem: 'Dan wonen er geen mensen in de stad.' Noor: 'Nee, dan blijft het deel dat in de stad woont gelijk.' Beoordeel wie gelijk heeft en leg uit waarom.",
+ kw:[["noor"],["gelijk","verandert niet","blijft","stijgt niet","groeit niet"],["graad","percentage","deel","procent"]],need:2,
+ model:"Noor heeft gelijk. Het verstedelijkingstempo zegt hoe snel de verstedelijkingsgraad groeit. Bij 0% groeit het percentage stedelingen niet, maar er kunnen best veel mensen in de stad wonen (bijvoorbeeld 95%)."},
+
+/* ===== 2.2 Meerkeuze ===== */
+{id:"c1",p:"2.2",lvl:4,type:"mc",
+ q:"Op een kaart van Egypte zie je dat bijna alle steden langs de rivier de Nijl liggen. De rest van het land is woestijn. Welke factor verklaart deze spreiding het best?",
+ opts:["Gebiedskenmerken: water en vruchtbare grond langs de rivier, onvruchtbare grond in de woestijn.","Geschiedenis: Egypte was nooit een kolonie.","Relatieve ligging: de Nijl ligt centraal in Europa.","Er is geen verklaring, het is toeval."],
+ uitleg:"Gebiedskenmerken zoals rivieren en vruchtbare grond bepalen waar mensen kunnen wonen en eten verbouwen. In de woestijn is de grond onvruchtbaar, dus daar ontstaan weinig steden."},
+{id:"c2",p:"2.2",lvl:4,type:"mc",
+ q:"Rotterdam werd een enorme haven, omdat schepen er via de Rijn makkelijk Duitsland en de rest van Europa kunnen bereiken. Welke factor is hier vooral belangrijk?",
+ opts:["Relatieve ligging","Geschiedenis als kolonie","Onvruchtbare grond","Het stratenpatroon"],
+ uitleg:"Relatieve ligging gaat over hoe een plaats ligt ten opzichte van andere plaatsen. Rotterdam ligt gunstig tussen de zee en het Europese achterland, op een belangrijke handelsroute."},
+{id:"c3",p:"2.2",lvl:4,type:"mc",
+ q:"In New York kun je bijna niet verdwalen: je loopt gewoon 'drie blokken omhoog en twee naar links'. Verklaar waardoor dit komt.",
+ opts:["New York heeft een grid: een rechthoekig stratenpatroon met rechte straten en blokken.","New York is een koloniale dubbelstad met een oud en een nieuw deel.","New York is een satellietstad van Washington.","New York heeft kronkelige straatjes, waardoor je alles snel vindt."],
+ uitleg:"Een grid is een rechthoekig stratenpatroon. De straten kruisen elkaar haaks, daardoor is het overzichtelijk en kun je je makkelijk oriënteren."},
+{id:"c4",p:"2.2",lvl:4,type:"mc",
+ q:"Je bent op vakantie in een stad in Marokko. In het ene deel loop je door smalle, kronkelige steegjes met een oude markt. In het andere deel zijn brede, rechte lanen met gebouwen in Europese stijl uit de tijd dat Frankrijk er de baas was. Analyseer welk soort stad dit is.",
+ opts:["Een koloniale dubbelstad","Een grid","Een satellietstad","Een stedelijk netwerk"],
+ uitleg:"Een koloniale dubbelstad heeft een oud centrum (de oorspronkelijke stad) en een modern stadsdeel dat in de koloniale tijd is gebouwd."},
+{id:"c5",p:"2.2",lvl:4,type:"mc",
+ q:"Vergelijk de inwonertallen van de grootste steden in vier landen. In welk land is sprake van een primate city?",
+ opts:["Land 1: 8 miljoen - 0,6 miljoen - 0,5 miljoen","Land 2: 3,7 miljoen - 1,9 miljoen - 1,5 miljoen","Land 3: 0,9 miljoen - 0,7 miljoen - 0,6 miljoen","Land 4: 2 miljoen - 1,8 miljoen - 1,7 miljoen"],
+ uitleg:"Een primate city is de grootste stad van een land en is véél groter dan de andere steden. In land 1 is de grootste stad ruim tien keer zo groot als nummer 2."},
+{id:"c6",p:"2.2",lvl:4,type:"mc",
+ q:"Almere werd gebouwd op enige afstand van Amsterdam, toen Amsterdam te vol raakte. Verklaar welk soort stad Almere daardoor is en waarom die gebouwd werd.",
+ opts:["Een satellietstad, gebouwd om de oude stad te ontlasten.","Een primate city, omdat het de grootste stad van Nederland is.","Een koloniale dubbelstad, omdat het een oud en nieuw deel heeft.","Een megastad, omdat het meer dan 10 miljoen inwoners heeft."],
+ uitleg:"Een satellietstad is een nieuwe stad op enige afstand van een oude stad, bedoeld om die oude stad te ontlasten (bijvoorbeeld bij woningnood en drukte)."},
+{id:"c7",p:"2.2",lvl:4,type:"mc",
+ q:"Lotte woont in Delft, gaat naar school in Den Haag, werkt in het weekend in Rotterdam en gaat naar concerten in Amsterdam. Ze reist met de trein. Welk begrip past het best bij het gebied waarin Lotte leeft?",
+ opts:["Een stedelijk netwerk","Een primate city","Een koloniale dubbelstad","Landelijk gebied"],
+ uitleg:"Een stedelijk netwerk is een groep steden die op veel manieren met elkaar verbonden zijn: door wegen, treinen, werk, school en vrije tijd. De Randstad is daar een voorbeeld van."},
+{id:"c8",p:"2.2",lvl:5,type:"mc",
+ q:"Veel grote steden in Afrika en Zuid-Amerika liggen aan de kust. Welke verklaring is het sterkst?",
+ opts:["Geschiedenis: in de koloniale tijd werden havensteden gebouwd om grondstoffen per schip naar Europa te brengen.","Gebiedskenmerken: aan de kust is de grond altijd het vruchtbaarst.","Relatieve ligging: de kust ligt altijd centraal in een land.","Een grid past alleen aan de kust."],
+ uitleg:"Kolonisten kwamen per schip en wilden grondstoffen en producten naar Europa vervoeren. Daarom ontstonden belangrijke steden aan de kust. Dit is de factor geschiedenis (kolonie)."},
+{id:"c9",p:"2.2",lvl:5,type:"mc",
+ q:"Iemand zegt: 'Een primate city is altijd de hoofdstad van een land.' Beoordeel deze uitspraak.",
+ opts:["Onjuist: bij een primate city gaat het erom dat de stad veel groter en belangrijker is dan de andere steden, niet waar de regering zit.","Juist: de regering zit altijd in de grootste stad.","Juist: een primate city is een ander woord voor hoofdstad.","Onjuist: een primate city is altijd een kleine stad."],
+ uitleg:"Vaak is een primate city ook de hoofdstad (zoals Lima of Parijs), maar dat hoort niet bij de definitie. De definitie gaat over grootte en belang op economisch, politiek en cultureel gebied."},
+{id:"c10",p:"2.2",lvl:4,type:"mc",
+ q:"In het Ruhrgebied in Duitsland groeiden in de 19e eeuw veel steden heel snel, omdat er veel steenkool in de grond zat. Welke factor verklaart dit?",
+ opts:["Gebiedskenmerken: grondstoffen","Relatieve ligging: centraal in Europa","Geschiedenis: het was een kolonie","Stratenpatroon: een grid"],
+ uitleg:"Grondstoffen zoals steenkool zijn een gebiedskenmerk. Mijnen en fabrieken trokken veel arbeiders aan, waardoor steden snel groeiden."},
+{id:"c11",p:"2.2",lvl:4,type:"mc",
+ q:"Utrecht Centraal is het drukste treinstation van Nederland: vanuit Utrecht ga je makkelijk naar alle kanten van het land. Welke factor verklaart dit vooral?",
+ opts:["De relatieve ligging: Utrecht ligt midden in het land, tussen veel andere steden.","De geschiedenis: Utrecht was een kolonie.","Gebiedskenmerken: in Utrecht zitten veel grondstoffen.","Utrecht is een satellietstad van Amsterdam."],
+ uitleg:"Relatieve ligging gaat over de ligging ten opzichte van andere plaatsen. Doordat Utrecht centraal ligt, komen er veel verbindingen samen."},
+{id:"c12",p:"2.2",lvl:5,type:"mc",
+ q:"Een land heeft een primate city waar bijna alle bedrijven, universiteiten en ministeries zitten. Beoordeel welk nadeel dit voor het land heeft.",
+ opts:["De rest van het land blijft achter, en de grote stad raakt overvol.","Alle steden worden even groot.","Er ontstaat vanzelf een stedelijk netwerk.","Er is minder urbanisatie naar de grote stad."],
+ uitleg:"Als alles in één stad zit, trekken mensen daarheen (urbanisatie). Die stad wordt overvol (files, woningnood), terwijl andere gebieden weinig werk en voorzieningen hebben."},
+{id:"c13",p:"2.2",lvl:4,type:"mc",
+ q:"Het oude centrum van Amsterdam heeft gebogen grachten en smalle straatjes. Manhattan in New York heeft rechte straten in blokken. Verklaar dit verschil in stratenpatroon.",
+ opts:["Manhattan is vooraf volgens een plan in blokken ingedeeld; oude Europese centra zijn eeuwenlang stap voor stap gegroeid.","Amsterdam heeft meer inwoners dan New York.","In Amerika mogen straten niet gebogen zijn.","Amsterdam is een koloniale dubbelstad."],
+ uitleg:"Een grid ontstaat als een stad vooraf wordt gepland. Oude steden groeiden langzaam en volgden water, wegen en oude grenzen, daardoor zijn de straten onregelmatig."},
+{id:"c14",p:"2.2",lvl:5,type:"mc",
+ q:"Bijna alle grote steden van Australië liggen aan de kust. Welke combinatie van factoren verklaart dit het best?",
+ opts:["Het binnenland is droog en onvruchtbaar (gebiedskenmerken) en de kolonisten kwamen per schip aan (geschiedenis).","Het binnenland ligt te centraal (relatieve ligging) en er zijn te veel rivieren.","Aan de kust zijn alle steden satellietsteden.","Australië heeft een primate city in het binnenland."],
+ uitleg:"Twee factoren werken samen: in het droge binnenland is de grond onvruchtbaar, en de Europese kolonisten stichtten hun steden bij de havens waar ze aankwamen."},
+{id:"c15",p:"2.2",lvl:5,type:"mc",
+ q:"Een land wil de drukte in de hoofdstad verminderen. Beoordeel welk plan het best past bij het idee van een satellietstad.",
+ opts:["Op 30 km van de hoofdstad een nieuwe stad bouwen met woningen en een snelle treinverbinding.","In het centrum van de hoofdstad extra hoge flats bouwen.","Alle inwoners verplichten in de hoofdstad te blijven.","De straten in de hoofdstad omleggen tot een grid."],
+ uitleg:"Een satellietstad is een nieuwe stad op enige afstand van de oude stad, om die te ontlasten. Een goede verbinding zorgt dat mensen er willen wonen."},
+
+/* ===== 2.2 Open ===== */
+{id:"d1",p:"2.2",lvl:4,type:"open",
+ q:"Verklaar met twee factoren uit 2.2 waarom Amsterdam vroeger uitgroeide tot een belangrijke stad.",
+ kw:[["rivier","water","amstel","het ij","zee","haven","gebiedskenmerk"],["handel","handelsroute","relatieve ligging","ligging","schepen","europa"],["geschiedenis","voc","kolonie","gouden eeuw","koloni"]],need:2,
+ model:"1) Gebiedskenmerken: Amsterdam ligt aan water (de Amstel en het IJ), met verbinding naar zee, dus er kon een haven komen. 2) Relatieve ligging: Amsterdam lag op belangrijke handelsroutes. 3) Geschiedenis: in de Gouden Eeuw (VOC, koloniën) werd de stad rijk door handel."},
+{id:"d2",p:"2.2",lvl:6,type:"open",
+ q:"Utrecht groeit zo hard dat er te weinig woningen zijn. Ontwerp een satellietstad voor Utrecht. Beschrijf waar je hem bouwt, hoe hij verbonden is met Utrecht en welke voorzieningen er komen.",
+ kw:[["km","kilometer","afstand","buiten","naast","bij","in de buurt"],["trein","bus","tram","ov","snelweg","fietspad","verbinding","metro"],["woning","huizen","flats","appartement"],["school","winkel","supermarkt","sport","park","voorziening","huisarts"],["ontlast","ontlasten","minder druk","drukte"]],need:3,
+ model:"Ik bouw de satellietstad op ongeveer 15 km van Utrecht, zodat de oude stad wordt ontlast. Er komt een snelle tram- of treinverbinding en een snelfietspad naar Utrecht. In de stad komen betaalbare woningen, scholen, een supermarkt, sportvelden en een huisarts, zodat mensen er niet voor alles naar Utrecht hoeven."},
+{id:"d3",p:"2.2",lvl:5,type:"open",
+ q:"Parijs heeft ongeveer 11 miljoen inwoners (met omgeving). De tweede stad van Frankrijk, Lyon, heeft er ongeveer 2 miljoen. Beoordeel of Parijs een primate city is. Gebruik de kenmerken van een primate city.",
+ kw:[["groter","grootste","veel meer","5 keer","vijf keer","11 miljoen"],["economisch","economie","bedrijven","werk"],["politiek","regering","hoofdstad","president"],["cultureel","cultuur","musea","louvre","mode","kunst"]],need:2,
+ model:"Ja, Parijs is een primate city. Het is de grootste stad van Frankrijk en ruim vijf keer zo groot als Lyon. Bovendien is Parijs het belangrijkst op economisch gebied (bedrijven), politiek gebied (regering) en cultureel gebied (musea, mode)."},
+{id:"d4",p:"2.2",lvl:4,type:"open",
+ q:"Vergelijk een grid met het stratenpatroon van een oud stadscentrum. Noem een voordeel en een nadeel van een grid.",
+ kw:[["rechthoekig","recht","blokken","haaks"],["makkelijk","orienteren","vinden","overzicht","verdwalen","navigeren","snel bouwen"],["saai","eentonig","hard rijden","lange rechte","landschap","sfeer","geen gezelligheid"]],need:2,
+ model:"Een grid heeft rechte straten die elkaar haaks kruisen, in rechthoekige blokken. Een oud centrum heeft vaak kronkelige, smalle straten. Voordeel van een grid: overzichtelijk, je verdwaalt niet en het is makkelijk te plannen. Nadeel: het kan eentonig zijn en houdt geen rekening met het landschap (heuvels, rivieren)."},
+{id:"d5",p:"2.2",lvl:6,type:"open",
+ q:"Je bouwt in Minecraft een nieuwe stad op een nieuwe wereld. Bedenk waar je de stad plaatst en welk stratenpatroon je kiest. Beargumenteer je keuzes met twee factoren uit 2.2.",
+ kw:[["grid","rechthoekig","blokken"],["rivier","water","zee","kust","grond","grondstof","erts","vruchtbaar","gebiedskenmerk"],["relatieve ligging","ligging","handelsroute","andere steden","dorpen","verbinding","centraal","villagers"]],need:2,
+ model:"Ik bouw de stad aan een rivier bij de kust (gebiedskenmerk: water, vruchtbare grond en grondstoffen zoals ijzererts in de buurt). Hij ligt centraal tussen andere dorpen, zodat er een handelsroute ontstaat (relatieve ligging). Ik kies een grid, omdat dat overzichtelijk is en makkelijk uit te breiden."},
+{id:"d6",p:"2.2",lvl:4,type:"open",
+ q:"Analyseer waarom een koloniale dubbelstad uit twee duidelijk verschillende delen bestaat.",
+ kw:[["oud","oude","oorspronkelijk","centrum"],["kolonie","koloniale","kolonisten","europeanen","europees"],["modern","nieuw","nieuwe","breed","brede","recht"]],need:2,
+ model:"Er was eerst een oude stad met een eigen centrum. In de koloniale tijd bouwden de kolonisten (Europeanen) ernaast een eigen, modern stadsdeel met brede, rechte straten. Zo ontstonden twee verschillende delen."},
+{id:"d7",p:"2.2",lvl:5,type:"open",
+ q:"Beargumenteer of het voor jongeren een voordeel is om in een stedelijk netwerk zoals de Randstad te wonen. Geef twee argumenten.",
+ kw:[["verbonden","trein","ov","reizen","bus","snelweg","verbinding"],["werk","baan","banen","bijbaan","stage"],["studie","universiteit","hogeschool","opleiding","school"],["keuze","voorzieningen","uitgaan","concert","sport","winkels"]],need:2,
+ model:"Ja: 1) De steden zijn goed met elkaar verbonden (trein, bus, wegen), dus je kunt makkelijk in een andere stad studeren of werken. 2) Je hebt veel keuze in opleidingen, banen en voorzieningen zoals concerten en sport. Een nadeel kan zijn dat het druk is en huizen duur zijn."},
+{id:"d8",p:"2.2",lvl:6,type:"open",
+ q:"Lima is een primate city: bijna een derde van alle Peruanen woont er, en de stad is overvol. Bedenk een plan met twee maatregelen om Lima te ontlasten. Leg uit hoe elke maatregel helpt.",
+ kw:[["satellietstad","nieuwe stad"],["andere steden","spreiden","verplaatsen","ministerie","bedrijven","universiteit","platteland"],["ov","metro","trein","bus","verbinding","weg"],["werk","banen","voorzieningen","school","ziekenhuis"]],need:2,
+ model:"1) Een satellietstad bouwen op enige afstand van Lima met woningen en een snelle verbinding; zo hoeven nieuwe inwoners niet in de overvolle stad te wonen. 2) Ministeries, bedrijven of een universiteit verplaatsen naar andere steden in Peru; dan ontstaat daar werk en trekken minder mensen naar Lima."},
+{id:"d9",p:"2.2",lvl:4,type:"open",
+ q:"Veel Nederlandse steden liggen aan een rivier, zoals Nijmegen, Arnhem, Deventer en Rotterdam. Verklaar waarom steden vroeger vaak aan een rivier ontstonden. Geef twee redenen.",
+ kw:[["handel","vervoer","schip","schepen","transport","varen","boot"],["drinkwater","water","vis","vruchtbaar","landbouw","eten"],["verdediging","brug","oversteek","kruispunt"]],need:2,
+ model:"1) Over de rivier kon je goederen vervoeren per schip; dat was goed voor de handel. 2) De rivier gaf water (om te drinken, te vissen) en vruchtbare grond voor landbouw. Ook was een plek waar je de rivier kon oversteken handig voor een stad."},
+{id:"d10",p:"2.2",lvl:5,type:"open",
+ q:"Iemand beweert: 'Waar een stad ligt, wordt alleen bepaald door de natuur.' Beoordeel deze bewering. Gebruik een voorbeeld.",
+ kw:[["niet","onjuist","oneens","klopt niet","ook"],["relatieve ligging","ligging","handelsroute","andere plaatsen","centraal"],["geschiedenis","kolonie","koloniale","kolonisten"]],need:2,
+ model:"Dat klopt niet helemaal. De natuur (gebiedskenmerken zoals rivieren en grondstoffen) speelt een rol, maar ook de relatieve ligging (bijvoorbeeld op een handelsroute, zoals Rotterdam) en de geschiedenis (bijvoorbeeld havensteden die in de koloniale tijd zijn gebouwd)."},
+{id:"d11",p:"2.2",lvl:6,type:"open",
+ q:"Je ontwerpt een fantasieland voor een game. De hoofdstad moet een primate city worden. Bedenk welke kenmerken je deze stad geeft, zodat spelers meteen zien dat het een primate city is.",
+ kw:[["grootste","veel groter","veel meer inwoners","miljoen","groot"],["economisch","bedrijven","werk","handel","bank","haven"],["politiek","regering","koning","paleis","parlement"],["cultureel","cultuur","museum","musea","universiteit","stadion","theater"]],need:3,
+ model:"De stad is veel groter dan alle andere steden (bijvoorbeeld 5 miljoen inwoners, terwijl de tweede stad er 300.000 heeft). Er zitten de banken, grote bedrijven en de haven (economisch), het paleis en het parlement (politiek) en de musea, de universiteit en het grote stadion (cultureel)."},
+{id:"d12",p:"2.2",lvl:4,type:"open",
+ q:"Vergelijk een land met een stedelijk netwerk met een land met een primate city. Wat is het belangrijkste verschil in de spreiding van de steden?",
+ kw:[["meerdere","verschillende","veel steden","even groot","vergelijkbaar","gespreid"],["een stad","één stad","grootste","veel groter","alles in"],["verbonden","verbinding","samenwerken"]],need:2,
+ model:"Bij een stedelijk netwerk zijn er meerdere steden van ongeveer vergelijkbaar belang die op veel manieren met elkaar verbonden zijn (zoals de Randstad). Bij een primate city is er één stad die veel groter en belangrijker is dan alle andere; alles is daar geconcentreerd."},
+{id:"d13",p:"2.2",lvl:6,type:"open",
+ q:"Een groep Nederlandse jongeren mag een nieuwe wijk ontwerpen met een eigen stratenpatroon. Bedenk of je kiest voor een grid of voor een ander patroon, en beargumenteer je keuze met een voordeel en een nadeel.",
+ kw:[["grid","rechthoekig","blokken","kronkel","gebogen","rondje","straatjes"],["voordeel","makkelijk","overzicht","veilig","gezellig","verdwalen","snel"],["nadeel","saai","eentonig","hard rijden","verdwalen","onoverzichtelijk","langer"]],need:2,
+ model:"Bijvoorbeeld: ik kies een grid, omdat het overzichtelijk is en je makkelijk de weg vindt (voordeel). Een nadeel is dat lange rechte straten saai zijn en auto's er hard kunnen rijden; daarom zet ik er drempels en bomen in."}
+];
+
+/* ---------- Hulpfuncties ---------- */
+function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\s+/g," ");}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+var LVL={4:"Analyseren",5:"Evalueren",6:"Creëren"};
+
+/* ---------- Thema ---------- */
+var root=document.documentElement, themeBtn=document.getElementById("themeBtn");
+function currentDark(){var t=root.getAttribute("data-theme");if(t)return t==="dark";return window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;}
+function paintBtn(){themeBtn.textContent=currentDark()?"Licht":"Donker";}
+try{var saved=localStorage.getItem("ak-theme");if(saved)root.setAttribute("data-theme",saved);}catch(e){}
+paintBtn();
+themeBtn.addEventListener("click",function(){var next=currentDark()?"light":"dark";root.setAttribute("data-theme",next);try{localStorage.setItem("ak-theme",next);}catch(e){}paintBtn();});
+if(window.matchMedia){var mq=window.matchMedia("(prefers-color-scheme: dark)");if(mq.addEventListener)mq.addEventListener("change",paintBtn);}
+
+/* ---------- Toets samenstellen ---------- */
+var seen={}; var current=[]; var checked=false;
+function pickSet(){
+  var best=null;
+  for(var tries=0;tries<300;tries++){
+    var fresh=BANK.filter(function(q){return !seen[q.id];});
+    var src=function(type,p){var f=fresh.filter(function(q){return q.type===type&&q.p===p;});var all=BANK.filter(function(q){return q.type===type&&q.p===p;});
+      return shuffle(f).concat(shuffle(all.filter(function(q){return f.indexOf(q)<0;})));};
+    var mcA=Math.random()<.5?2:3, opA=5-mcA; /* evenwicht 2.1 / 2.2 */
+    var set=src("mc","2.1").slice(0,mcA).concat(src("mc","2.2").slice(0,5-mcA),src("open","2.1").slice(0,opA),src("open","2.2").slice(0,5-opA));
+    var c6=set.filter(function(q){return q.lvl===6;}).length;
+    var c5=set.filter(function(q){return q.lvl===5;}).length;
+    var c4=set.filter(function(q){return q.lvl===4;}).length;
+    var ok=c6>=2&&c6<=3&&c5>=2&&c4>=2;
+    if(ok){best=set;break;}
+    if(!best)best=set;
+  }
+  var notSeen=BANK.filter(function(q){return !seen[q.id];}).length;
+  if(notSeen<10)seen={};
+  best.forEach(function(q){seen[q.id]=true;});
+  /* MC en open door elkaar, maar per paragraaf geordend */
+  return shuffle(best).sort(function(a,b){return a.p<b.p?-1:a.p>b.p?1:0;});
+}
+
+function render(){
+  current=pickSet(); checked=false;
+  var form=document.getElementById("quiz"); var html="";
+  current.forEach(function(q,i){
+    html+='<div class="q" id="q'+i+'"><div class="qhead"><span class="num">Vraag '+(i+1)+'</span>'+
+      '<span class="chip">Par. '+q.p+'</span><span class="chip">'+(q.type==="mc"?"Meerkeuze":"Open vraag")+'</span><span class="chip">'+LVL[q.lvl]+'</span></div>'+
+      '<p class="qtext">'+esc(q.q)+'</p>';
+    if(q.type==="mc"){
+      q._opts=shuffle(q.opts.map(function(t,k){return {t:t,good:k===0};}));
+      html+='<div class="opts" role="radiogroup">';
+      q._opts.forEach(function(o,k){html+='<label class="opt"><input type="radio" name="r'+i+'" value="'+k+'"><span>'+String.fromCharCode(65+k)+'. '+esc(o.t)+'</span></label>';});
+      html+='</div>';
+    }else{
+      html+='<label for="t'+i+'" style="position:absolute;left:-9999px">Jouw antwoord</label><textarea id="t'+i+'" placeholder="Typ hier je antwoord in hele zinnen..."></textarea>';
+    }
+    html+='<div class="fb" id="fb'+i+'"></div></div>';
+  });
+  form.innerHTML=html;
+  form.querySelectorAll(".opt input").forEach(function(inp){inp.addEventListener("change",function(){
+    var g=inp.closest(".opts");g.querySelectorAll(".opt").forEach(function(l){l.classList.remove("sel");});inp.closest(".opt").classList.add("sel");});});
+  var sc=document.getElementById("score");sc.className="score";sc.innerHTML="";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function check(){
+  var total=0;
+  current.forEach(function(q,i){
+    var box=document.getElementById("q"+i), fb=document.getElementById("fb"+i), cls, title, body="";
+    if(q.type==="mc"){
+      var sel=box.querySelector('input[type=radio]:checked');
+      var labels=box.querySelectorAll(".opt");
+      labels.forEach(function(l,k){l.classList.remove("right","wrong");if(q._opts[k].good)l.classList.add("right");});
+      if(!sel){cls="bad";title="Niet beantwoord";}
+      else if(q._opts[+sel.value].good){cls="ok";title="Goed!";total+=1;}
+      else{cls="bad";title="Helaas, fout";labels[+sel.value].classList.add("wrong");}
+      body='<div>'+esc(q.uitleg)+'</div>';
+    }else{
+      var ans=norm(document.getElementById("t"+i).value), hits=0;
+      q.kw.forEach(function(g){if(g.some(function(k){return ans.indexOf(norm(k))>=0;}))hits++;});
+      if(ans.trim().length<8){cls="bad";title="Niet (genoeg) beantwoord";}
+      else if(hits>=q.need){cls="ok";title="Goed! Je noemt de belangrijkste punten.";total+=1;}
+      else if(hits>0){cls="half";title="Deels goed. Er ontbreekt nog iets.";total+=0.5;}
+      else{cls="bad";title="Nog niet goed. Vergelijk je antwoord met het modelantwoord.";}
+      body='<div class="model"><b>Modelantwoord:</b> '+esc(q.model)+'</div>';
+    }
+    fb.className="fb show "+cls; fb.innerHTML='<strong class="t">'+title+'</strong>'+body;
+  });
+  var sc=document.getElementById("score");
+  var cijfer=Math.max(1,Math.round((1+9*total/current.length)*10)/10);
+  var msg=total>=8?"Top gedaan!":total>=5.5?"Voldoende, maar kijk de fouten nog even na.":"Lees de uitleg goed door en probeer daarna nieuwe vragen.";
+  sc.innerHTML='Je score: <b>'+String(total).replace(".",",")+' van de '+current.length+'</b> punten (cijfer ongeveer '+String(cijfer).replace(".",",")+'). '+msg+
+    '<br><span style="font-size:.9rem;color:var(--muted)">Open vragen worden automatisch nagekeken op kernwoorden. Vergelijk je antwoord altijd zelf met het modelantwoord.</span>';
+  sc.className="score show"; checked=true;
+  sc.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+document.getElementById("checkBtn").addEventListener("click",check);
+document.getElementById("newBtn").addEventListener("click",render);
+render();
+</script>
+</body>
+</html>
