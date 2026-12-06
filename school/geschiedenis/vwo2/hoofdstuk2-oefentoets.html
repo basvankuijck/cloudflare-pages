@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Geschiedenis H2 – Hervorming en Opstand (oefentoets)</title>
+<script>
+// Thema zo vroeg mogelijk zetten, om flitsen te voorkomen
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('thema-h2'); } catch (e) {}
+  if (t !== 'light' && t !== 'dark') {
+    t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<style>
+:root {
+  --bg: #f4f1ea;
+  --card: #ffffff;
+  --text: #1f2430;
+  --muted: #5a6172;
+  --border: #d8d3c6;
+  --accent: #7a2e1d;
+  --accent-text: #ffffff;
+  --accent-soft: #f3e4de;
+  --good: #1b6e3a;
+  --good-bg: #e0f3e6;
+  --bad: #a62626;
+  --bad-bg: #fbe3e3;
+  --model-bg: #eef3fb;
+  --model-border: #b9cbe8;
+  --focus: #1a5fd0;
+}
+:root[data-theme="dark"] {
+  --bg: #15171c;
+  --card: #1f232b;
+  --text: #e8e9ee;
+  --muted: #a3a9b8;
+  --border: #353b48;
+  --accent: #e0916f;
+  --accent-text: #1a1008;
+  --accent-soft: #33261f;
+  --good: #6fd493;
+  --good-bg: #17301f;
+  --bad: #ff8d8d;
+  --bad-bg: #3a1c1c;
+  --model-bg: #1a2436;
+  --model-border: #34507f;
+  --focus: #7db0ff;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.55;
+  font-size: 1.05rem;
+}
+.wrap { max-width: 820px; margin: 0 auto; padding: 16px 14px 60px; }
+header { margin-bottom: 18px; }
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 8px 0 6px; }
+.sub { color: var(--muted); margin: 0 0 14px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; }
+button {
+  font: inherit;
+  min-height: 48px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 2px solid var(--accent);
+  background: var(--card);
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 600;
+  touch-action: manipulation;
+}
+button.primary { background: var(--accent); color: var(--accent-text); }
+button:hover { filter: brightness(1.06); }
+button:focus-visible, textarea:focus-visible, label.opt:focus-within {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+button:disabled { opacity: .55; cursor: not-allowed; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  margin: 14px 0;
+}
+.qhead { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
+.num {
+  background: var(--accent); color: var(--accent-text);
+  width: 32px; height: 32px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 700; flex: none;
+}
+.tag { font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.qtext { margin: 6px 0 12px; font-weight: 600; white-space: pre-line; }
+label.opt {
+  display: flex; align-items: flex-start; gap: 12px;
+  min-height: 48px;
+  padding: 10px 12px;
+  margin: 8px 0;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+}
+label.opt input { margin-top: 5px; width: 20px; height: 20px; flex: none; accent-color: var(--accent); }
+label.opt.picked { border-color: var(--accent); background: var(--accent-soft); }
+label.opt.correct { border-color: var(--good); background: var(--good-bg); }
+label.opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+.locked label.opt { cursor: default; }
+textarea {
+  width: 100%;
+  min-height: 130px;
+  padding: 12px;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  resize: vertical;
+}
+.fb { margin-top: 12px; padding: 12px 14px; border-radius: 12px; }
+.fb.good { background: var(--good-bg); border-left: 5px solid var(--good); }
+.fb.bad { background: var(--bad-bg); border-left: 5px solid var(--bad); }
+.fb.model { background: var(--model-bg); border-left: 5px solid var(--model-border); }
+.fb strong.lead { display: block; margin-bottom: 4px; }
+.fb p { margin: 6px 0 0; }
+.actions { margin-top: 22px; }
+.score {
+  margin-top: 16px; padding: 16px; border-radius: 14px;
+  background: var(--accent-soft); border: 2px solid var(--accent);
+  font-size: 1.1rem;
+}
+.hidden { display: none; }
+.end { color: var(--muted); font-size: .9rem; margin-top: 18px; }
+@media (max-width: 520px) {
+  h1 { font-size: 1.35rem; }
+  body { font-size: 1rem; }
+  .toolbar button { flex: 1 1 100%; }
+  .actions button { width: 100%; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Geschiedenis H2 – Hervorming en Opstand (oefentoets)</h1>
+    <p class="sub">Deze toets gaat over paragraaf 2.1 t/m 2.3: Renaissance en humanisme, onrust in de kerk en onrust in de Nederlanden. Je krijgt 10 vragen: 5 meerkeuzevragen en 5 open vragen.</p>
+    <div class="toolbar">
+      <button type="button" id="nieuw" class="primary">Nieuwe vragen</button>
+      <button type="button" id="thema" aria-pressed="false">Donkere modus</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="vragen"></div>
+    <div class="actions">
+      <button type="button" id="controleer" class="primary">Controleer</button>
+    </div>
+    <div id="score" class="score hidden" role="status" aria-live="polite"></div>
+    <p class="end">Schrijf bij de open vragen eerst je eigen antwoord op. Na het controleren zie je een modelantwoord om je antwoord mee te vergelijken.</p>
+  </main>
+</div>
+
+<script>
+"use strict";
+
+/* ===================== VRAAGPOOL ===================== */
+// l = soort vraag: 'r' onthouden, 'a' uitleggen/vergelijken/beoordelen, 'o' zelf bedenken of ontwerpen
+var POOL = [];
+function mc(l, q, ok, bad, u, s) { POOL.push({ type: 'mc', l: l, q: q, ok: ok, bad: bad, u: u, s: !!s }); }
+function op(l, q, m, t, s) { POOL.push({ type: 'open', l: l, q: q, m: m, t: t, s: !!s }); }
+
+/* ---------- Meerkeuze ---------- */
+mc('r', "Wat betekent het woord 'renaissance' letterlijk?",
+  "Wedergeboorte van de Oudheid",
+  ["Terugkeer van de Middeleeuwen", "Vernieuwing van de kerk", "Ontdekking van nieuwe landen"],
+  "Renaissance betekent 'wedergeboorte'. Mensen namen de kunst en de ideeën uit de Griekse en Romeinse Oudheid weer als voorbeeld.");
+
+mc('r', "Waar en wanneer begon de Renaissance?",
+  "In Italië, in de 14e eeuw",
+  ["In Nederland, in de 14e eeuw", "In Italië, in de 16e eeuw", "In Duitsland, in de 12e eeuw"],
+  "De Renaissance begon in de 14e eeuw in Italië. Pas in de 16e eeuw bereikte ze Noordwest-Europa.");
+
+mc('a', "Een toerist in Florence ziet een schilderij waarop mensen levensecht lijken, de ruimte diepte heeft en elk detail te zien is. Wat verklaart deze manier van schilderen het beste?",
+  "Schilders bestudeerden het menselijk lichaam en gebruikten perspectief, naar voorbeeld van de Oudheid",
+  ["Schilders mochten van de kerk alleen nog maar echte mensen tekenen", "Schilders wilden bewust laten zien dat het leven op aarde onbelangrijk is", "Schilders hadden dankzij de boekdrukkunst geen kleuren meer nodig"],
+  "Renaissanceschilders wilden realistisch schilderen: met kennis van anatomie (zoals Leonardo da Vinci), perspectief en veel details. Het voorbeeld uit de Oudheid inspireerde hen.", true);
+
+mc('a', "Waarom is het logisch dat de Renaissance juist in Italië begon?",
+  "Italië had rijke stadstaten die geld uitgaven aan kunst, en overal lagen nog ruïnes en beelden uit de Oudheid",
+  ["Italië had één machtige koning die alle kunstenaars in dienst nam", "In Italië was de Oudheid nooit geweest, dus mensen waren er nieuwsgierig naar", "Italië was het enige land met een kerk"],
+  "Steden als Venetië, Florence en Genua waren rijk en lieten kunst en gebouwen maken. De ruïnes en beelden uit de Romeinse tijd waren een bron van inspiratie.");
+
+mc('a', "Een klasgenoot zet bij een foto van een feestje op Instagram: 'Geniet nu, je leeft maar één keer!' Bij welk idee uit de Renaissance past dit het best?",
+  "Carpe diem: het leven op aarde is waardevol, dus geniet ervan",
+  ["Memento mori: bedenk dat je doodgaat en dat het leven pas na de dood telt", "Predestinatie: God heeft al bepaald wat er met je gebeurt", "Centralisatie: iedereen moet dezelfde regels volgen"],
+  "Humanisten vonden het leven op aarde waardevol (carpe diem). In de Middeleeuwen stond juist 'memento mori' voorop: bedenk dat je dood gaat.", true);
+
+mc('a', "Welke uitspraak past bij het mensbeeld van de humanisten?",
+  "Ieder mens is een uniek individu en het leven op aarde is waardevol",
+  ["Je bent vooral een lid van een groep en je telt pas echt mee na je dood", "Alleen priesters en monniken kunnen de waarheid kennen", "Genieten van het leven is altijd een zonde"],
+  "De middeleeuwse gedachte was: je hoort bij een groep en telt pas na de dood. Humanisten zagen ieder mens als uniek. Het geloof bleef wel belangrijk.");
+
+mc('r', "Waarover ging het boek 'Lof der zotheid' (1511) van Erasmus onder andere?",
+  "Het bespotte hebzuchtige priesters en monniken",
+  ["Het was een handleiding voor het schilderen met perspectief", "Het verdedigde de verkoop van aflaten", "Het beschreef de eerste ontdekkingsreizen"],
+  "In 'Lof der zotheid' maakte Erasmus grappen over hebzuchtige geestelijken. Zo kreeg de kerk kritiek te verduren.");
+
+mc('a', "Wat is een goede verklaring voor de grote invloed van de boeken van Erasmus?",
+  "Door de boekdrukkunst werden boeken goedkoop, waardoor veel meer mensen ze konden lezen",
+  ["De kerk dwong iedereen zijn boeken te kopen", "Erasmus schreef zijn boeken alleen in het Italiaans", "Erasmus was de paus en kon dus alles verspreiden"],
+  "De boekdrukkunst maakte boeken goedkoper. Daardoor bereikten de ideeën van Erasmus (en later van Luther) veel meer mensen.");
+
+mc('r', "Wie bracht de renaissancestijl in de schilderkunst naar Noordwest-Europa?",
+  "Jan van Scorel",
+  ["Leonardo da Vinci", "Girolamo Savonarola", "Lucas Cranach"],
+  "Van Scorel bracht de Italiaanse stijl naar Noordwest-Europa. Leonardo da Vinci werkte in Italië.");
+
+mc('r', "Wat gebeurde er in 1498 met Savonarola?",
+  "Hij werd opgehangen en verbrand als ketter",
+  ["Hij werd gekozen tot paus", "Hij sloeg zijn stellingen aan de kerkdeur", "Hij ontving een beschermbrief van Karel V"],
+  "Savonarola preekte in Florence tegen de luxe en macht van geestelijken. In 1498 werd hij als ketter opgehangen en verbrand, maar de kritiek ging door.");
+
+mc('a', "Waarom ging de kritiek op de kerk door na de dood van Savonarola?",
+  "Veel geestelijken leefden nog steeds niet zoals ze preekten, bijvoorbeeld met rijkdom, meerdere baantjes en een paus die als vorst leefde",
+  ["Omdat de nieuwe paus de kritiek zelf betaalde", "Omdat alle geestelijken na 1498 plotseling arm werden", "Omdat niemand zich meer voor de kerk interesseerde"],
+  "De oorzaak van de kritiek (de levenswijze van de geestelijken) was niet verdwenen. Daarom bleven mensen klagen.");
+
+mc('a', "Waarom was de verkoop van aflaten in strijd met wat Luther geloofde?",
+  "Luther vond dat alleen God zonden vergeeft, op grond van oprecht geloof en een goed leven. Dat kun je niet kopen",
+  ["Luther vond dat alleen de paus zonden kon vergeven, maar dan gratis", "Luther vond dat zonden helemaal niet bestonden", "Luther vond dat aflaten alleen voor Duitsers bedoeld waren"],
+  "Aflaten werden verkocht om de Sint-Pieterskerk te bouwen (vanaf 1506). Volgens Luther had je geen priesters of geld nodig: God vergeeft op grond van oprecht geloof.", true);
+
+mc('r', "Wat gebeurde er in 1517?",
+  "Luther maakte zijn 95 stellingen bekend",
+  ["De paus sprak de ban uit over Luther", "De Vrede van Augsburg werd gesloten", "Het Smeekschrift werd aangeboden"],
+  "In 1517 maakte Luther zijn 95 stellingen bekend. In 1521 volgde de ban door de paus.");
+
+mc('a', "Luther werd in 1521 door de paus in de ban gedaan en door Karel V vogelvrij verklaard, maar hij werd niet opgepakt. Wat is de beste verklaring?",
+  "Duitse vorsten beschermden hem",
+  ["Karel V was het stiekem met hem eens", "Luther was al vertrokken naar Genève", "De paus trok de ban in"],
+  "Duitse vorsten beschermden Luther. Daardoor kon zijn beweging blijven groeien.");
+
+mc('a', "Stel: je woont in 1556 in een Duits gebied waar de vorst lutheraans is, maar jij bent katholiek. Wat zegt de Vrede van Augsburg (1555) hierover?",
+  "In het gebied van de vorst geldt het geloof van de vorst, dus ook voor jou",
+  ["Iedere inwoner mag zelf kiezen welk geloof hij heeft", "De keizer bepaalt in alle gebieden het geloof", "Alleen katholieken mogen nog in Duitsland wonen"],
+  "Volgens de Vrede van Augsburg bepaalt elke vorst het geloof in zijn eigen gebied. Het gaf dus geen vrijheid voor de gewone burger.", false);
+
+mc('a', "Je loopt een kerk binnen. Het is er kaal, er hangen geen beelden en de predikant is gekozen door de voornaamste leden van de gemeente. Wat voor kerk is dit?",
+  "Een protestantse kerk",
+  ["Een katholieke kerk onder leiding van de paus", "Een kerk van de inquisitie", "Een Romeinse tempel uit de Oudheid"],
+  "Protestantse kerken zijn sober en zonder beelden. Predikanten worden gekozen door de voornaamste leden van de gemeente, niet aangesteld door de paus.");
+
+mc('a', "Welke zin past bij Calvijn en niet bij Luther?",
+  "God heeft al bepaald wie in de hemel en wie in de hel komt",
+  ["Door oprecht te geloven en goed te leven vergeeft God je zonden", "De Bijbel moet in de eigen taal gelezen kunnen worden", "Priesters en dure kerken zijn niet nodig"],
+  "Dit is de predestinatie van Calvijn. Luther dacht dat oprecht geloof en een goed leven voor vergeving zorgen.");
+
+mc('a', "Een vorst geeft een bevel dat duidelijk tegen Gods wil ingaat. Hoe zou Calvijn hierover denken?",
+  "Hij zou zeggen dat je meestal moet gehoorzamen, maar niet als een bevel tegen Gods wil ingaat",
+  ["Hij zou zeggen dat je de vorst nooit mag tegenspreken", "Hij zou zeggen dat een vorst nooit gehoorzaamd hoeft te worden", "Hij zou zeggen dat alleen de paus bevelen mag geven"],
+  "Luther vond dat de vorst door God is aangesteld en dat je je nooit mag verzetten. Calvijn vond: meestal gehoorzamen, behalve als het tegen Gods wil ingaat.", true);
+
+mc('a', "Waarom verspreidde het calvinisme zich naar veel landen, waaronder Nederland?",
+  "In Genève werd (in 1559) een school voor predikanten opgericht, waarvandaan predikanten door Europa trokken",
+  ["Omdat Calvijn zelf alle landen veroverde", "Omdat de vorsten van Europa Calvijn verplicht moesten steunen", "Omdat de paus het calvinisme verspreidde"],
+  "Genève was het centrum van het calvinisme. Daar werden predikanten opgeleid die het geloof over Europa verspreidden, ook naar Nederland.");
+
+mc('r', "Wat is een landvoogd (of landvoogdes)?",
+  "Iemand die namens de landsheer een gebied bestuurt",
+  ["Een rechter van de inquisitie", "Een geestelijke die aflaten verkoopt", "Een edelman die tegen de vorst vecht"],
+  "Karel V en Filips II lieten de Nederlanden besturen door een landvoogd(es), bijvoorbeeld Margaretha van Parma.");
+
+mc('a', "Waarom waren veel edelen en steden tegen de centralisatie van Karel V en Filips II?",
+  "Ze waren bang hun macht en hun privileges te verliezen",
+  ["Ze wilden juist meer belasting betalen aan Brussel", "Ze vonden dat het Duits de enige taal moest worden", "Ze wilden dat de paus de Nederlanden zou besturen"],
+  "Centralisatie betekende: meer regeren vanuit Brussel. Edelen vreesden minder macht, steden vreesden het verlies van hun privileges.", true);
+
+mc('r', "Wat stond er in het Bloedplakkaat van 1550?",
+  "Zware straffen voor protestanten",
+  ["Een verbod op de boekdrukkunst", "Een lijst met privileges voor de steden", "De regel dat elke vorst zijn eigen geloof bepaalt"],
+  "Het Bloedplakkaat was een van de plakkaten tegen het protestantisme, met zware straffen voor ketters.");
+
+mc('a', "Waarom had het Bloedplakkaat in de praktijk weinig effect?",
+  "Stadsbesturen voerden de plakkaten maar weinig uit",
+  ["Er woonden helemaal geen protestanten in de Nederlanden", "Niemand kon lezen wat erin stond", "De paus had het plakkaat verboden"],
+  "De stadsbesturen hielden vaak hun eigen regels aan en voerden de straffen weinig uit. Dat was voor Karel V en later Filips II een probleem.");
+
+mc('a', "Wat was de belangrijkste reden dat Filips II de hertog van Alva naar de Nederlanden stuurde?",
+  "Na de Beeldenstorm wilde hij met harde hand orde en gezag herstellen",
+  ["Om de Renaissance in de Nederlanden te brengen", "Om de handel in Antwerpen te stoppen", "Om Luther te arresteren"],
+  "Na de Beeldenstorm van 1566 stuurde Filips II Alva. Die liet duizenden beeldenstormers ter dood veroordelen en kreeg de bijnaam 'IJzeren hertog'.");
+
+mc('a', "Waarom haalden protestanten in 1566 de beelden en schilderijen uit katholieke kerken?",
+  "Protestanten vonden beelden in kerken niet passen bij hun eenvoudige geloof",
+  ["Omdat de kerken dan gesloten konden worden voor de handel", "Omdat Filips II dat had bevolen", "Omdat zij de beelden wilden verkopen voor de Sint-Pieterskerk"],
+  "Protestantse kerken zijn sober en zonder beelden. Tijdens de Beeldenstorm (beginnend in Vlaanderen) haalden protestanten de beelden uit katholieke kerken.");
+
+mc('a', "In 1566 boden edelen een smeekschrift aan Margaretha van Parma aan. Wat is dit voor soort handeling?",
+  "Een beleefd verzoek van de edelen aan de landvoogdes, bijvoorbeeld om milder te zijn tegenover protestanten",
+  ["Een oorlogsverklaring aan Filips II", "Een bevel van Margaretha aan de edelen", "Een nieuw plakkaat van Karel V"],
+  "Met het Smeekschrift vroegen de edelen op een nette manier aan de landvoogdes om een andere aanpak. Het was nog geen opstand.");
+
+mc('a', "Een stad mag al eeuwen zelf bepalen wie er markt mag houden. De landsheer wil dit nu in Brussel regelen. Welk begrip past bij dat oude recht van de stad?",
+  "Privilege",
+  ["Plakkaat", "Predestinatie", "Inquisitie"],
+  "Een privilege is een voorrecht of eigen recht van een stad of gewest. Steden vreesden dat centralisatie hun privileges zou aantasten.");
+
+mc('a', "Hoe droegen de ontdekkingsreizen (vanaf ongeveer 1500) volgens de leerstof bij aan de kritiek op de kerk?",
+  "Mensen leerden dat de wereld groter en anders was dan gedacht, waardoor ze zelfstandiger gingen denken, ook over geloof",
+  ["Ze bewezen dat de Bijbel niet bestond", "Ze zorgden ervoor dat alle geestelijken naar Amerika vertrokken", "Ze maakten de paus de rijkste man van Europa"],
+  "Door nieuwe ontdekkingen (en boeken) gingen mensen zelfstandiger nadenken. Dat paste bij het humanisme en maakte kritiek op de kerk gemakkelijker.");
+
+mc('r', "Wat is de inquisitie?",
+  "Een kerkelijke rechtbank die ketters opspoort en bestraft",
+  ["Een vergadering van de staten van elk gewest", "Een school voor predikanten in Genève", "Een soort belasting op handel"],
+  "Onder Filips II kreeg de inquisitie veel macht om protestanten op te sporen en te straffen.");
+
+/* ---------- Open vragen ---------- */
+op('a', "Verklaar waarom de Renaissance juist in Italië begon. Noem twee redenen en leg bij elke reden uit hoe die meehielp.",
+  "Reden 1: Italië had rijke stadstaten (Venetië, Florence, Genua). Rijke kooplieden en bestuurders hadden geld om kunstenaars te betalen voor schilderijen, beelden en gebouwen. Reden 2: In Italië lagen ruïnes en beelden uit de Romeinse Oudheid. Die lieten zien wat de Oudheid had gemaakt en gaven kunstenaars inspiratie. (Een derde mogelijke reden: kennis van het lichaam, zoals Leonardo da Vinci die bestudeerde.)",
+  "Goed antwoord: twee redenen plus bij elke reden een 'omdat' of 'waardoor'.", false);
+
+op('a', "Vergelijk het middeleeuwse mensbeeld met het mensbeeld van de humanisten. Gebruik de begrippen 'memento mori' en 'carpe diem'.",
+  "Middeleeuws: je hoort vooral bij een groep en je telt pas echt mee na je dood. Daarom 'memento mori': bedenk dat je sterft. Humanistisch: ieder mens is een uniek individu en het leven op aarde is waardevol. Daarom 'carpe diem': geniet van het leven. Overeenkomst: het geloof bleef voor beide belangrijk. Verschil: humanisten vonden genieten en het eigen leven belangrijk.",
+  "Goed antwoord: minstens één verschil, met beide begrippen op de juiste plek.");
+
+op('o', "Ontwerp een korte social-mediapost (maximaal drie zinnen) die een humanist in 1520 zou plaatsen om het nieuwe mensbeeld uit te leggen. Gebruik de woorden 'uniek' en 'carpe diem' en leg in één zin uit waarom je post past bij het humanisme.",
+  "Voorbeeld: 'Jij bent uniek, niemand is zoals jij! Het leven op aarde is kostbaar, dus carpe diem: lees, leer en geniet. Mijn geloof blijft belangrijk, maar ik hoef niet alleen aan mijn dood te denken.' Uitleg: dit past bij het humanisme, want ieder mens is een uniek individu en het leven op aarde is waardevol.",
+  "Goed antwoord: het mensbeeld klopt (individu, waarde van het leven) en je gebruikt de gevraagde woorden.", true);
+
+op('a', "Leg verband uit tussen de boekdrukkunst en de groei van de kritiek op de kerk rond 1500.",
+  "Door de boekdrukkunst werden boeken goedkoop en kon veel snel gekopieerd worden. Daardoor konden meer mensen de teksten van Erasmus ('Lof der zotheid') en later van Luther (de Bijbel in het Duits) lezen. Mensen gingen zelf nadenken en zagen dat geestelijken niet leefden zoals ze preekten. Zo groeide de kritiek op de kerk.",
+  "Goed antwoord: een keten van oorzaak en gevolg (goedkoop, meer lezers, meer kritiek).");
+
+op('a', "Verklaar waarom 'Lof der zotheid' van Erasmus als kritiek op de kerk werd gezien. Geef een voorbeeld uit het boek of uit de tijd waarvoor dit gold.",
+  "Erasmus spotte in 1511 met hebzuchtige priesters en monniken. Hij liet zien dat zij preekten over armoede en nederigheid, maar zelf rijk en hebzuchtig leefden. Voorbeelden uit de tijd: rijke bisschoppen, een paus die als vorst leefde, geestelijken met meerdere baantjes.",
+  "Goed antwoord: noemt hebzucht van geestelijken en geeft een voorbeeld.");
+
+op('a', "Leg uit waarom Savonarola's dood in 1498 de kritiek op de kerk niet liet verdwijnen.",
+  "Savonarola werd als ketter opgehangen en verbrand, maar de oorzaken van de kritiek waren er nog: geestelijken leefden niet zoals ze preekten (rijke bisschoppen, een paus als vorst, meerdere baantjes, prostitutie). Zolang dat zo bleef, bleven mensen klagen. Bovendien maakten humanisten als Erasmus de kritiek verder bekend.",
+  "Goed antwoord: noemt dat de oorzaken van de kritiek bleven bestaan.");
+
+op('a', "Beargumenteer waarom Luther de verkoop van aflaten verkeerd vond. Gebruik wat Luther geloofde over het vergeven van zonden.",
+  "Luther geloofde dat alleen God zonden vergeeft, en wel door oprecht geloof en een goed leven. Daar heb je geen priesters of geld voor nodig. Aflaten verkopen (bijvoorbeeld voor de Sint-Pieterskerk) betekende dat je vergeving kon kopen. Dat was dus onjuist, en bovendien verrijkte de kerk zich eraan.",
+  "Goed antwoord: koppelt Luthers geloof aan het kopen van vergeving.");
+
+op('o', "Je bent in 1518 adviseur van de paus. Ontwerp een plan met minstens twee maatregelen om de kritiek op de kerk te verminderen. Laat bij elke maatregel zien welk kritiekpunt die oplost.",
+  "Voorbeeld: Maatregel 1: stop met de verkoop van aflaten, want dat was een belangrijk kritiekpunt van Luther en Erasmus. Maatregel 2: geestelijken mogen niet meer meerdere baantjes tegelijk hebben en moeten leven zoals ze preken (geen luxe), dat pakt kritiek van Savonarola aan. Maatregel 3: de Bijbel beter toegankelijk maken, zodat gelovigen minder afhankelijk zijn van priesters. Elk ander plan is goed als het een echt kritiekpunt uit de stof oplost.",
+  "Goed antwoord: elke maatregel hoort bij een bestaand kritiekpunt, en je legt uit waarom het zou werken.", true);
+
+op('a', "Leg verband uit tussen de steun van Duitse vorsten voor Luther en de Vrede van Augsburg (1555).",
+  "Duitse vorsten beschermden Luther, ondanks de ban van de paus en de vogelvrijverklaring door Karel V. Daardoor kon het lutheranisme niet worden uitgeroeid en ontstonden er lutherse gebieden. Om de strijd te beëindigen werd in 1555 afgesproken dat elke vorst het geloof in zijn eigen gebied bepaalt.",
+  "Goed antwoord: een keten van bescherming, groei van het lutheranisme en een compromis.");
+
+op('a', "Beoordeel de Vrede van Augsburg (1555) vanuit het standpunt van een gewone burger. Geef één voordeel en één nadeel en eindig met een eigen oordeel.",
+  "Voordeel: de religieuze oorlog (strijd) tussen vorsten werd gestopt, waardoor er meer rust kwam. Nadeel: de burger had zelf geen keuze, want de vorst bepaalde het geloof in zijn gebied. Oordeel: voor de vorsten was het een goede oplossing, voor de gewone burger beperkt vrij. Elk oordeel dat je onderbouwt met een argument is goed.",
+  "Goed antwoord: voordeel, nadeel en een oordeel dat daarbij past.");
+
+op('a', "Verklaar hoe de afbeelding van Cranach uit 1521 (Jezus verjaagt kooplui uit de tempel, met de paus achter een tafel vol geld) een aanval op de katholieke kerk is.",
+  "Het Bijbelverhaal laat zien dat Jezus kooplui uit de tempel jaagt. Cranach laat de paus achter een tafel vol geld zitten, zoals de kooplui. Zo wil hij zeggen dat de paus en de kerk zich bezighouden met geld (bijvoorbeeld aflaten) in plaats van met geloof. Het is dus een protestantse aanval op de rijkdom van de kerk.",
+  "Goed antwoord: legt de vergelijking tussen de kooplui en de paus uit.");
+
+op('a', "Vergelijk de opvattingen van Luther en Calvijn op twee punten. Gebruik de punten 'hemel of hel' en 'houding tegenover de vorst'.",
+  "Hemel of hel: Luther vond dat God zonden vergeeft aan wie oprecht gelooft en goed leeft. Calvijn vond dat God al heeft bepaald wie in de hemel of de hel komt (predestinatie). Vorst: Luther vond dat de vorst door God is aangesteld en dat je je nooit tegen hem mag verzetten. Calvijn vond dat je meestal moet gehoorzamen, maar niet als een bevel tegen Gods wil ingaat.",
+  "Goed antwoord: beide punten, met bij elk punt beide personen.", true);
+
+op('o', "Bedenk een kort gesprek van vier regels tussen Luther en Calvijn over de vraag: 'Kan ik zelf iets doen om in de hemel te komen?' Laat in het gesprek hun verschil duidelijk zien.",
+  "Voorbeeld: Luther: 'Als je oprecht gelooft en goed leeft, vergeeft God je zonden.' Calvijn: 'Nee, God heeft allang bepaald wie in de hemel en wie in de hel komt.' Luther: 'Dan maakt het toch uit hoe ik leef?' Calvijn: 'Je leven laat zien wie je bent, maar je kunt Gods besluit niet veranderen.' Belangrijk: Luther = oprecht geloof en een goed leven, Calvijn = predestinatie.",
+  "Goed antwoord: Luther en Calvijn zeggen elk iets dat bij hun opvatting past.");
+
+op('a', "Een vorst verbiedt protestanten te preken en geeft daarmee een bevel dat tegen Gods wil ingaat. Vergelijk hoe Luther en Calvijn hierop zouden reageren en verklaar het verschil.",
+  "Luther: de vorst is door God aangesteld, dus je mag je nooit tegen hem verzetten. Calvijn: je moet de vorst meestal gehoorzamen, maar niet als een bevel tegen Gods wil ingaat. Dan mag je dus weigeren. Het verschil komt doordat Luther de vorst als door God aangesteld ziet zonder uitzondering, terwijl Calvijn het gehoorzamen ondergeschikt maakt aan Gods wil.",
+  "Goed antwoord: twee reacties én een verklaring waarom die verschillen.");
+
+op('a', "Verklaar waarom het calvinisme zich over meer landen van Europa verspreidde dan het lutheranisme. Gebruik wat je weet over Genève en over de rol van de vorst.",
+  "Het lutheranisme verspreidde zich vooral in Duitse gebieden waar de vorst Luther steunde. Het calvinisme had een centrum in Genève, waar in 1559 een school voor predikanten werd opgericht. Predikanten uit Genève gingen over Europa, ook naar de Nederlanden. Daardoor was het calvinisme niet afhankelijk van één vorst.",
+  "Goed antwoord: verwijst naar Genève/predikanten en de afhankelijkheid van vorsten bij Luther.");
+
+op('a', "Leg uit waarom de centralisatie (meer regeren vanuit Brussel) voor onrust zorgde in de Nederlanden.",
+  "Elk gewest had eigen taal, regels en privileges. Door centralisatie ging meer macht naar Brussel (met Staten-Generaal en Grote Raad in Mechelen). Edelen vreesden dat ze hun macht zouden verliezen en steden vreesden voor hun privileges. Daardoor ontstond verzet tegen de landsheer.",
+  "Goed antwoord: noemt macht van edelen en privileges van steden.");
+
+op('o', "Je bent adviseur van Karel V. Ontwerp een plan om de Nederlandse gewesten te besturen zonder dat edelen en steden boos worden. Geef twee maatregelen en leg uit waarom die werken.",
+  "Voorbeeld: Maatregel 1: laat de privileges van gewesten en steden bestaan en overleg met de staten van elk gewest, zodat zij hun invloed houden. Maatregel 2: laat een landvoogd regeren die de streek kent en laat edelen een rol houden in het bestuur, zodat ze hun macht niet kwijtraken. Een goed antwoord houdt rekening met de angst van edelen (macht) en steden (privileges).",
+  "Goed antwoord: elke maatregel houdt rekening met macht van edelen of privileges van steden.");
+
+op('a', "Een schoolgroep heeft 17 scholen. De directie in de hoofdstad wil dat alle scholen precies dezelfde regels krijgen, terwijl elke school nu eigen regels heeft. Leg met deze vergelijking uit waarom gewesten en steden in de Nederlanden hun privileges wilden houden. Noem ook één punt waarop de vergelijking niet klopt.",
+  "Net als de scholen die hun eigen regels kwijtraken, hadden de gewesten eigen taal, regels en privileges. Als Brussel alles bepaalde, verloren ze hun zelfstandigheid, en edelen hun macht. Punt waarop de vergelijking niet klopt: een directie is geen landsheer; de landsheer was ook vorst en had veel meer macht, en het ging ook om geloof en straffen (plakkaten), niet alleen om regels.",
+  "Goed antwoord: legt de overeenkomst uit en noemt één verschil.");
+
+op('a', "Verklaar waarom het Bloedplakkaat (1550) in de praktijk weinig effect had.",
+  "Het Bloedplakkaat bevatte zware straffen voor protestanten, maar stadsbesturen voerden de plakkaten weinig uit. Steden wilden hun eigen regels volgen (privileges) en veel bestuurders wilden hun burgers niet zo zwaar straffen. Daardoor kon het geloof zich toch verspreiden.",
+  "Goed antwoord: noemt de rol van de stadsbesturen.");
+
+op('a', "Beoordeel: was de Beeldenstorm van 1566 een verstandige manier om protest te uiten? Geef minstens één argument voor en één tegen en eindig met een eigen oordeel.",
+  "Voor: protestanten konden zo duidelijk laten zien dat ze beelden in kerken verwierpen en dat ze niet tevreden waren met het beleid. Tegen: het werd gezien als vernieling en opstand, waardoor Filips II Alva stuurde, die duizenden beeldenstormers liet doden. Oordeel: kan beide kanten op, mits goed beargumenteerd.",
+  "Goed antwoord: een argument voor, een tegen en een oordeel dat past bij die argumenten.");
+
+op('a', "Verklaar met een oorzaak-gevolgketen hoe het beleid van Filips II (inquisitie, verdere centralisatie, armoede en honger) leidde tot het Smeekschrift (1566) en de Beeldenstorm.",
+  "Filips II centraliseerde verder en gaf de inquisitie veel macht. Edelen en steden voelden hun macht en privileges bedreigd, en protestanten werden vervolgd. Er was ook armoede en honger. Daardoor groeide de onvrede: edelen boden in 1566 het Smeekschrift aan Margaretha aan. Toen daar weinig mee gebeurde, haalden protestanten in Vlaanderen beelden uit katholieke kerken: de Beeldenstorm.",
+  "Goed antwoord: minstens drie schakels in de juiste volgorde.", true);
+
+op('o', "Ontwerp de tekst van het Smeekschrift van 1566: schrijf drie zinnen namens de edelen aan Margaretha van Parma. Vraag iets concreets en geef twee argumenten.",
+  "Voorbeeld: 'Hooggeachte landvoogdes, wij vragen u de zware straffen op ketterij te verzachten. Veel mensen lijden onder de inquisitie en er heerst armoede en honger. Als u de onrust niet wilt laten groeien, is een mildere aanpak beter voor het land.' Een goede tekst is beleefd, vraagt iets concreets en noemt twee argumenten uit de stof.",
+  "Goed antwoord: beleefde toon, een concreet verzoek en twee argumenten.");
+
+op('a', "Beoordeel de aanpak van de hertog van Alva. Was hij effectief? Geef één argument waarom wel en één waarom niet.",
+  "Wel: door de harde aanpak (duizenden beeldenstormers ter dood veroordeeld) werd de orde even hersteld en kreeg Filips II zijn gezag terug. Niet: de harde aanpak maakte mensen woedend (hij kreeg de bijnaam 'IJzeren hertog'), wat de onvrede alleen maar groter maakte. Een eigen oordeel hoort erbij.",
+  "Goed antwoord: een argument voor, een tegen en een oordeel.", true);
+
+op('a', "Verklaar waarom Karel V een landvoogd nodig had om de Nederlanden te besturen.",
+  "Karel V regeerde vanaf 1515 bijna alle Nederlandse gewesten en daarnaast nog veel andere gebieden. Hij kon niet overal tegelijk zijn. Daarom bestuurde een landvoogd (later Margaretha van Parma onder Filips II) de gewesten namens hem.",
+  "Goed antwoord: noemt dat de landsheer niet overal kon zijn en dat de landvoogd namens hem regeert.");
+
+op('o', "Kies Erasmus, Luther of Savonarola. Beargumenteer met twee argumenten dat de door jou gekozen persoon het meest heeft bijgedragen aan de kritiek op de katholieke kerk.",
+  "Voorbeeld Erasmus: 1) hij schreef boeken (zoals 'Lof der zotheid') die door de boekdrukkunst veel mensen bereikten, 2) hij spotte met hebzuchtige priesters en moedigde mensen aan zelf na te denken. Voorbeeld Luther: 1) 95 stellingen tegen aflaten en een Bijbel in het Duits, 2) zijn beweging werd door vorsten beschermd en leidde tot een protestantse kerk. Voorbeeld Savonarola: 1) hij preekte vroeg tegen luxe en macht van geestelijken, 2) zijn dood liet zien hoe hard de kerk reageerde, maar de kritiek ging door.",
+  "Goed antwoord: een duidelijke keuze met twee argumenten uit de stof.");
+
+op('a', "Leg uit hoe het humanisme de weg bereidde voor de kritiek van Luther op de kerk.",
+  "Humanisten bestudeerden oude teksten (ook het Nieuwe Testament, vertaald door Erasmus) en dachten zelfstandiger. Ieder mens werd gezien als uniek individu, die zelf kan nadenken over geloof. Door de boekdrukkunst konden die ideeën zich verspreiden. Zo was er al kritiek op de kerk voordat Luther in 1517 zijn 95 stellingen bekendmaakte.",
+  "Goed antwoord: noemt zelfstandig denken, Erasmus of teksten, en verband met Luther.");
+
+op('o', "Een klasgenoot zegt: 'Luther was gewoon een rebel die de kerk kapot wilde maken.' Bedenk twee argumenten waarmee je daartegenin gaat.",
+  "Argument 1: Luther wilde geen rebel zijn, hij stelde de aflaathandel aan de kaak, die in strijd was met wat de kerk hoorde te zijn (God vergeeft door oprecht geloof). Argument 2: veel mensen bekritiseerden de kerk al, zoals Savonarola en Erasmus; Luther maakte iets bekend dat al speelde. Ook: Duitse vorsten steunden hem, dus hij had brede steun.",
+  "Goed antwoord: twee argumenten uit de stof, geen losse mening.");
+
+op('r', "Noem drie kritiekpunten die mensen rond 1500 hadden op geestelijken in de katholieke kerk.",
+  "Bijvoorbeeld: bisschoppen waren rijk, de paus leefde als een vorst, geestelijken hadden meerdere baantjes, sommigen gingen naar prostituees, en er werden aflaten verkocht voor de Sint-Pieterskerk. Ze leefden niet zoals ze preekten.",
+  "Goed antwoord: drie verschillende punten uit de stof.");
+
+op('r', "Leg in je eigen woorden uit wat een humanist is.",
+  "Een humanist is iemand die Griekse en Romeinse teksten uit de Oudheid bestudeert en het nieuwe mensbeeld aanhangt: ieder mens is een uniek individu en het leven op aarde is waardevol. Een bekend voorbeeld is Erasmus.",
+  "Goed antwoord: noemt de studie van oude teksten en het mensbeeld.");
+
+/* ---------- Trekking ---------- */
+function shuffle(a) {
+  var b = a.slice();
+  for (var i = b.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = b[i]; b[i] = b[j]; b[j] = t;
+  }
+  return b;
+}
+function sleutel(set) { return set.map(function (v) { return POOL.indexOf(v); }).sort(function (a, b) { return a - b; }).join(','); }
+function geldig(set) {
+  var r = 0, o = 0;
+  set.forEach(function (v) { if (v.l === 'r') r++; if (v.l === 'o') o++; });
+  return r <= 4 && o >= 2;
+}
+function trek(vorigeSleutel) {
+  var MC = POOL.filter(function (v) { return v.type === 'mc'; });
+  var OP = POOL.filter(function (v) { return v.type === 'open'; });
+  var set = null;
+  for (var i = 0; i < 3000; i++) {
+    set = shuffle(MC).slice(0, 5).concat(shuffle(OP).slice(0, 5));
+    if (geldig(set) && sleutel(set) !== vorigeSleutel) break;
+  }
+  return shuffle(set);
+}
+function startSet() {
+  var s = POOL.filter(function (v) { return v.s; });
+  var mcs = s.filter(function (v) { return v.type === 'mc'; });
+  var ops = s.filter(function (v) { return v.type === 'open'; });
+  return mcs.concat(ops);
+}
+/* ===UI=== */
+
+var huidig = [];
+var gecontroleerd = false;
+
+function el(tag, cls, text) {
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+function bouw(set) {
+  gecontroleerd = false;
+  huidig = set.map(function (v) {
+    var q = { v: v };
+    if (v.type === 'mc') {
+      var opties = shuffle([{ t: v.ok, goed: true }].concat(v.bad.map(function (b) { return { t: b, goed: false }; })));
+      q.opties = opties;
+      q.gekozen = -1;
+    }
+    return q;
+  });
+  var box = document.getElementById('vragen');
+  box.textContent = '';
+  huidig.forEach(function (q, i) {
+    var card = el('section', 'card');
+    q.card = card;
+    var head = el('div', 'qhead');
+    head.appendChild(el('span', 'num', String(i + 1)));
+    head.appendChild(el('span', 'tag', q.v.type === 'mc' ? 'Meerkeuzevraag' : 'Open vraag'));
+    card.appendChild(head);
+    card.appendChild(el('p', 'qtext', q.v.q));
+
+    if (q.v.type === 'mc') {
+      var groep = el('div');
+      groep.setAttribute('role', 'radiogroup');
+      q.labels = [];
+      q.opties.forEach(function (o, k) {
+        var lab = el('label', 'opt');
+        var inp = document.createElement('input');
+        inp.type = 'radio';
+        inp.name = 'vraag' + i;
+        inp.value = String(k);
+        inp.addEventListener('change', function () {
+          q.gekozen = k;
+          q.labels.forEach(function (l, m) { l.classList.toggle('picked', m === k); });
+        });
+        lab.appendChild(inp);
+        lab.appendChild(el('span', null, o.t));
+        q.labels.push(lab);
+        groep.appendChild(lab);
+      });
+      card.appendChild(groep);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.setAttribute('aria-label', 'Jouw antwoord op vraag ' + (i + 1));
+      ta.placeholder = 'Schrijf hier je antwoord...';
+      q.ta = ta;
+      card.appendChild(ta);
+    }
+    q.fb = el('div');
+    card.appendChild(q.fb);
+    box.appendChild(card);
+  });
+  var sc = document.getElementById('score');
+  sc.className = 'score hidden';
+  sc.textContent = '';
+  document.getElementById('controleer').disabled = false;
+}
+
+function controleer() {
+  if (gecontroleerd) return;
+  gecontroleerd = true;
+  var goed = 0, totaal = 0;
+  huidig.forEach(function (q) {
+    q.card.classList.add('locked');
+    q.fb.textContent = '';
+    if (q.v.type === 'mc') {
+      totaal++;
+      var juist = q.gekozen >= 0 && q.opties[q.gekozen].goed;
+      if (juist) goed++;
+      q.labels.forEach(function (lab, k) {
+        lab.querySelector('input').disabled = true;
+        if (q.opties[k].goed) lab.classList.add('correct');
+        else if (k === q.gekozen) lab.classList.add('wrong');
+      });
+      var fb = el('div', 'fb ' + (juist ? 'good' : 'bad'));
+      fb.appendChild(el('strong', 'lead', juist ? 'Goed!' : (q.gekozen < 0 ? 'Niet beantwoord. De juiste optie is gemarkeerd.' : 'Helaas, dat is niet juist. De juiste optie is gemarkeerd.')));
+      fb.appendChild(el('p', null, q.v.u));
+      q.fb.appendChild(fb);
+    } else {
+      q.ta.readOnly = true;
+      var f = el('div', 'fb model');
+      f.appendChild(el('strong', 'lead', 'Modelantwoord'));
+      f.appendChild(el('p', null, q.v.m));
+      f.appendChild(el('p', null, 'Toelichting: ' + q.v.t + ' Vergelijk dit met je eigen antwoord en pas het zo nodig aan.'));
+      q.fb.appendChild(f);
+    }
+  });
+  var sc = document.getElementById('score');
+  sc.className = 'score';
+  var tekst = 'Score meerkeuze: ' + goed + ' van de ' + totaal + ' goed.';
+  var extra = goed === totaal ? ' Uitstekend!' : (goed >= 3 ? ' Goed bezig.' : ' Lees de toelichtingen en probeer het nog eens met nieuwe vragen.');
+  sc.textContent = tekst + extra + ' De open vragen beoordeel je zelf met het modelantwoord.';
+  document.getElementById('controleer').disabled = true;
+  sc.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function nieuw() {
+  bouw(trek(sleutel(huidig.map(function (q) { return q.v; }))));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* Thema */
+function zetThema(t, bewaar) {
+  document.documentElement.setAttribute('data-theme', t);
+  var b = document.getElementById('thema');
+  b.textContent = t === 'dark' ? 'Lichte modus' : 'Donkere modus';
+  b.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+  if (bewaar) { try { localStorage.setItem('thema-h2', t); } catch (e) {} }
+}
+
+document.getElementById('controleer').addEventListener('click', controleer);
+document.getElementById('nieuw').addEventListener('click', nieuw);
+document.getElementById('thema').addEventListener('click', function () {
+  var nu = document.documentElement.getAttribute('data-theme');
+  zetThema(nu === 'dark' ? 'light' : 'dark', true);
+});
+zetThema(document.documentElement.getAttribute('data-theme'), false);
+bouw(startSet());
+</script>
+</body>
+</html>
