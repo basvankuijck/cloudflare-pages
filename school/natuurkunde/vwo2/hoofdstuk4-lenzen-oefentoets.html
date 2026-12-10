@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oefentoets Natuurkunde H4 – Lenzen (§4.5 en §4.6)</title>
+<style>
+  :root {
+    --bg: #f4f6fb; --card: #ffffff; --text: #1d2433; --muted: #5b6477;
+    --accent: #2f6db5; --accent-2: #e8f0fb; --border: #d7dce6;
+    --good: #1e8e4e; --good-bg: #e5f6ec; --bad: #c0392b; --bad-bg: #fbe9e7;
+    --model-bg: #fff7e0; --model-border: #e6c25a; --shadow: 0 2px 8px rgba(20,30,60,.08);
+  }
+  [data-theme="dark"] {
+    --bg: #11151d; --card: #1b212c; --text: #e7ebf3; --muted: #9aa4b8;
+    --accent: #6fa8ec; --accent-2: #223047; --border: #2f3747;
+    --good: #5fd08f; --good-bg: #173326; --bad: #ff8a7a; --bad-bg: #3a1f1c;
+    --model-bg: #2e2914; --model-border: #a98d32; --shadow: 0 2px 8px rgba(0,0,0,.4);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 17px; line-height: 1.5; transition: background .2s, color .2s;
+  }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 16px 16px 60px; }
+  header {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+    background: var(--accent); color: #fff; padding: 18px 20px; border-radius: 14px; box-shadow: var(--shadow);
+  }
+  [data-theme="dark"] header { background: #23426b; }
+  header h1 { margin: 0 0 4px; font-size: 1.35rem; line-height: 1.25; }
+  header p { margin: 0; opacity: .9; font-size: .95rem; }
+  .theme-btn {
+    flex: none; min-width: 48px; min-height: 48px; border-radius: 12px; border: 2px solid rgba(255,255,255,.6);
+    background: rgba(255,255,255,.15); color: #fff; font-size: 1.3rem; cursor: pointer;
+  }
+  .intro {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 14px 18px; margin: 16px 0; box-shadow: var(--shadow); font-size: .97rem;
+  }
+  .intro ul { margin: 6px 0 0; padding-left: 20px; }
+  .formula { font-weight: 700; color: var(--accent); }
+  .q {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 16px 18px; margin: 14px 0; box-shadow: var(--shadow);
+  }
+  .q-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .q-num { font-weight: 800; color: var(--accent); font-size: 1.05rem; }
+  .tag {
+    font-size: .78rem; padding: 3px 9px; border-radius: 999px; background: var(--accent-2); color: var(--accent); font-weight: 600;
+  }
+  .q-text { margin: 0 0 12px; white-space: pre-line; }
+  .opt {
+    display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; margin: 8px 0;
+    border: 2px solid var(--border); border-radius: 12px; cursor: pointer; min-height: 48px;
+    transition: border-color .15s, background .15s;
+  }
+  .opt:hover { border-color: var(--accent); }
+  .opt input { width: 22px; height: 22px; margin: 1px 0 0; flex: none; accent-color: var(--accent); }
+  .opt.correct { border-color: var(--good); background: var(--good-bg); }
+  .opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+  textarea {
+    width: 100%; min-height: 110px; padding: 12px; font: inherit; color: var(--text);
+    background: var(--bg); border: 2px solid var(--border); border-radius: 12px; resize: vertical;
+  }
+  textarea:focus { outline: none; border-color: var(--accent); }
+  .feedback { display: none; margin-top: 12px; padding: 12px 14px; border-radius: 12px; font-size: .96rem; }
+  .feedback.show { display: block; }
+  .feedback.good { background: var(--good-bg); border-left: 5px solid var(--good); }
+  .feedback.bad { background: var(--bad-bg); border-left: 5px solid var(--bad); }
+  .feedback.model { background: var(--model-bg); border-left: 5px solid var(--model-border); }
+  .feedback strong { display: block; margin-bottom: 4px; }
+  .self { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: .92rem; }
+  .self button {
+    min-height: 44px; padding: 8px 14px; border-radius: 10px; border: 2px solid var(--border);
+    background: var(--card); color: var(--text); font: inherit; cursor: pointer;
+  }
+  .self button.on { border-color: var(--accent); background: var(--accent-2); font-weight: 700; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+  .btn {
+    flex: 1 1 200px; min-height: 54px; font-size: 1.08rem; font-weight: 700; border-radius: 14px;
+    border: none; cursor: pointer; padding: 12px 18px;
+  }
+  .btn.primary { background: var(--accent); color: #fff; }
+  [data-theme="dark"] .btn.primary { color: #0d1420; }
+  .btn.secondary { background: var(--card); color: var(--accent); border: 2px solid var(--accent); }
+  .score {
+    display: none; margin-top: 18px; padding: 16px 18px; border-radius: 14px; background: var(--card);
+    border: 2px solid var(--accent); box-shadow: var(--shadow); font-size: 1.05rem;
+  }
+  .score.show { display: block; }
+  .score h2 { margin: 0 0 6px; font-size: 1.2rem; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 28px; }
+  @media (max-width: 520px) {
+    body { font-size: 16px; }
+    .wrap { padding: 10px 10px 50px; }
+    header { padding: 14px; }
+    header h1 { font-size: 1.15rem; }
+    .q { padding: 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Oefentoets Natuurkunde H4 Licht – Lenzen</h1>
+      <p>§4.5 Het brandpunt &amp; §4.6 Het beeld · voor Finn · VWO 2</p>
+    </div>
+    <button class="theme-btn" id="themeBtn" aria-label="Wissel tussen licht en donker">🌙</button>
+  </header>
+
+  <div class="intro">
+    <b>Zo werkt het:</b> beantwoord alle 10 vragen. Bij de open vragen schrijf je je antwoord in het vak. Klaar? Druk onderaan op <b>Controleer</b>. Je ziet dan meteen wat goed en fout is, en bij de open vragen een voorbeeldantwoord om je eigen antwoord mee te vergelijken.
+    <ul>
+      <li>Handig: <span class="formula">S = 1 / f</span> en <span class="formula">f = 1 / S</span> (f altijd in meter, S in dioptrie).</li>
+      <li>Wil je opnieuw oefenen? Druk op <b>Nieuwe vragen</b> voor een andere set.</li>
+      <li>Bij tekenvragen: pak papier, potlood en geodriehoek erbij.</li>
+    </ul>
+  </div>
+
+  <div id="questions"></div>
+
+  <div class="score" id="score"></div>
+
+  <div class="actions">
+    <button class="btn primary" id="checkBtn">Controleer</button>
+    <button class="btn secondary" id="newBtn">Nieuwe vragen</button>
+  </div>
+
+  <footer>Natuurkunde H4 Licht · §4.5 en §4.6 · Succes, Finn!</footer>
+</div>
+
+<script>
+(function () {
+  // ---------- Thema (licht/donker) ----------
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeBtn');
+  var saved = null;
+  try { saved = localStorage.getItem('oefentoets-thema'); } catch (e) {}
+  var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  setTheme(saved || (prefersDark ? 'dark' : 'light'));
+  function setTheme(t) {
+    root.setAttribute('data-theme', t);
+    themeBtn.textContent = t === 'dark' ? '☀️' : '🌙';
+  }
+  themeBtn.addEventListener('click', function () {
+    var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    setTheme(t);
+    try { localStorage.setItem('oefentoets-thema', t); } catch (e) {}
+  });
+
+  // ---------- Vragenbank ----------
+  // t: 'mc' of 'open'; b: denkniveau (1-6); c: rekenvraag; o: opties (eerste = juist); u: uitleg; m: voorbeeldantwoord
+  var BANK = [
+    // ===== MEERKEUZE =====
+    { t:'mc', b:1, q:'Wat is breking van licht?',
+      o:['Licht verandert van richting als het naar een ander materiaal gaat','Licht kaatst terug van een oppervlak','Licht wordt opgenomen door een materiaal en verdwijnt','Licht wordt in kleuren gesplitst door een spiegel'],
+      u:'Breking = licht verandert van richting bij de overgang naar een ander materiaal (bijvoorbeeld van lucht naar glas).' },
+    { t:'mc', b:2, q:'Een lichtstraal gaat van lucht in een glasplaat. Waar verandert de straal van richting?',
+      o:['Alleen op de overgang van lucht naar glas (en weer bij glas naar lucht)','Overal binnen in het glas, de straal wordt steeds krommer','Pas als de straal het glas verlaten heeft','Nergens, licht gaat altijd rechtdoor'],
+      u:'Breking gebeurt alleen op de overgang tussen twee materialen. Binnen hetzelfde materiaal gaat licht rechtdoor.' },
+    { t:'mc', b:1, q:'Welke lens is in het midden dikker dan aan de rand?',
+      o:['Een bolle lens (positieve lens)','Een holle lens (negatieve lens)','Een vlakke lens','Geen enkele lens'],
+      u:'Bolle lens = positieve lens = midden dikker. Holle lens = negatieve lens = midden dunner.' },
+    { t:'mc', b:1, q:'Hoe teken je een holle lens in een lenstekening?',
+      o:['Een verticale lijn met een – erbij','Een verticale lijn met een + erbij','Een horizontale lijn met een – erbij','Een cirkel met een kruisje'],
+      u:'Een lens teken je als verticale lijn. Een + betekent positief (bol), een – betekent negatief (hol).' },
+    { t:'mc', b:1, q:'Wat is de hoofdas?',
+      o:['De horizontale lijn door het midden van de lens','De verticale lijn die de lens voorstelt','De afstand van de lens tot het brandpunt','De lichtstraal die door het brandpunt gaat'],
+      u:'De hoofdas is de horizontale lijn die precies door het midden van de lens loopt.' },
+    { t:'mc', b:2, q:'Welke lichtstralen gaan na een positieve lens door het brandpunt F?',
+      o:['Alleen stralen die evenwijdig aan de hoofdas op de lens vallen','Alle stralen die op de lens vallen','Alleen stralen die door het midden van de lens gaan','Alleen schuine stralen'],
+      u:'Alleen stralen die evenwijdig aan de hoofdas lopen, komen samen in F. Alleen díe stralen!' },
+    { t:'mc', b:3, c:true, q:'Een lens heeft een brandpuntsafstand van 0,25 m. Hoe groot is de lenssterkte?',
+      o:['4 dpt','0,25 dpt','2,5 dpt','25 dpt'],
+      u:'S = 1 / f = 1 / 0,25 = 4 dpt.' },
+    { t:'mc', b:3, c:true, q:'Een vergrootglas heeft een brandpuntsafstand van 20 cm. Hoe groot is de lenssterkte?',
+      o:['5 dpt','0,05 dpt','20 dpt','0,2 dpt'],
+      u:'Eerst omrekenen naar meter: 20 cm = 0,20 m. S = 1 / 0,20 = 5 dpt. (1/20 = 0,05 is fout, want dan reken je in cm.)' },
+    { t:'mc', b:3, c:true, q:'Een lens heeft een sterkte van 10 dpt. Hoe groot is de brandpuntsafstand?',
+      o:['10 cm','1 cm','10 m','1 m'],
+      u:'f = 1 / S = 1 / 10 = 0,1 m = 10 cm.' },
+    { t:'mc', b:3, c:true, q:'De oogarts schrijft een leesbril voor van +2,5 dpt. Hoe groot is de brandpuntsafstand van deze brillenglazen?',
+      o:['40 cm','25 cm','2,5 m','4 cm'],
+      u:'f = 1 / S = 1 / 2,5 = 0,4 m = 40 cm.' },
+    { t:'mc', b:4, q:'Lens A heeft f = 10 cm, lens B heeft f = 50 cm. Welke bewering klopt?',
+      o:['Lens A is boller en sterker dan lens B','Lens B is boller en sterker dan lens A','Ze zijn even bol, alleen de kleur van het glas verschilt','Lens A is platter, want 10 is kleiner dan 50'],
+      u:'Hoe boller de lens, hoe kleiner f. Kleinere f betekent ook grotere S. A: S = 10 dpt, B: S = 2 dpt.' },
+    { t:'mc', b:4, q:'Je maakt een lens steeds boller. Wat gebeurt er met f en S?',
+      o:['f wordt kleiner en S wordt groter','f wordt groter en S wordt groter','f wordt kleiner en S wordt kleiner','f en S blijven gelijk'],
+      u:'Boller = kleinere brandpuntsafstand. Omdat S = 1/f wordt S dan groter.' },
+    { t:'mc', b:2, q:'Wat gebeurt er met een lichtstraal die precies door het midden van een lens gaat?',
+      o:['Die gaat gewoon rechtdoor','Die gaat door het brandpunt','Die kaatst terug','Die gaat evenwijdig aan de hoofdas verder'],
+      u:'Constructiestraal 2: een straal door het midden van de lens gaat rechtdoor.' },
+    { t:'mc', b:2, q:'Een straal loopt evenwijdig aan de hoofdas en valt op een positieve lens. Waar gaat de straal daarna heen?',
+      o:['Door het brandpunt F achter de lens','Rechtdoor, evenwijdig aan de hoofdas','Door het midden van de lens terug','Door het brandpunt vóór de lens'],
+      u:'Constructiestraal 1: evenwijdig aan de hoofdas → na de lens door het brandpunt F.' },
+    { t:'mc', b:1, q:'Je projecteert een kaarsvlam met een positieve lens op een scherm. Hoe staat het beeld?',
+      o:['Op z\'n kop (omgedraaid)','Rechtop','Soms rechtop, soms op z\'n kop, dat hangt van de kaars af','Er komt geen beeld, alleen een lichtvlek'],
+      u:'Een beeld op een scherm van een positieve lens staat altijd op z\'n kop.' },
+    { t:'mc', b:4, q:'Waarom staat het beeld van een kaarsvlam op het scherm op z\'n kop?',
+      o:['Licht van de bovenkant van de vlam komt lager op het scherm uit dan licht van de onderkant','De lens spiegelt het licht zoals een spiegel','Licht valt altijd naar beneden door de zwaartekracht','Het scherm draait het beeld om'],
+      u:'De stralen kruisen elkaar bij de lens: de top van het voorwerp komt onderaan op het scherm en de onderkant bovenaan.' },
+    { t:'mc', b:2, q:'Hoeveel constructiestralen heb je minimaal nodig om het beeld van één punt (bijvoorbeeld een lampje) te vinden?',
+      o:['2','1','3','Zoveel als er stralen uit het lampje komen'],
+      u:'Twee stralen zijn genoeg: waar ze elkaar snijden ligt het beeldpunt.' },
+    { t:'mc', b:2, q:'Waar moet je het scherm zetten voor een scherp beeld?',
+      o:['Precies op de plek waar de constructiestralen elkaar snijden','Precies in het brandpunt F','Zo dicht mogelijk tegen de lens','Zo ver mogelijk van de lens'],
+      u:'Het beeld ontstaat waar de stralen elkaar snijden. Daar is het beeld scherp. Dat is meestal níet precies in F.' },
+    { t:'mc', b:4, q:'In een beamer zit een klein plaatje dat via een lens groot op de muur komt. Hoe moet dat plaatje in de beamer zitten als je het beeld op de muur rechtop wilt hebben?',
+      o:['Op z\'n kop','Rechtop','Dat maakt niet uit','Gespiegeld, maar wel rechtop'],
+      u:'De lens draait het beeld om. Het plaatje moet er dus op z\'n kop in, dan staat het op de muur weer rechtop.' },
+    { t:'mc', b:3, q:'Een rietje in een glas water lijkt bij het wateroppervlak geknikt. Welk verschijnsel zie je?',
+      o:['Breking','Reflectie','Absorptie','Schaduw'],
+      u:'Het licht verandert van richting bij de overgang van water naar lucht: breking.' },
+    { t:'mc', b:3, q:'Een zwart T-shirt wordt in de zon veel warmer dan een wit T-shirt. Welk verschijnsel speelt hier de hoofdrol?',
+      o:['Absorptie','Breking','Reflectie','Een brandpunt'],
+      u:'Het zwarte shirt neemt het licht op (absorptie) en wordt daardoor warm.' },
+    { t:'mc', b:3, q:'Je ziet jezelf in een spiegel. Welk verschijnsel is dat?',
+      o:['Reflectie','Breking','Absorptie','Lenswerking'],
+      u:'Een spiegel kaatst het licht terug: reflectie.' },
+    { t:'mc', b:3, q:'Finn krijgt een bril van –3 dpt. Wat voor brillenglazen zijn dat?',
+      o:['Holle (negatieve) lenzen','Bolle (positieve) lenzen','Vlakke glazen','Spiegels'],
+      u:'Het minteken betekent een negatieve lens, dus een holle lens (midden dunner).' },
+    { t:'mc', b:3, c:true, q:'Vergrootglas P heeft S = 8 dpt. Hoe groot is de brandpuntsafstand?',
+      o:['12,5 cm','8 cm','80 cm','1,25 cm'],
+      u:'f = 1 / 8 = 0,125 m = 12,5 cm.' },
+    { t:'mc', b:4, c:true, q:'De lens van een telefooncamera heeft een brandpuntsafstand van 4 mm. Hoe groot is de lenssterkte?',
+      o:['250 dpt','0,25 dpt','4 dpt','25 dpt'],
+      u:'4 mm = 0,004 m. S = 1 / 0,004 = 250 dpt. Een heel sterke, kleine lens!' },
+    { t:'mc', b:4, c:true, q:'Een lens van een microscoop heeft S = 500 dpt. Hoe groot is f?',
+      o:['2 mm','5 mm','2 cm','0,5 m'],
+      u:'f = 1 / 500 = 0,002 m = 2 mm.' },
+    { t:'mc', b:5, q:'Daan zegt: "Een lens met een grotere brandpuntsafstand is sterker." Wat is het beste oordeel?',
+      o:['Onjuist: S = 1/f, dus een grotere f geeft juist een kleinere S','Juist: hoe verder het brandpunt, hoe sterker de lens','Juist, maar alleen voor holle lenzen','Dat kun je niet zeggen zonder de kleur van het glas te weten'],
+      u:'Omdat S = 1/f geldt: f groter → S kleiner. Een sterke lens heeft dus een kleine brandpuntsafstand.' },
+    { t:'mc', b:5, q:'Sanne zegt: "Elke straal die op een bolle lens valt, gaat daarna door het brandpunt." Wat is het beste oordeel?',
+      o:['Onjuist: alleen stralen evenwijdig aan de hoofdas gaan door F','Juist: daarom heet het brandpunt','Juist, behalve de straal door het midden','Onjuist: geen enkele straal gaat door F'],
+      u:'Alleen stralen die evenwijdig aan de hoofdas lopen, gaan door F. Andere stralen kruisen elders.' },
+    { t:'mc', b:5, q:'Je wilt de brandpuntsafstand van een onbekende bolle lens meten. Welke methode is het beste?',
+      o:['Laat zonlicht door de lens vallen en meet de afstand van de lens tot het kleinste, felste lichtvlekje','Houd de lens vlak bij een lampje en meet de afstand tot de muur','Meet hoe dik de lens in het midden is','Meet de doorsnede van de lens'],
+      u:'De zon staat zó ver weg dat de stralen evenwijdig aankomen. Die komen samen in F, dus het felste puntje ligt in het brandpunt.' },
+    { t:'mc', b:4, q:'Het beeld van een kaarsvlam op je scherm is wazig. Wat is de beste oplossing?',
+      o:['Het scherm naar voren of naar achteren schuiven tot het beeld scherp is','Een feller kaarsje nemen','Het scherm zwart maken','De lens omdraaien'],
+      u:'Een scherp beeld krijg je alleen als het scherm precies op het snijpunt van de stralen staat. Schuif dus met het scherm.' },
+    { t:'mc', b:4, q:'Bij een constructietekening ligt de top van een pijl boven de hoofdas. Waar ligt het beeld van die top op het scherm?',
+      o:['Onder de hoofdas','Boven de hoofdas','Precies op de hoofdas','In het brandpunt'],
+      u:'De straal door het midden gaat rechtdoor en schuin omlaag: de top komt onder de hoofdas uit. Het beeld staat op z\'n kop.' },
+    { t:'mc', b:4, q:'De onderkant van een pijl staat precies op de hoofdas. Waar komt het beeld van de onderkant?',
+      o:['Ook op de hoofdas','Boven de hoofdas','Onder de hoofdas','Het beeld van de onderkant bestaat niet'],
+      u:'Een straal uit een punt op de hoofdas die door het midden van de lens gaat, loopt langs de hoofdas rechtdoor. Het beeld van dat punt ligt dus ook op de hoofdas.' },
+    { t:'mc', b:4, c:true, q:'Welke combinatie van brandpuntsafstand en lenssterkte klopt NIET?',
+      o:['f = 0,2 m en S = 2 dpt','f = 0,5 m en S = 2 dpt','f = 0,1 m en S = 10 dpt','f = 1 m en S = 1 dpt'],
+      u:'1 / 0,2 = 5 dpt, niet 2 dpt. De andere drie kloppen.' },
+    { t:'mc', b:1, q:'In welk van deze voorwerpen zit GEEN lens?',
+      o:['Een badkamerspiegel','Een vergrootglas','Een telescoop','Je oog'],
+      u:'Een spiegel werkt met reflectie. Vergrootglas, telescoop en oog gebruiken een lens (breking).' },
+    { t:'mc', b:4, c:true, q:'Lens X heeft 5 dpt en lens Y heeft 20 dpt. Hoeveel verschillen hun brandpuntsafstanden?',
+      o:['15 cm','15 m','5 cm','75 cm'],
+      u:'X: f = 1/5 = 0,20 m = 20 cm. Y: f = 1/20 = 0,05 m = 5 cm. Verschil: 15 cm.' },
+    { t:'mc', b:4, q:'De ooglens maakt een beeld op je netvlies (achter in je oog). Hoe staat dat beeld?',
+      o:['Op z\'n kop, net als bij de kaars en het scherm','Rechtop, want je ziet de wereld ook rechtop','Gespiegeld van links naar rechts maar rechtop','Er ontstaat geen beeld in je oog'],
+      u:'De ooglens is een positieve lens die een beeld op het netvlies (het "scherm") maakt. Dat beeld staat op z\'n kop; je hersenen draaien het om.' },
+    { t:'mc', b:4, q:'Een lampje straalt licht alle kanten op. Waarom zijn twee constructiestralen toch genoeg?',
+      o:['Alle stralen uit dat punt die door de lens gaan, komen in hetzelfde beeldpunt samen; twee stralen zijn genoeg om dat punt te vinden','Omdat de andere stralen verdwijnen in de lens','Omdat een lens maar twee stralen doorlaat','Omdat het beeld altijd in F ligt'],
+      u:'Twee lijnen snijden elkaar in één punt. Alle andere stralen uit hetzelfde punt gaan ook door dat beeldpunt, dus meer tekenen is niet nodig.' },
+    { t:'mc', b:5, q:'Twee leerlingen meten de brandpuntsafstand van dezelfde lens: Noor vindt 0,20 m, Bram vindt 20 cm. Bram rekent S = 1/20 = 0,05 dpt. Wat is het beste oordeel?',
+      o:['Ze meten hetzelfde, maar Bram rekent fout: hij moet f in meter invullen, S = 5 dpt','Bram heeft gelijk, Noor heeft verkeerd gemeten','Ze hebben allebei gelijk, de lens heeft twee sterktes','Noor rekent fout, want je moet in cm rekenen'],
+      u:'0,20 m = 20 cm, dus de metingen zijn gelijk. In S = 1/f moet f in meter: S = 1/0,20 = 5 dpt.' },
+    { t:'mc', b:5, q:'Voor een vuurtje maken met zonlicht wil je een zo klein en fel mogelijk lichtpuntje. Welke lens kies je het best (allebei even groot)?',
+      o:['Een bolle lens van +10 dpt, en het papier op 10 cm afstand houden','Een holle lens van –10 dpt, en het papier op 10 cm houden','Een bolle lens van +2 dpt, en het papier tegen de lens houden','Een holle lens van –2 dpt, en het papier op 50 cm houden'],
+      u:'Alleen een bolle lens laat zonlicht samenkomen in één punt (F). Bij +10 dpt is f = 0,1 m = 10 cm, dus daar houd je het papier.' },
+    // ===== OPEN VRAGEN =====
+    { t:'open', b:2, q:'Verklaar wat breking van licht is en op welke plek het precies gebeurt.',
+      m:'Breking is het veranderen van richting van licht als het van het ene materiaal naar een ander materiaal gaat (bijvoorbeeld van lucht naar glas). Dat gebeurt alleen op de overgang (het grensvlak) tussen de twee materialen. Binnen één materiaal gaat licht gewoon rechtdoor.' },
+    { t:'open', b:4, q:'Vergelijk een bolle lens met een holle lens. Noem de vorm, de andere naam en hoe je ze tekent.',
+      m:'Bolle lens: midden dikker dan de rand, heet ook positieve lens, teken je als verticale lijn met een +.\nHolle lens: midden dunner dan de rand, heet ook negatieve lens, teken je als verticale lijn met een –.\nEen bolle lens laat evenwijdige stralen samenkomen in het brandpunt; een holle lens niet.' },
+    { t:'open', b:3, c:true, q:'Bereken de lenssterkte van een lens met een brandpuntsafstand van 40 cm. Schrijf je berekening op.',
+      m:'f = 40 cm = 0,40 m\nS = 1 / f = 1 / 0,40 = 2,5 dpt' },
+    { t:'open', b:3, c:true, q:'Een vergrootglas heeft een sterkte van 8 dpt. Bereken de brandpuntsafstand in cm.',
+      m:'f = 1 / S = 1 / 8 = 0,125 m\n0,125 m = 12,5 cm' },
+    { t:'open', b:4, c:true, q:'De leesbril van oma is +3 dpt en die van opa is +1,5 dpt. Bereken van allebei de brandpuntsafstand en vergelijk: welke brillenglazen zijn het bolst?',
+      m:'Oma: f = 1 / 3 = 0,33 m ≈ 33 cm\nOpa: f = 1 / 1,5 = 0,67 m ≈ 67 cm\nDe glazen van oma hebben de kleinste brandpuntsafstand en de grootste sterkte, dus die zijn het bolst.' },
+    { t:'open', b:5, q:'Beoordeel deze bewering: "Alle lichtstralen die door een bolle lens gaan, komen samen in het brandpunt." Leg uit of het klopt.',
+      m:'De bewering klopt niet. Alleen stralen die evenwijdig aan de hoofdas op de lens vallen, gaan door het brandpunt F. Een straal door het midden van de lens gaat bijvoorbeeld gewoon rechtdoor en komt niet door F (behalve als hij over de hoofdas loopt).' },
+    { t:'open', b:4, q:'Verklaar waarom het beeld van een kaarsvlam op een scherm op z\'n kop staat.',
+      m:'De stralen uit de top van de vlam gaan schuin omlaag door de lens en komen laag op het scherm uit. Stralen uit de onderkant komen juist hoger uit. Omdat de top lager uitkomt dan de onderkant, staat het beeld op z\'n kop.' },
+    { t:'open', b:2, q:'Beschrijf de drie stappen waarmee je het beeld van een voorwerp (bijvoorbeeld een pijl) construeert.',
+      m:'1. Teken vanuit de top van het voorwerp de twee constructiestralen: één evenwijdig aan de hoofdas (die gaat na de lens door F) en één door het midden van de lens (die gaat rechtdoor).\n2. Doe hetzelfde vanuit de onderkant van het voorwerp.\n3. Teken het beeld tussen de punten waar de stralen samenkomen. Daar zet je het scherm.' },
+    { t:'open', b:6, q:'Ontwerp een opstelling om met een vergrootglas, een kaars en een wit vel papier een scherp beeld van de kaarsvlam te maken. Beschrijf wat je neerzet, in welke volgorde, en hoe je het beeld scherp krijgt.',
+      m:'Zet in een donkere kamer de kaars, dan het vergrootglas (bolle lens) en daarachter het witte papier als scherm, allemaal op één lijn (de hoofdas). Zet de kaars verder van de lens dan het brandpunt. Schuif het papier langzaam naar voren en naar achteren tot het beeld van de vlam scherp is: dan staat het scherm op het snijpunt van de stralen. Het beeld staat op z\'n kop.' },
+    { t:'open', b:6, c:true, q:'Ontwerp een proef om de brandpuntsafstand van een onbekende bolle lens te meten. Je meet daarbij 25 cm. Bereken ook de lenssterkte.',
+      m:'Proef: houd de lens in de zon (de stralen van de zon komen evenwijdig aan). Houd een stuk papier achter de lens en schuif tot je een zo klein en fel mogelijk lichtpuntje ziet. Dat is het brandpunt F. Meet de afstand van het midden van de lens tot het papier: dat is f.\nBerekening: f = 25 cm = 0,25 m, S = 1 / 0,25 = 4 dpt.' },
+    { t:'open', b:4, q:'In een beamer zit een klein plaatje dat via een lens vergroot op de muur komt. Verklaar waarom het plaatje in de beamer op z\'n kop moet zitten.',
+      m:'Een positieve lens maakt een beeld dat op z\'n kop staat: de top van het plaatje komt onderaan op de muur. Als je het plaatje al op z\'n kop in de beamer zet, draait de lens het weer om en staat het beeld op de muur rechtop.' },
+    { t:'open', b:4, c:true, q:'De lens van een telefooncamera heeft een brandpuntsafstand van 5 mm. Bereken de lenssterkte. Leg ook uit wat dit zegt over de vorm van de lens.',
+      m:'f = 5 mm = 0,005 m\nS = 1 / 0,005 = 200 dpt\nDat is een heel sterke lens. Een kleine brandpuntsafstand betekent dat de lens erg bol is. Zo past de camera toch in een dunne telefoon.' },
+    { t:'open', b:5, q:'Lisa zegt: "Met een holle lens kan ik ook een beeld van een kaarsvlam op een scherm maken." Beoordeel of Lisa gelijk heeft.',
+      m:'Lisa heeft geen gelijk. Een holle (negatieve) lens laat de lichtstralen uit elkaar gaan in plaats van samenkomen. De stralen snijden elkaar achter de lens niet, dus er ontstaat geen beeld op het scherm. Daarvoor heb je een positieve (bolle) lens nodig.' },
+    { t:'open', b:4, q:'Vergelijk de twee constructiestralen: waar begint elke straal en wat gebeurt er met elke straal na de lens?',
+      m:'Straal 1 loopt vanuit het voorwerp evenwijdig aan de hoofdas naar de lens en gaat daarna door het brandpunt F.\nStraal 2 loopt vanuit hetzelfde punt door het midden van de lens en gaat gewoon rechtdoor.\nWaar ze elkaar snijden, ligt het beeld.' },
+    { t:'open', b:4, q:'Een lampje straalt licht alle kanten op. Verklaar waarom je toch maar twee stralen hoeft te tekenen om het beeld van het lampje te vinden.',
+      m:'Alle stralen uit het lampje die door de lens gaan, komen achter de lens samen in één punt: het beeld. Twee lijnen snijden elkaar al in één punt, dus met twee makkelijke stralen (evenwijdig aan de hoofdas en door het midden) vind je dat punt. De andere stralen gaan ook door dat punt.' },
+    { t:'open', b:5, q:'Je dekt de bovenste helft van een lens af met een papiertje, terwijl er een scherp beeld van een kaarsvlam op het scherm staat. Beoordeel: verdwijnt de helft van het beeld? Leg uit.',
+      m:'Nee, het hele beeld blijft zichtbaar, maar het wordt minder fel. Uit elk punt van de vlam gaan stralen naar de hele lens. Via de onderste helft van de lens komen nog steeds stralen uit elk punt in hetzelfde beeldpunt samen. Er komt alleen minder licht door, dus het beeld wordt donkerder.' },
+    { t:'open', b:4, q:'Een lichtstraal gaat schuin van lucht een aquarium met water in en aan de andere kant er weer uit. Verklaar op welke plekken de straal van richting verandert.',
+      m:'De straal breekt op elke overgang tussen twee materialen: bij lucht → glas, glas → water, water → glas en glas → lucht. Binnen het water of binnen het glas gaat de straal rechtdoor.' },
+    { t:'open', b:3, c:true, q:'Finn krijgt van de oogarts een bril van –2 dpt. Wat voor lens is dit? Bereken ook hoe groot de brandpuntsafstand is (zonder minteken).',
+      m:'Het minteken betekent een negatieve lens, dus een holle lens (midden dunner).\nf = 1 / S = 1 / 2 = 0,5 m = 50 cm.' },
+    { t:'open', b:5, c:true, q:'Je hebt lens A van 4 dpt en lens B van 10 dpt. Je wilt een vergrootglas met een zo bol mogelijke lens. Bereken van beide de brandpuntsafstand en beoordeel welke je kiest.',
+      m:'A: f = 1 / 4 = 0,25 m = 25 cm\nB: f = 1 / 10 = 0,10 m = 10 cm\nB heeft de kleinste brandpuntsafstand en de grootste sterkte, dus B is het bolst. Ik kies lens B.' },
+    { t:'open', b:6, q:'Teken op papier: een positieve lens met f = 3 cm. Zet links een pijl van 2 cm hoog, op 6 cm van de lens, met de onderkant op de hoofdas. Construeer het beeld. Waar zet je het scherm, en hoe groot is het beeld?',
+      m:'Straal 1 uit de top loopt evenwijdig aan de hoofdas en gaat na de lens door F (3 cm rechts). Straal 2 uit de top gaat door het midden rechtdoor. Ze snijden elkaar 6 cm rechts van de lens, 2 cm ónder de hoofdas.\nDe onderkant ligt op de hoofdas, dus het beeld ervan ligt ook op de hoofdas.\nHet scherm komt 6 cm achter de lens. Het beeld is 2 cm groot (even groot) en staat op z\'n kop.' },
+    { t:'open', b:6, q:'Teken op papier: een positieve lens met f = 3 cm. Zet links een pijl van 2 cm hoog op 9 cm van de lens, onderkant op de hoofdas. Construeer het beeld. Waar komt het scherm en hoe groot is het beeld?',
+      m:'Met de twee constructiestralen uit de top (evenwijdig → door F; door het midden → rechtdoor) vind je het snijpunt op 4,5 cm rechts van de lens, 1 cm onder de hoofdas.\nHet scherm komt dus op 4,5 cm achter de lens. Het beeld is 1 cm groot (kleiner dan het voorwerp) en staat op z\'n kop.' },
+    { t:'open', b:5, q:'Tim zegt: "Als ik het scherm verder van de lens zet, wordt het beeld altijd scherper." Beoordeel deze bewering.',
+      m:'Dat klopt niet. Het beeld is alleen scherp als het scherm precies op het punt staat waar de stralen elkaar snijden. Zet je het scherm verder weg (of dichterbij) dan dat punt, dan lopen de stralen alweer uit elkaar (of zijn ze nog niet samen) en wordt het beeld wazig.' },
+    { t:'open', b:4, q:'Vergelijk reflectie, absorptie en breking. Geef bij elk een voorbeeld uit het dagelijks leven.',
+      m:'Reflectie: licht kaatst terug van een oppervlak, bijvoorbeeld een spiegel.\nAbsorptie: licht wordt opgenomen door een materiaal, bijvoorbeeld een zwart T-shirt in de zon wordt warm.\nBreking: licht verandert van richting bij de overgang naar een ander materiaal, bijvoorbeeld een rietje in water lijkt geknikt, of een lens in een bril.' },
+    { t:'open', b:4, q:'Verklaar waarom je met een vergrootglas in de zon een papiertje kunt laten schroeien. Gebruik het woord brandpunt.',
+      m:'De zon staat heel ver weg, dus de zonnestralen komen evenwijdig aan de hoofdas op de lens. Stralen evenwijdig aan de hoofdas komen allemaal samen in het brandpunt. Daar komt al het licht (en de warmte) op één klein puntje terecht, waardoor het papier heel heet wordt en gaat schroeien.' },
+    { t:'open', b:6, q:'Ontwerp een simpele camera van een schoenendoos, een bolle lens en vetvrij papier. Beschrijf waar je de lens en het papier plaatst, en hoe je zorgt dat het beeld scherp is. Hoe staat het beeld?',
+      m:'Maak in één korte kant van de doos een gat en plak daar de bolle lens in. Maak aan de andere kant een opening met vetvrij papier als scherm (je kijkt er van achteren op). Zorg dat je de afstand lens–papier kunt veranderen, bijvoorbeeld met een tweede schuifdoos erin. Richt de lens op iets dat verlicht is en schuif tot het beeld scherp is: dan staat het papier op het snijpunt van de stralen. Het beeld staat op z\'n kop.' },
+    { t:'open', b:5, q:'Op een website staat: "Hoe groter de brandpuntsafstand, hoe sterker de lens." Beoordeel of dit klopt. Gebruik de formule.',
+      m:'Dit klopt niet. De lenssterkte is S = 1/f. Als f groter wordt, wordt S juist kleiner. Bijvoorbeeld: f = 0,5 m geeft 2 dpt, f = 0,1 m geeft 10 dpt. Een sterke lens heeft dus een kleine brandpuntsafstand (en is boller).' },
+    { t:'open', b:3, c:true, q:'Een lens in een microscoop heeft een sterkte van 250 dpt. Bereken de brandpuntsafstand in mm.',
+      m:'f = 1 / S = 1 / 250 = 0,004 m\n0,004 m = 4 mm' },
+    { t:'open', b:5, c:true, q:'Noor meet bij een lens f = 0,20 m. Bram meet bij dezelfde lens f = 20 cm en rekent: S = 1/20 = 0,05 dpt. Beoordeel wie gelijk heeft en reken het juiste antwoord uit.',
+      m:'Ze hebben allebei goed gemeten, want 0,20 m = 20 cm. Bram rekent wel fout: in S = 1/f moet f in meter. Goed is: S = 1 / 0,20 = 5 dpt.' },
+    { t:'open', b:5, q:'In een lenstekening teken je een lens als een rechte verticale lijn met een + of –, en niet als een echte bolle of holle vorm. Beoordeel waarom dat handig is.',
+      m:'Het maakt tekenen veel makkelijker en nauwkeuriger: je laat de stralen op één lijn van richting veranderen in plaats van twee keer (aan de voor- en achterkant van het glas). Het + of – vertelt toch of het een bolle of holle lens is. Voor het vinden van het beeld maakt dat geen verschil, dus de vereenvoudiging is prima.' },
+    { t:'open', b:4, q:'Vergelijk je oog met de opstelling kaars – lens – scherm. Wat in je oog is de lens, wat is het scherm, en hoe staat het beeld in je oog?',
+      m:'De ooglens is de (positieve) lens. Het netvlies achter in je oog is het scherm. Het voorwerp is waar je naar kijkt. Net als bij de kaars staat het beeld op het netvlies op z\'n kop; je hersenen draaien het om.' },
+    { t:'open', b:6, c:true, q:'Je wilt met een lens van +5 dpt zonlicht op één puntje laten vallen. Bedenk hoe je dat aanpakt: op welke afstand van de lens houd je het papier? Laat je berekening zien.',
+      m:'f = 1 / S = 1 / 5 = 0,20 m = 20 cm.\nHoud de lens zo dat de zon er recht op schijnt (stralen evenwijdig aan de hoofdas). Houd het papier op ongeveer 20 cm achter de lens en schuif een beetje tot het lichtpuntje zo klein mogelijk is: daar ligt het brandpunt.' },
+    { t:'open', b:4, q:'Bij een scherpe projectie van een kaars schuif je de kaars een stukje omhoog. Analyseer wat er met het beeld op het scherm gebeurt.',
+      m:'Het beeld schuift omlaag. De straal door het midden van de lens gaat rechtdoor: als het voorwerp hoger staat, loopt die straal steiler omlaag en komt lager op het scherm uit. Alles wat je omhoog beweegt, beweegt in het beeld omlaag, omdat het beeld op z\'n kop staat.' },
+    { t:'open', b:5, q:'Beoordeel deze bewering: "Een straal die door het midden van een lens gaat, gaat ook door het brandpunt."',
+      m:'Dat klopt meestal niet. Een straal door het midden van de lens gaat rechtdoor. Alleen als die straal precies over de hoofdas loopt, komt hij ook door F. Een schuine straal door het midden mist het brandpunt.' },
+    { t:'open', b:6, c:true, q:'Een lens van 2 dpt en een lens van 8 dpt zijn door elkaar geraakt en zien er van een afstand hetzelfde uit. Bedenk een snelle manier om ze uit elkaar te houden. Gebruik een berekening.',
+      m:'2 dpt: f = 1/2 = 0,5 m = 50 cm. 8 dpt: f = 1/8 = 0,125 m = 12,5 cm.\nManier 1: voel of kijk van opzij welke lens het bolst is: dat is de 8 dpt-lens.\nManier 2: vang licht van de zon of een lamp ver weg op met een papier. Bij de lens waar het puntje op ongeveer 12,5 cm scherp is, heb je de 8 dpt-lens; bij ongeveer 50 cm de 2 dpt-lens.' },
+    { t:'open', b:2, q:'Noem drie apparaten of voorwerpen uit het dagelijks leven waarin een lens zit, en leg bij één uit wat de lens doet.',
+      m:'Bijvoorbeeld: bril, vergrootglas, telefooncamera, beamer, microscoop, telescoop, je oog.\nVoorbeeld uitleg: in een camera breekt de lens het licht zo dat de stralen uit elk punt van het onderwerp samenkomen op de sensor (het "scherm"), zodat je een scherpe foto krijgt.' },
+    { t:'open', b:4, q:'Op het scherm staat een scherp beeld van een kaarsvlam. Je haalt het scherm weg. Verklaar of het beeld dan nog ergens "is", en wat je ziet als je zelf op die plek in de lens kijkt.',
+      m:'De stralen komen nog steeds samen in hetzelfde punt; alleen is er geen scherm meer om het licht op te vangen, dus je ziet het niet op een wand. De stralen gaan daarna weer uit elkaar. Als je met je oog verderop in de lens kijkt, vangen jouw ooglens en netvlies die stralen op en kun je de vlam (op z\'n kop) zien.' },
+    { t:'open', b:6, q:'De oogarts wil zijn patiënten uitleggen wat "dioptrie" betekent. Bedenk een korte, duidelijke uitleg (maximaal 4 zinnen) met een rekenvoorbeeld.',
+      m:'Dioptrie (dpt) is de eenheid van lenssterkte. Je rekent het uit met S = 1/f, met f in meter. Een lens met een brandpuntsafstand van 0,5 m is dus 1/0,5 = 2 dpt. Hoe groter het getal, hoe boller en sterker de lens.' }
+  ];
+
+  var LEVEL = { 1:'Kennis', 2:'Begrijpen', 3:'Toepassen', 4:'Analyseren', 5:'Evalueren', 6:'Creëren' };
+
+  var container = document.getElementById('questions');
+  var scoreBox = document.getElementById('score');
+  var current = [];
+  var previousIds = [];
+  var checked = false;
+
+  BANK.forEach(function (q, i) { q.id = i; });
+
+  function shuffle(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function pick(pool, n, avoid) {
+    var fresh = shuffle(pool.filter(function (q) { return avoid.indexOf(q.id) === -1; }));
+    var old = shuffle(pool.filter(function (q) { return avoid.indexOf(q.id) !== -1; }));
+    return fresh.concat(old).slice(0, n);
+  }
+
+  function drawSet() {
+    var mc = BANK.filter(function (q) { return q.t === 'mc'; });
+    var open = BANK.filter(function (q) { return q.t === 'open'; });
+    var best = null;
+    for (var tries = 0; tries < 300; tries++) {
+      var set = pick(mc, 5, previousIds).concat(pick(open, 5, previousIds));
+      var calc = set.filter(function (q) { return q.c; }).length;
+      var high = set.filter(function (q) { return q.b >= 5; }).length;
+      var low = set.filter(function (q) { return q.b <= 2; }).length;
+      if (calc >= 1 && calc <= 4 && high >= 3 && low <= 3) { best = set; break; }
+      if (!best && calc >= 1) best = set;
+    }
+    if (!best) best = pick(mc, 5, []).concat(pick(open, 5, []));
+    // volgorde: makkelijk naar moeilijk, open en meerkeuze door elkaar
+    best = shuffle(best).sort(function (a, b) { return a.b - b.b; });
+    return best;
+  }
+
+  function render() {
+    checked = false;
+    scoreBox.className = 'score';
+    scoreBox.innerHTML = '';
+    container.innerHTML = '';
+    current.forEach(function (q, n) {
+      var card = document.createElement('div');
+      card.className = 'q';
+      var head = '<div class="q-head"><span class="q-num">Vraag ' + (n + 1) + '</span>' +
+        '<span class="tag">' + (q.t === 'mc' ? 'Meerkeuze' : 'Open vraag') + '</span>' +
+        '<span class="tag">' + LEVEL[q.b] + '</span>' +
+        (q.c ? '<span class="tag">Rekenen</span>' : '') + '</div>';
+      var body = '<p class="q-text">' + q.q + '</p>';
+      if (q.t === 'mc') {
+        q.order = shuffle(q.o.map(function (_, i) { return i; }));
+        q.order.forEach(function (oi) {
+          body += '<label class="opt"><input type="radio" name="q' + n + '" value="' + oi + '"><span>' + q.o[oi] + '</span></label>';
+        });
+      } else {
+        body += '<textarea id="ta' + n + '" placeholder="Typ hier je antwoord..."></textarea>';
+      }
+      body += '<div class="feedback" id="fb' + n + '"></div>';
+      card.innerHTML = head + body;
+      container.appendChild(card);
+    });
+  }
+
+  function newSet() {
+    previousIds = current.map(function (q) { return q.id; });
+    current = drawSet();
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function check() {
+    var good = 0, mcTotal = 0, openFilled = 0;
+    current.forEach(function (q, n) {
+      var fb = document.getElementById('fb' + n);
+      if (q.t === 'mc') {
+        mcTotal++;
+        var sel = document.querySelector('input[name="q' + n + '"]:checked');
+        var labels = document.querySelectorAll('input[name="q' + n + '"]');
+        labels.forEach(function (inp) {
+          var lab = inp.parentNode;
+          lab.classList.remove('correct', 'wrong');
+          if (inp.value === '0') lab.classList.add('correct');
+          else if (inp.checked) lab.classList.add('wrong');
+        });
+        if (sel && sel.value === '0') {
+          good++;
+          fb.className = 'feedback show good';
+          fb.innerHTML = '<strong>Goed!</strong>' + q.u;
+        } else {
+          fb.className = 'feedback show bad';
+          fb.innerHTML = '<strong>' + (sel ? 'Helaas, niet goed.' : 'Je hebt nog niets gekozen.') + '</strong>Het juiste antwoord is: <b>' + q.o[0] + '</b><br>' + q.u;
+        }
+      } else {
+        var txt = document.getElementById('ta' + n).value.trim();
+        if (txt) openFilled++;
+        fb.className = 'feedback show model';
+        fb.innerHTML = '<strong>Voorbeeldantwoord</strong><span style="white-space:pre-line">' + q.m + '</span>' +
+          (txt ? '' : '<br><i>Je hebt hier nog niets ingevuld. Probeer het eerst zelf!</i>') +
+          '<div class="self" data-n="' + n + '">Hoe ging het? ' +
+          '<button type="button" data-v="1">Goed</button><button type="button" data-v="0.5">Half goed</button><button type="button" data-v="0">Nog niet</button></div>';
+      }
+    });
+    checked = true;
+    scoreBox.className = 'score show';
+    scoreBox.dataset.mc = good;
+    updateScore();
+    scoreBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function updateScore() {
+    var mc = parseFloat(scoreBox.dataset.mc || '0');
+    var selfs = document.querySelectorAll('.self');
+    var openPts = 0, rated = 0;
+    selfs.forEach(function (s) {
+      var on = s.querySelector('button.on');
+      if (on) { rated++; openPts += parseFloat(on.dataset.v); }
+    });
+    var html = '<h2>Resultaat</h2>Meerkeuzevragen: <b>' + mc + ' van de 5</b> goed.<br>';
+    if (rated === 5) {
+      var total = mc + openPts;
+      var cijfer = Math.max(1, Math.round((1 + total * 0.9) * 10) / 10);
+      html += 'Open vragen (zelf beoordeeld): <b>' + String(openPts).replace('.', ',') + ' van de 5</b>.<br>' +
+        'Totaal: <b>' + String(total).replace('.', ',') + ' van de 10</b> → ongeveer een <b>' + String(cijfer).replace('.', ',') + '</b>.';
+    } else {
+      html += 'Open vragen: vergelijk je antwoord met het voorbeeldantwoord en klik bij elke vraag op <i>Goed</i>, <i>Half goed</i> of <i>Nog niet</i>. Dan zie je hier je totaalscore. (' + rated + ' van de 5 beoordeeld)';
+    }
+    scoreBox.innerHTML = html;
+  }
+
+  container.addEventListener('click', function (e) {
+    var b = e.target.closest('.self button');
+    if (!b) return;
+    b.parentNode.querySelectorAll('button').forEach(function (x) { x.classList.remove('on'); });
+    b.classList.add('on');
+    updateScore();
+  });
+
+  document.getElementById('checkBtn').addEventListener('click', check);
+  document.getElementById('newBtn').addEventListener('click', newSet);
+
+  current = drawSet();
+  render();
+})();
+</script>
+</body>
+</html>
