@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oefentoets biologie VWO 2 - H9 §7 Donororganen en transplantaties</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--tx:#1b2333;--mu:#5b6578;--bd:#d9deea;--ac:#c2253d;--ac2:#fbe9ec;--ok:#1b7f43;--okbg:#e2f5e9;--no:#b3261e;--nobg:#fde7e5;--mo:#fff8e1;--mob:#e6c85c}
+:root[data-theme=dark]{--bg:#12151d;--card:#1b2030;--tx:#e8ecf5;--mu:#9aa4ba;--bd:#323a50;--ac:#ff6b82;--ac2:#3a1f27;--ok:#6fdc97;--okbg:#17321f;--no:#ff8d85;--nobg:#3a1c1a;--mo:#2c2814;--mob:#7a6a1f}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+.wrap{max-width:820px;margin:0 auto;padding:16px}
+header{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:8px}
+h1{font-size:1.4rem;margin:0 0 4px}
+.sub{color:var(--mu);margin:0}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:10px 16px}
+button.primary{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.q{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:14px 0}
+.q h2{font-size:1rem;margin:0 0 8px;display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}
+.tag{font-size:.72rem;background:var(--ac2);color:var(--ac);border-radius:99px;padding:2px 9px;font-weight:600}
+.q p{margin:6px 0 10px}
+label.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin:6px 0;cursor:pointer}
+label.opt input{margin-top:5px}
+label.opt.good{background:var(--okbg);border-color:var(--ok)}
+label.opt.bad{background:var(--nobg);border-color:var(--no)}
+textarea{width:100%;min-height:110px;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);resize:vertical}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--mo);border:1px solid var(--mob)}
+.fb ul{margin:6px 0 6px 18px;padding:0}
+.fb label{display:block;cursor:pointer}
+.verdict{font-weight:700}
+.verdict.ok{color:var(--ok)}.verdict.no{color:var(--no)}
+#res{display:none;background:var(--card);border:2px solid var(--ac);border-radius:14px;padding:14px;margin:14px 0;font-weight:600}
+.tbl{border-collapse:collapse;width:100%;font-size:.9rem;margin:8px 0}
+.tbl th,.tbl td{border:1px solid var(--bd);padding:6px 8px;text-align:left}
+.tbl th{background:var(--ac2)}
+.tblwrap{overflow-x:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div>
+  <h1>Oefentoets biologie: Donororganen en transplantaties</h1>
+  <p class="sub">VWO 2 &middot; Hoofdstuk 9 Hart en bloedvaten &middot; &sect;9.7 &middot; 10 vragen (5 meerkeuze, 5 open)</p>
+ </div>
+ <button id="theme" type="button" aria-label="Wissel tussen licht en donker">Donker</button>
+</header>
+
+<details class="q" style="margin-top:8px">
+<summary><b>Bloedgroeptabel (om te gebruiken)</b></summary>
+<div class="tblwrap"><table class="tbl">
+<tr><th>Bloedgroep</th><th>Herkenningsmolecuul</th><th>Antistof in plasma</th><th>Krijgt van</th><th>Geeft aan</th></tr>
+<tr><td>A</td><td>A</td><td>anti-B</td><td>A, O</td><td>A, AB</td></tr>
+<tr><td>B</td><td>B</td><td>anti-A</td><td>B, O</td><td>B, AB</td></tr>
+<tr><td>AB</td><td>A en B</td><td>geen</td><td>A, B, AB, O</td><td>AB</td></tr>
+<tr><td>O</td><td>geen</td><td>anti-A en anti-B</td><td>O</td><td>A, B, AB, O</td></tr>
+</table></div>
+</details>
+
+<form id="toets" onsubmit="return false"></form>
+<div class="bar">
+ <button class="primary" id="check" type="button">Controleer</button>
+ <button id="new" type="button">Nieuwe vragen</button>
+</div>
+<div id="res" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+// ===== Vraagpool =====
+// Meerkeuze: o[0] is altijd het goede antwoord (wordt bij het tonen geschud).
+const MC=[
+{l:4,q:"Finn (bloedgroep A) heeft een ongeluk op de fiets en verliest veel bloed. <b>Beoordeel</b> welk donorbloed voor hem NIET geschikt is.",o:["Bloedgroep B","Bloedgroep A","Bloedgroep O","Bloedgroep A of O"],u:"Finn heeft anti-B in zijn plasma. Bloed van groep B heeft herkenningsmolecuul B, dus de antistoffen koppelen eraan en het bloed klontert. A en O zijn wel veilig."},
+{l:4,q:"Een ontvanger met bloedgroep A krijgt per ongeluk bloed van groep B. <b>Verklaar</b> wat er gebeurt.",o:["Anti-B in het plasma van de ontvanger koppelt aan de rode bloedcellen van de donor, waardoor het bloed klontert","Anti-A in het plasma van de ontvanger koppelt aan de rode bloedcellen van de donor","De rode bloedcellen van de donor maken antistoffen tegen de ontvanger","De ontvanger maakt direct nieuwe herkenningsmoleculen aan"],u:"Mensen met bloedgroep A hebben antistoffen anti-B. Die herkennen herkenningsmolecuul B op de donorcellen en koppelen eraan: klontering."},
+{l:4,q:"<b>Verklaar</b> waarom bloedgroep O aan alle bloedgroepen kan geven.",o:["De rode bloedcellen hebben geen herkenningsmolecuul A of B, dus er is niets om aan te koppelen voor de antistoffen van de ontvanger","Mensen met O hebben geen antistoffen in hun plasma","Bloedgroep O heeft zowel A als B op de rode bloedcellen","Bloedgroep O is de meest voorkomende bloedgroep"],u:"Het gaat om de rode bloedcellen van de donor. Zonder A of B kunnen anti-A en anti-B van de ontvanger niet koppelen. (Mensen met O hebben juist wel beide antistoffen.)"},
+{l:4,q:"<b>Verklaar</b> waarom iemand met bloedgroep AB bloed van alle bloedgroepen kan krijgen.",o:["Hij heeft geen antistoffen tegen A of B in zijn plasma","Hij heeft anti-A en anti-B in zijn plasma","Zijn rode bloedcellen hebben geen herkenningsmoleculen","Zijn afweersysteem werkt niet"],u:"AB heeft herkenningsmoleculen A en B op de cellen en daardoor geen antistoffen tegen A of B. Er is dus niets dat het donorbloed aanvalt."},
+{l:4,q:"<b>Analyseer</b> waarom iemand met bloedgroep O alleen bloed van bloedgroep O mag krijgen.",o:["Hij heeft anti-A en anti-B in het plasma, dus bloed met A of B zou klonteren","Hij heeft herkenningsmoleculen A en B op zijn bloedcellen","Hij heeft geen antistoffen in het plasma","Bloed van O is het enige bloed dat bestaat"],u:"Bloedgroep O heeft beide antistoffen. Elk donorbloed met A of B op de rode bloedcellen wordt aangevallen."},
+{l:5,q:"Sam zegt: 'Na een bloedtransfusie met bloed van groep O heb ik zelf ook bloedgroep O.' <b>Beoordeel</b> deze uitspraak.",o:["Onjuist: je bloedgroep ligt vast vanaf je geboorte","Juist: het donorbloed vervangt je eigen bloedgroep","Juist, maar alleen bij een grote transfusie","Onjuist: je bloedgroep verandert elk jaar"],u:"De bloedgroep ligt vanaf de geboorte vast. Het donorbloed is tijdelijk aanwezig, maar je eigen bloedgroep verandert niet."},
+{l:4,q:"<b>Vergelijk</b> de bloedgroepen en kies de bloedgroep die aan de MEESTE andere bloedgroepen kan geven.",o:["O (geeft aan A, B, AB en O)","A (geeft aan A en AB)","AB (geeft alleen aan AB)","B (geeft aan B en AB)"],u:"O kan aan vier groepen geven, A en B aan twee, AB aan alleen AB."},
+{l:5,q:"Een slachtoffer van een ongeluk heeft direct bloed nodig en zijn bloedgroep is nog onbekend. <b>Beoordeel</b> welk bloed de arts het veiligst kan kiezen.",o:["Bloedgroep O","Bloedgroep AB","Bloedgroep A","Bloedgroep B"],u:"O heeft geen A of B op de rode bloedcellen, dus het kan aan iedereen. Bloedgroep AB kan niet aan iedereen worden gegeven."},
+{l:4,q:"<b>Verklaar</b> waarom de gezondheid van iemand aan de nierdialyse langzaam achteruitgaat.",o:["Een dialyse-apparaat filtert minder goed dan een echte nier","Een dialyse-apparaat filtert beter dan een echte nier, maar is te zwaar","De afweer valt het dialyse-apparaat aan","Er komt bij dialyse te veel bloed in het lichaam"],u:"Het apparaat neemt de functie wel over, maar een echte nier filtert veel beter. Daardoor gaat de gezondheid langzaam achteruit."},
+{l:4,q:"<b>Vergelijk</b> bloedgroep en weefseltype. Welke bewering klopt?",o:["Weefseltype zit op de buitenkant van al je cellen, bloedgroep alleen op de rode bloedcellen","Bloedgroep zit op alle cellen, weefseltype alleen op rode bloedcellen","Beide zitten alleen op rode bloedcellen","Beide zijn antistoffen in het bloedplasma"],u:"Weefseltype = herkenningsmoleculen op de buitenkant van al je cellen. De bloedgroep (A/B) gaat over de rode bloedcellen."},
+{l:4,q:"<b>Verklaar</b> waarom een familielid vaak de beste nierdonor is.",o:["Het weefseltype lijkt bij familie het meest, dus er is minder kans op afstoting","Familieleden hebben altijd bloedgroep O","Familieleden hebben geen herkenningsmoleculen","De ontvanger heeft dan geen medicijnen nodig"],u:"Hoe meer het weefseltype overeenkomt, hoe kleiner de kans op afstoting. Bij familie lijkt het weefseltype het meest."},
+{l:4,q:"<b>Analyseer</b> de oorzaak van afstoting bij een niertransplantatie.",o:["Het afweersysteem ziet het orgaan als lichaamsvreemd en valt het aan","De nier past niet in het lichaam","De ontvanger krijgt te weinig bloed in de nier","De donor heeft antistoffen in de nier achtergelaten"],u:"De herkenningsmoleculen op de cellen van het orgaan zijn anders dan van de ontvanger. Het afweersysteem ziet het als lichaamsvreemd en valt het aan."},
+{l:4,q:"<b>Verklaar</b> waarom iemand met een donornier gevoeliger is voor infecties.",o:["Hij krijgt medicijnen die het afweersysteem onderdrukken","Zijn nieren filteren alle afweercellen uit het bloed","Zijn bloedgroep is veranderd","De donornier maakt ziekteverwekkers aan"],u:"Om afstoting te voorkomen wordt de afweer onderdrukt. Daardoor werkt de afweer ook minder goed tegen ziekteverwekkers."},
+{l:4,q:"Er komt een nier vrij. <b>Analyseer</b> welke informatie nodig is om de meest geschikte ontvanger op de wachtlijst te vinden.",o:["Het weefseltype van de donor en van de mensen op de wachtlijst","Alleen de leeftijd van de donor","Alleen het aantal jaren dat iemand al ziek is","De antistoffen van de donor"],u:"Van iedereen op de wachtlijst is het weefseltype bekend. Dat wordt vergeleken met dat van de donor."},
+{l:4,q:"Welk orgaan kun je NIET tijdens je leven doneren? <b>Verklaar</b> je keuze.",o:["Hart, want de donor zou het zelf niet overleven","Nier, want je hebt er twee","Deel van de lever, want dat kan niet","Beenmerg, want dat is geen weefsel"],u:"Bij leven kun je een nier, een deel van de lever en beenmerg doneren. Het hart is voor de donor zelf onmisbaar."},
+{l:4,q:"Ahmed overlijdt thuis. <b>Verklaar</b> waarom zijn organen meestal niet gedoneerd kunnen worden.",o:["Orgaandonatie na overlijden kan alleen als je in het ziekenhuis overlijdt","Donoren moeten altijd onder de 18 zijn","Organen worden alleen bij leven gedoneerd","Thuis zijn alle organen kapot"],u:"Na je dood kun je alleen organen doneren als je in het ziekenhuis overlijdt."},
+{l:4,q:"<b>Classificeer</b>: welk rijtje bevat alleen WEEFSELS die je na overlijden kunt doneren?",o:["Hoornvlies, huid, bot","Lever, longen, hart","Nieren, alvleesklier, dunne darm","Hoornvlies, hart, huid"],u:"Weefsels: hoornvlies, huid, bot, kraakbeen en pezen. Organen: lever, longen, hart, bloedvaten, nieren, alvleesklier en dunne darm."},
+{l:4,q:"Tim (19) heeft nooit iets in het donorregister ingevuld. <b>Bepaal</b> wat zijn status is.",o:["Hij staat erin met 'geen bezwaar'","Hij staat er niet in","Hij staat erin met 'nee'","Hij staat erin als verplichte donor van alle organen"],u:"Vanaf 18 jaar sta je in het register. Kies je niets, dan sta je erin met 'geen bezwaar'."},
+{l:4,q:"Lisa (14) heeft online 'ja' ingevuld. Haar ouders willen dit niet. <b>Voorspel</b> wat er na haar overlijden kan gebeuren.",o:["Haar ouders kunnen de donatie toch tegenhouden","De donatie gaat altijd door","Haar ouders moeten eerst de rechter vragen","Haar keuze is ongeldig omdat ze te jong is"],u:"Bij een 'ja' van een kind van 12 tot 16 jaar kunnen de ouders de donatie toch tegenhouden."},
+{l:4,q:"Milan (15) heeft 'nee' ingevuld. Zijn ouders vinden donatie eigenlijk een goed idee. <b>Beredeneer</b> wat de regels zeggen.",o:["Zijn ouders mogen niet toch voor donatie kiezen","Zijn ouders mogen zijn keuze veranderen in 'ja'","Zijn 'nee' telt niet mee tot hij 18 is","Zijn ouders beslissen altijd"],u:"Bij 'nee' mogen ouders niet alsnog voor donatie kiezen."},
+{l:5,q:"Femke (17) heeft 'ja' ingevuld, maar na een gesprek twijfelt ze. <b>Beoordeel</b> welke bewering klopt.",o:["Ze kan haar keuze op elk moment veranderen","Ze kan haar keuze pas veranderen als ze 18 is","Ze kan haar keuze maar één keer veranderen","Ze kan haar keuze alleen laten veranderen door haar ouders"],u:"Je kunt je keuze in het donorregister op elk moment veranderen."},
+{l:4,q:"<b>Analyseer</b> hoe het donorregister kan helpen het probleem op te lossen.",o:["Door duidelijk te maken wie organen wil doneren, kunnen er meer organen beschikbaar komen en worden de wachtlijsten kleiner","Door het weefseltype van alle inwoners te veranderen","Door de nierdialyse te verbieden","Door alle organen kunstmatig te maken"],u:"Er zijn te weinig donororganen. Het register heeft als doel de wachtlijsten te verkleinen."},
+{l:4,q:"Daan heeft een nier nodig. Zijn broer en een onbekende persoon op de wachtlijst zijn beide mogelijk geschikt. <b>Voorspel</b> wie waarschijnlijk de kleinste kans op afstoting geeft.",o:["Zijn broer, omdat het weefseltype bij familie het meest lijkt","De onbekende, omdat die geen familie is","Beide even groot, want afstoting bestaat niet","Geen van beide, want je kunt maar één donor hebben"],u:"Bij familieleden lijkt het weefseltype het meest. Dat geeft de meeste kans op succes. Daarnaast moet je het natuurlijk altijd laten onderzoeken."},
+{l:5,q:"Een medestudent zegt: 'Als het weefseltype perfect past, is onderdrukken van de afweer niet nodig.' <b>Beoordeel</b> waarom dit in de praktijk niet vaak kan.",o:["Het past bijna nooit 100%, dus de ontvanger krijgt bijna altijd afweeronderdrukkende medicijnen","Een perfecte match bestaat alleen bij bloedgroep O","Medicijnen zijn verplicht door de wet","Afstoting bestaat alleen bij hartdonatie"],u:"Het weefseltype past bijna nooit helemaal, dus er blijft een kans op afstoting. Daarom krijgt de ontvanger medicijnen."},
+{l:5,q:"De bloedbank heeft alleen bloed van groep O en A. Een patiënt heeft bloedgroep B. <b>Beoordeel</b> welk bloed gebruikt kan worden.",o:["Groep O","Groep A","Beide, want beide hebben geen anti-B","Geen van beide"],u:"B krijgt alleen van B en O. Groep A heeft herkenningsmolecuul A en de patiënt heeft anti-A."},
+{l:5,q:"Een 15-jarige moet kiezen tussen een nierdialyse-apparaat en een transplantatie. <b>Beoordeel</b> welk argument pleit het meest voor transplantatie.",o:["Een echte nier filtert veel beter dan een dialyse-apparaat","Er zijn geen risico's aan een transplantatie","Je hoeft nooit meer naar het ziekenhuis","Je afweer werkt dan beter dan voorheen"],u:"Transplantatie heeft het voordeel van betere filtering, maar heeft ook nadelen: medicijnen en dus gevoeliger voor infecties."},
+{l:4,q:"Welke bewering over het ABO-systeem is juist? <b>Analyseer</b> de tabel.",o:["Mensen met bloedgroep B hebben anti-A in hun plasma","Mensen met bloedgroep B hebben anti-B in hun plasma","Mensen met bloedgroep AB hebben anti-A en anti-B","Mensen met bloedgroep A hebben anti-A"],u:"Je hebt antistoffen tegen de herkenningsmoleculen die jij zelf niet hebt: B heeft dus anti-A."},
+{l:4,q:"Een persoon kan volgens de tabel bloed krijgen van B en O. <b>Bepaal</b> zijn bloedgroep.",o:["B","A","AB","O"],u:"Alleen bloedgroep B krijgt van B en O."}
+];
+
+// Open vragen: k = kernpunten, m = modelantwoord
+const OPEN=[
+{l:4,q:"<b>Verklaar</b> waarom bloedgroep B bij een ontvanger met bloedgroep A tot klontering leidt. Gebruik de begrippen herkenningsmolecuul en antistof.",k:["Ontvanger A heeft antistoffen anti-B in het plasma","Donorcellen van groep B hebben herkenningsmolecuul B","De antistoffen koppelen aan de rode bloedcellen van de donor","Hierdoor klontert het bloed en word je ernstig ziek"],m:"Iemand met bloedgroep A heeft anti-B in zijn plasma. De rode bloedcellen van donor B dragen herkenningsmolecuul B. Anti-B koppelt hieraan, waardoor het bloed klontert."},
+{l:5,q:"Je vriend Sem (bloedgroep AB) heeft een ongeluk gehad. Zijn zus (A), jij (O) en zijn buurman (B) willen bloed geven. <b>Beargumenteer</b> wie er kan geven en waarom.",k:["Alle drie kunnen geven: AB krijgt van A, B, AB en O","AB heeft geen antistoffen in het plasma","Er is dus niets dat het donorbloed aanvalt","Voorbeeldargument: de bloedbank kan O bewaren voor mensen die alleen O kunnen krijgen"],m:"Alle drie kunnen geven. Sem heeft bloedgroep AB en dus geen antistoffen tegen A of B, waardoor het bloed van A, B of O niet klontert. Omdat O aan iedereen kan geven en andere patiënten soms alleen O kunnen krijgen, kun je ook beargumenteren dat de arts eerst de anderen kan gebruiken."},
+{l:4,q:"<b>Vergelijk</b> een ontvanger met bloedgroep A met een ontvanger met bloedgroep O. Leg uit waarom O aan iedereen kan geven maar alleen van O kan krijgen.",k:["O heeft geen herkenningsmoleculen op de rode bloedcellen","Daardoor kunnen antistoffen van de ontvanger niet koppelen: O kan aan iedereen geven","O heeft anti-A en anti-B in het plasma","Daardoor klontert bloed met A of B: O kan alleen van O krijgen"],m:"Bij het geven telt het donorbloed: O heeft geen A of B op de cellen, dus de antistoffen van de ontvanger vinden niets. Bij het krijgen telt de ontvanger: O heeft anti-A en anti-B, dus bloed met A of B klontert."},
+{l:6,q:"<b>Ontwerp</b> een eenvoudige test om te bepalen welke bloedgroep iemand heeft. Beschrijf hoe je de uitkomst afleest.",k:["Neem een druppel bloed en doe er apart anti-A en apart anti-B bij","Klontering met anti-A betekent herkenningsmolecuul A aanwezig","Klontering met anti-B betekent herkenningsmolecuul B aanwezig","Beide klonteren: AB; geen van beide: O"],m:"Doe twee druppels bloed op een glaasje. Voeg aan de ene anti-A toe en aan de andere anti-B. Klonteren beide: AB. Alleen anti-A: A. Alleen anti-B: B. Geen: O."},
+{l:5,q:"Een klasgenoot zegt: 'Iedereen zou bloedgroep O moeten hebben, dat is de beste.' <b>Beoordeel</b> deze stelling met minstens twee argumenten.",k:["Voordeel: O kan aan iedereen geven","Nadeel: O kan alleen van O krijgen (anti-A en anti-B)","Bloedgroep ligt vast vanaf de geboorte, je kiest hem niet","Conclusie: 'beste' hangt af van de situatie; er is geen beste groep"],m:"De stelling klopt maar half. O is handig als donor omdat het aan iedereen kan, maar mensen met O kunnen zelf alleen O krijgen. AB kan weer van iedereen krijgen. Bloedgroep kun je trouwens niet kiezen."},
+{l:4,q:"Een nierdialyse-apparaat neemt de functie van de nier over. <b>Verklaar</b> waarom een patiënt toch liever een donornier krijgt.",k:["Dialyse is een paar keer per week nodig","Een echte nier filtert veel beter dan het apparaat","Daardoor gaat de gezondheid met dialyse langzaam achteruit","Met een goed werkende donornier is dat probleem kleiner"],m:"De patiënt moet een paar keer per week aan de dialyse en het apparaat filtert minder goed dan een echte nier. Daardoor gaat de gezondheid langzaam achteruit. Een donornier filtert veel beter."},
+{l:4,q:"<b>Vergelijk</b> bloedgroep en weefseltype: wat is hetzelfde en wat is anders?",k:["Beide bestaan uit herkenningsmoleculen op cellen","Bloedgroep: op de rode bloedcellen; weefseltype: op de buitenkant van al je cellen","Bij transfusie telt de bloedgroep; bij transplantatie het weefseltype","Het afweersysteem reageert op wat lichaamsvreemd is"],m:"Beide zijn herkenningsmoleculen waar de afweer op let. De bloedgroep gaat over de rode bloedcellen. Het weefseltype zit op alle cellen en is belangrijk bij orgaantransplantatie."},
+{l:4,q:"<b>Analyseer</b> waarom iemand met een donornier medicijnen krijgt die het afweersysteem onderdrukken. Beschrijf oorzaak en gevolg (voordeel en nadeel).",k:["Het weefseltype past bijna nooit 100%","Afweer ziet het orgaan als lichaamsvreemd en valt het aan: afstoting","Medicijnen onderdrukken de afweer: minder kans op afstoting","Nadeel: gevoeliger voor infecties"],m:"Omdat donor en ontvanger bijna nooit 100% hetzelfde weefseltype hebben, kan de afweer het orgaan aanvallen. De medicijnen onderdrukken de afweer, dus minder afstoting, maar de ontvanger is gevoeliger voor infecties."},
+{l:5,q:"Je vriendin Noor heeft een nier nodig. Haar moeder, haar broer en een vriend willen doneren. <b>Beargumenteer</b> wie het eerst onderzocht zou moeten worden en wat je gaat onderzoeken.",k:["Familieleden hebben het meest gelijke weefseltype","Onderzoek: weefseltype (en de bloedgroep)","Hoe beter het weefseltype past, hoe minder kans op afstoting","Ook gezondheid van de donor meenemen (je kunt met één nier leven)"],m:"Eerst moeder en broer: familie heeft het meest gelijke weefseltype, dus de meeste kans op succes. Onderzoek van het weefseltype en de bloedgroep laat zien wie het best past. De donor moet ook gezond genoeg zijn om met één nier te leven."},
+{l:5,q:"Een gezonde 18-jarige wil een nier aan zijn zieke broer geven. <b>Beoordeel</b> dit dilemma: geef een argument voor, een argument tegen en je eigen oordeel.",k:["Voor: je kunt goed leven met één nier; broer krijgt beter functionerend orgaan; kans op afstoting klein","Tegen: het is een operatie met risico's voor een gezond persoon","Tegen: druk vanuit familie kan de keuze minder vrij maken","Eigen oordeel met onderbouwing (vrije, goed geïnformeerde keuze)"],m:"Voor: één nier is meestal genoeg en een broer past goed. Tegen: operatie en mogelijke druk vanuit familie. Mijn oordeel: dit is oké zolang de keuze vrijwillig is en de donor goed is voorgelicht."},
+{l:4,q:"<b>Vergelijk</b> doneren tijdens je leven met doneren na je dood. Noem minstens twee verschillen.",k:["Bij leven: nier, deel van de lever, beenmerg (operatie)","Na dood: organen zoals hart, longen, lever, nieren; weefsels zoals huid en hoornvlies","Na dood kan alleen als je in het ziekenhuis overlijdt","Bij leven moet de donor zelf kunnen blijven leven"],m:"Tijdens je leven kun je alleen doneren wat je kunt missen: een nier, een deel van de lever of beenmerg, met een operatie. Na je dood kunnen veel meer organen en weefsels, maar alleen als je in het ziekenhuis overlijdt."},
+{l:5,q:"In Nederland sta je vanaf 18 met 'geen bezwaar' in het donorregister als je niets kiest. <b>Evalueer</b> dit systeem: noem een voordeel en een nadeel en geef je oordeel.",k:["Voordeel: meer mensen staan er als donor in, dus meer organen","Nadeel: sommigen hebben er nooit over nagedacht; keuze mogelijk niet bewust","Je kunt je keuze op elk moment veranderen","Oordeel met onderbouwing"],m:"Voordeel: er komen meer mogelijke donoren en de wachtlijst kan kleiner worden. Nadeel: iemand kan er per ongeluk in staan zonder bewuste keuze. Omdat je je keuze altijd kunt aanpassen, vind ik dit redelijk, mits mensen goed worden geïnformeerd."},
+{l:5,q:"Lisa (14) vult 'ja' in, maar haar ouders willen niet dat haar organen worden gedoneerd. <b>Beoordeel</b> of het eerlijk is dat de ouders dit kunnen tegenhouden.",k:["Argument voor: een kind van 14 is nog minderjarig en ouders zijn verantwoordelijk","Argument tegen: Lisa heeft zelf een duidelijke keuze gemaakt","Bij 'ja' kunnen ouders tegenhouden","Eigen oordeel met onderbouwing"],m:"Voor: ouders dragen verantwoordelijkheid voor een minderjarige en hebben invloed bij verwerking van verlies. Tegen: Lisa wil zelf doneren. Mijn oordeel: het is een lastige afweging; een goed gesprek vooraf is de beste oplossing."},
+{l:4,q:"Bij 12 tot 16 jaar kunnen ouders een 'ja' tegenhouden, maar een 'nee' niet veranderen. <b>Analyseer</b> wat het effect is op de kans dat een kind toch organen doneert en geef een mogelijke reden.",k:["Bij 'ja': ouders kunnen donatie alsnog tegenhouden","Bij 'nee': donatie gaat nooit door tegen de wil van het kind","Gevolg: de uitkomst is voorzichtiger; donatie gaat alleen door als kind en ouders niet tegen zijn","Mogelijke reden: bescherming van minderjarige/emotionele situatie ouders"],m:"Een 'ja' kan worden tegengehouden, een 'nee' niet gewijzigd. Donatie gaat dus alleen door als kind en ouders er niet tegen zijn. Mogelijke reden: bescherming van minderjarigen en rekening houden met ouders."},
+{l:6,q:"<b>Ontwerp</b> een korte campagne (plan) om jongeren van 16 en 17 jaar te laten nadenken over hun keuze in het donorregister.",k:["Doelgroep en kanaal (bijv. social media, school)","Kernboodschap: er zijn te weinig donororganen, wachtlijst lang","Informatie over mogelijkheden (ja/nee/geen bezwaar) en dat je keuze altijd kan wijzigen","Aandacht voor praten met ouders / twijfels"],m:"Voorbeeld: les op school en korte filmpjes op social media. Boodschap: er zijn te weinig organen, mensen overlijden op de wachtlijst. Uitleg over de keuzes en dat je die altijd kunt veranderen. Aansporing om met ouders te praten."},
+{l:6,q:"<b>Formuleer</b> een hypothese over wat er met de lengte van de wachtlijst gebeurt als meer mensen zich registreren, en <b>bedenk</b> hoe je die kunt testen.",k:["Hypothese: meer registraties geeft meer beschikbare organen en kortere wachtlijst","Variabele: aantal registraties (ja) versus wachtlijstlengte","Testmethode: vergelijken van jaren of regio's","Let op andere factoren (bijv. weefseltype, ziekenhuis, aantal overlijdens)"],m:"Hypothese: als meer mensen 'ja' invullen, zijn er meer organen en wordt de wachtlijst korter. Test: vergelijk per jaar het aantal registraties met de lengte van de wachtlijst, en houd rekening met andere factoren."},
+{l:4,q:"Orgaandonatie na overlijden kan alleen als je in het ziekenhuis overlijdt. <b>Analyseer</b> wat dit betekent voor het aantal beschikbare donororganen.",k:["Veel mensen overlijden thuis of elders","Die organen kunnen niet gebruikt worden","Dus minder organen beschikbaar, wachtlijst blijft lang","Levende donatie kan dit deels opvangen"],m:"Doordat het alleen in het ziekenhuis kan, vallen mensen die thuis overlijden af, zodat er minder organen zijn. Levende donatie van bijvoorbeeld een nier kan dit deels opvangen."},
+{l:5,q:"Bij een vrijgekomen orgaan wordt de meest geschikte ontvanger gezocht, niet per se degene die het langst wacht. <b>Beoordeel</b> of dit een goede regel is.",k:["Voordeel: grotere kans dat het orgaan niet wordt afgestoten","Dit is een goed gebruik van een schaars orgaan","Nadeel: iemand met slecht passend weefseltype kan lang wachten","Eigen oordeel met onderbouwing"],m:"Voordeel: een geschikte match werkt beter en verspilt het schaarse orgaan niet. Nadeel: mensen met een zeldzaam weefseltype wachten langer. Ik vind het een redelijke regel."},
+{l:5,q:"Je vriend ligt na een fietsongeluk in het ziekenhuis, bloedgroep nog onbekend. De arts geeft bloedgroep O. <b>Beoordeel</b> deze keuze en leg uit waarom dit alleen een noodoplossing zou moeten zijn.",k:["O kan aan iedereen geven: geen A of B op de rode bloedcellen","Je hoeft niet te wachten op de bloedgroepbepaling","Mensen met bloedgroep O kunnen alleen van O krijgen","Daarom is O schaars: gebruik het liever niet als er een andere keuze is"],m:"De keuze is goed: O kan aan iedereen. Maar O-patiënten kunnen alleen O krijgen, dus je wilt het niet verspillen. Zodra de bloedgroep bekend is, geef je liever het bloed dat past."},
+{l:4,q:"<b>Vergelijk</b> een bloedtransfusie met een orgaantransplantatie: noem een overeenkomst en een verschil.",k:["Overeenkomst: afweer reageert op lichaamsvreemde herkenningsmoleculen","Transfusie: bloedgroep (A/B) moet passen; antistoffen klonteren bloed","Transplantatie: weefseltype moet zo goed mogelijk lijken; afstoting","Transplantatie: medicijnen die afweer onderdrukken"],m:"Overeenkomst: de afweer valt iets lichaamsvreemds aan. Verschil: bij een transfusie let je op de bloedgroep (klontering), bij transplantatie op het weefseltype (afstoting) en krijgt de ontvanger vaak medicijnen."},
+{l:6,q:"<b>Bedenk</b> hoe je met je ouders het gesprek kunt voeren over je keuze in het donorregister (12 tot 16 jaar). Maak een plan met minstens drie stappen.",k:["Informatie verzamelen (wat is donatie, wat zijn de keuzes)","Eigen mening bepalen en uitleggen","Luisteren naar de bezwaren van je ouders","Afspraak: een 'ja' kan door ouders tegengehouden worden; 'nee' niet veranderd; keuze kan altijd veranderen"],m:"1) Lees de informatie van het donorregister. 2) Bedenk je eigen keuze en reden. 3) Praat met je ouders en luister naar hun bezwaren. 4) Spreek af wat jullie doen; je kunt je keuze altijd aanpassen."},
+{l:4,q:"Een patiënt heeft een donornier met een bijna passend weefseltype. <b>Verklaar</b> hoe de transplantatie toch kan slagen.",k:["Meest geschikte ontvanger is gezocht","Beter weefseltype geeft minder kans op afstoting","Medicijnen onderdrukken de afweer","Meer risico op infecties accepteren"],m:"De meest geschikte ontvanger is uitgezocht, zodat de kans op afstoting klein is. Daarnaast krijgt hij medicijnen die de afweer onderdrukken."},
+{l:4,q:"Een ontvanger kan alleen bloed van B en O krijgen. <b>Beredeneer</b> zijn bloedgroep en welke antistof hij heeft.",k:["Bloedgroep B","Herkenningsmolecuul B op de rode bloedcellen","Antistof anti-A in het plasma","Bloed met A zou dus klonteren"],m:"Hij heeft bloedgroep B (herkenningsmolecuul B) en dus anti-A. Bloed met A klontert; O en B niet."},
+{l:5,q:"Een patiënt van 15 moet kiezen tussen nierdialyse en wachten op een transplantatie. <b>Beargumenteer</b> welke optie jij zou adviseren.",k:["Dialyse: meerdere keren per week, minder goede filtering","Transplantatie: betere filtering, maar wachtlijst en afstoting mogelijk","Medicijnen en infecties bij transplantatie","Conclusie: dialyse als overbrugging, transplantatie als doel"],m:"Dialyse is een overbrugging tot er een nier is. Transplantatie filtert veel beter, maar heeft medicijnen en afstotingsrisico. Mijn advies: wachten op transplantatie en ondertussen dialyse."},
+{l:6,q:"<b>Ontwerp</b> een onderzoek om te testen of tieners die met hun ouders hebben gepraat vaker 'ja' invullen in het donorregister. Beschrijf hypothese, groepen en hoe je meet.",k:["Hypothese: tieners die hebben gepraat vullen vaker 'ja' in","Twee groepen: wel gepraat, niet gepraat","Meting: enquête over ja/nee/geen bezwaar","Voldoende deelnemers en vergelijken van uitkomsten"],m:"Hypothese: tieners die met hun ouders hebben gepraat, vullen vaker 'ja' in. Ik vergelijk twee groepen via een anonieme enquête en bekijk het percentage 'ja' in beide groepen."},
+{l:5,q:"Een vriend zegt: 'Ik hoef geen donor te zijn, want ik leef toch niet meer als ik dood ben.' <b>Beoordeel</b> deze redenering en geef een tegenargument vanuit de stof.",k:["Na je dood kun je organen en weefsels doneren","Organen of weefsels kunnen mensen op de wachtlijst redden","Er zijn te weinig donororganen; mensen overlijden op de wachtlijst","Je kunt je keuze altijd veranderen"],m:"Een orgaan kan na je dood iemand anders redden en er zijn te weinig donororganen. Het is wel jouw eigen keuze en je kunt die altijd veranderen."},
+{l:4,q:"<b>Verklaar</b> waarom een persoon met bloedgroep AB wel als ontvanger 'universeel' is, maar als donor niet.",k:["AB heeft geen antistoffen, dus kan van iedereen krijgen","AB heeft A en B op de rode bloedcellen","Ontvangers met A, B of O hebben antistoffen tegen A of B","Die klonteren dus AB-bloed; AB kan alleen aan AB geven"],m:"AB heeft geen antistoffen en kan dus van iedereen krijgen. Maar de rode bloedcellen hebben A en B, waar mensen met A, B of O antistoffen tegen hebben, dus AB kan alleen aan AB geven."}
+];
+
+// ===== Hulpfuncties =====
+const $=s=>document.querySelector(s);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const LV={4:'Analyseren',5:'Evalueren',6:'Creëren'};
+let cur=[],checked=false;
+
+function draw(){
+  checked=false;
+  const mc=shuffle(MC).slice(0,5).map(x=>({t:'mc',d:x,opts:shuffle(x.o.map((t,i)=>({t,ok:i===0})))}));
+  const op=shuffle(OPEN).slice(0,5).map(x=>({t:'op',d:x}));
+  cur=shuffle(mc.concat(op));
+  const f=$('#toets');f.innerHTML='';
+  cur.forEach((it,n)=>{
+    const s=document.createElement('section');s.className='q';
+    let h='<h2>Vraag '+(n+1)+' <span class="tag">'+(it.t==='mc'?'Meerkeuze':'Open')+'</span><span class="tag">'+LV[it.d.l]+'</span></h2><p>'+it.d.q+'</p>';
+    if(it.t==='mc'){
+      h+=it.opts.map((o,i)=>'<label class="opt"><input type="radio" name="q'+n+'" value="'+i+'"><span>'+esc(o.t)+'</span></label>').join('');
+    }else{
+      h+='<textarea name="q'+n+'" aria-label="Antwoord vraag '+(n+1)+'" placeholder="Typ hier je antwoord..."></textarea>';
+    }
+    h+='<div class="fb" hidden></div>';
+    s.innerHTML=h;f.appendChild(s);
+  });
+  $('#res').style.display='none';$('#check').disabled=false;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function check(){
+  checked=true;let mcOk=0;
+  const secs=document.querySelectorAll('#toets .q');
+  cur.forEach((it,n)=>{
+    const s=secs[n],fb=s.querySelector('.fb');fb.hidden=false;
+    if(it.t==='mc'){
+      const sel=s.querySelector('input:checked');
+      const labs=s.querySelectorAll('label.opt');
+      labs.forEach((l,i)=>{if(it.opts[i].ok)l.classList.add('good');else if(sel&&+sel.value===i)l.classList.add('bad');l.querySelector('input').disabled=true});
+      const ok=sel&&it.opts[+sel.value].ok;if(ok)mcOk++;
+      fb.innerHTML='<div class="verdict '+(ok?'ok':'no')+'">'+(sel?(ok?'Goed!':'Helaas, dit is niet juist.'):'Niet beantwoord.')+'</div><div><b>Uitleg:</b> '+it.d.u+'</div>';
+    }else{
+      s.querySelector('textarea').readOnly=true;
+      fb.innerHTML='<div><b>Modelantwoord:</b> '+it.d.m+'</div><div style="margin-top:6px"><b>Kernpunten</b> (vink aan wat jij had):</div>'+
+        it.d.k.map(k=>'<label><input type="checkbox" class="kp"> '+k+'</label>').join('');
+      fb.querySelectorAll('.kp').forEach(c=>c.addEventListener('change',upd));
+    }
+  });
+  $('#check').disabled=true;
+  window.__mcOk=mcOk;upd();
+  $('#res').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function upd(){
+  if(!checked)return;
+  let tot=0,got=0;
+  cur.forEach((it,n)=>{
+    if(it.t==='op'){const s=document.querySelectorAll('#toets .q')[n];const c=s.querySelectorAll('.kp');
+      if(c.length){tot+=1;got+=[...c].filter(x=>x.checked).length/c.length}}
+  });
+  const r=$('#res');r.style.display='block';
+  r.innerHTML='Meerkeuze: '+window.__mcOk+' van 5 goed. Open vragen: '+got.toFixed(1)+' van '+tot+' punten (kijk zelf na met de kernpunten). Totaal: '+(window.__mcOk+got).toFixed(1)+' van 10.';
+}
+
+// ===== Thema =====
+function setTheme(t){document.documentElement.dataset.theme=t;$('#theme').textContent=t==='dark'?'Licht':'Donker';try{localStorage.setItem('theme',t)}catch(e){}}
+let t0=null;try{t0=localStorage.getItem('theme')}catch(e){}
+setTheme(t0||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+$('#theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+$('#check').onclick=check;
+$('#new').onclick=draw;
+draw();
+</script>
+</body>
+</html>
