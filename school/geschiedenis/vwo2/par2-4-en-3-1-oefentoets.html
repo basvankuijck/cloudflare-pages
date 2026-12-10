@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Geschiedenis – De Opstand en De Republiek (oefentoets)</title>
+<script>
+// Thema zo vroeg mogelijk zetten, om flitsen te voorkomen
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('thema-h2'); } catch (e) {}
+  if (t !== 'light' && t !== 'dark') {
+    t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<style>
+:root {
+  --bg: #f4f1ea;
+  --card: #ffffff;
+  --text: #1f2430;
+  --muted: #5a6172;
+  --border: #d8d3c6;
+  --accent: #7a2e1d;
+  --accent-text: #ffffff;
+  --accent-soft: #f3e4de;
+  --good: #1b6e3a;
+  --good-bg: #e0f3e6;
+  --bad: #a62626;
+  --bad-bg: #fbe3e3;
+  --model-bg: #eef3fb;
+  --model-border: #b9cbe8;
+  --focus: #1a5fd0;
+}
+:root[data-theme="dark"] {
+  --bg: #15171c;
+  --card: #1f232b;
+  --text: #e8e9ee;
+  --muted: #a3a9b8;
+  --border: #353b48;
+  --accent: #e0916f;
+  --accent-text: #1a1008;
+  --accent-soft: #33261f;
+  --good: #6fd493;
+  --good-bg: #17301f;
+  --bad: #ff8d8d;
+  --bad-bg: #3a1c1c;
+  --model-bg: #1a2436;
+  --model-border: #34507f;
+  --focus: #7db0ff;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.55;
+  font-size: 1.05rem;
+}
+.wrap { max-width: 820px; margin: 0 auto; padding: 16px 14px 60px; }
+header { margin-bottom: 18px; }
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 8px 0 6px; }
+.sub { color: var(--muted); margin: 0 0 14px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; }
+button {
+  font: inherit;
+  min-height: 48px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 2px solid var(--accent);
+  background: var(--card);
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 600;
+  touch-action: manipulation;
+}
+button.primary { background: var(--accent); color: var(--accent-text); }
+button:hover { filter: brightness(1.06); }
+button:focus-visible, textarea:focus-visible, label.opt:focus-within {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+button:disabled { opacity: .55; cursor: not-allowed; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  margin: 14px 0;
+}
+.qhead { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
+.num {
+  background: var(--accent); color: var(--accent-text);
+  width: 32px; height: 32px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 700; flex: none;
+}
+.tag { font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.qtext { margin: 6px 0 12px; font-weight: 600; white-space: pre-line; }
+label.opt {
+  display: flex; align-items: flex-start; gap: 12px;
+  min-height: 48px;
+  padding: 10px 12px;
+  margin: 8px 0;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+}
+label.opt input { margin-top: 5px; width: 20px; height: 20px; flex: none; accent-color: var(--accent); }
+label.opt.picked { border-color: var(--accent); background: var(--accent-soft); }
+label.opt.correct { border-color: var(--good); background: var(--good-bg); }
+label.opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+.locked label.opt { cursor: default; }
+textarea {
+  width: 100%;
+  min-height: 130px;
+  padding: 12px;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  resize: vertical;
+}
+.fb { margin-top: 12px; padding: 12px 14px; border-radius: 12px; }
+.fb.good { background: var(--good-bg); border-left: 5px solid var(--good); }
+.fb.bad { background: var(--bad-bg); border-left: 5px solid var(--bad); }
+.fb.model { background: var(--model-bg); border-left: 5px solid var(--model-border); }
+.fb strong.lead { display: block; margin-bottom: 4px; }
+.fb p { margin: 6px 0 0; }
+.actions { margin-top: 22px; }
+.score {
+  margin-top: 16px; padding: 16px; border-radius: 14px;
+  background: var(--accent-soft); border: 2px solid var(--accent);
+  font-size: 1.1rem;
+}
+.hidden { display: none; }
+.end { color: var(--muted); font-size: .9rem; margin-top: 18px; }
+@media (max-width: 520px) {
+  h1 { font-size: 1.35rem; }
+  body { font-size: 1rem; }
+  .toolbar button { flex: 1 1 100%; }
+  .actions button { width: 100%; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Geschiedenis – De Opstand en De Republiek (oefentoets)</h1>
+    <p class="sub">Deze toets gaat over paragraaf 2.4 (De Opstand) en paragraaf 3.1 (De Republiek en Europa).</p>
+    <div class="toolbar">
+      <button type="button" id="nieuw" class="primary">Nieuwe vragen</button>
+      <button type="button" id="thema" aria-pressed="false">Donkere modus</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="vragen"></div>
+    <div class="actions">
+      <button type="button" id="controleer" class="primary">Controleer</button>
+    </div>
+    <div id="score" class="score hidden" role="status" aria-live="polite"></div>
+    <p class="end">Schrijf bij de open vragen eerst je eigen antwoord op. Na het controleren zie je een modelantwoord om je antwoord mee te vergelijken.</p>
+  </main>
+</div>
+
+<script>
+"use strict";
+
+/* ===================== VRAAGPOOL ===================== */
+// l = soort vraag: 'r' onthouden, 'a' uitleggen/vergelijken/beoordelen, 'o' zelf bedenken of ontwerpen
+var POOL = [];
+function mc(l, q, ok, bad, u, s) { POOL.push({ type: 'mc', l: l, q: q, ok: ok, bad: bad, u: u, s: !!s }); }
+function op(l, q, m, t, s) { POOL.push({ type: 'open', l: l, q: q, m: m, t: t, s: !!s }); }
+
+/* ---------- Meerkeuze ---------- */
+mc('r', "Noem hoe lang de Opstand tegen Filips II duurde en hoe die oorlog daarom heet.",
+  "80 jaar: de Tachtigjarige Oorlog",
+  ["30 jaar: de Dertigjarige Oorlog", "100 jaar: de Honderdjarige Oorlog", "8 jaar: de Achtjarige Oorlog"],
+  "De Opstand begon in 1568 en duurde 80 jaar. Daarom heet hij ook de Tachtigjarige Oorlog.");
+
+mc('a', "Verklaar waarom de Opstand vanaf 1572 wél voet aan de grond kreeg, terwijl de inval van Willem van Oranje in 1568 mislukte.",
+  "Aanhangers van Oranje veroverden Den Briel en veel steden in Holland en Zeeland sloten zich aan, mede uit woede over de Tiende Penning",
+  ["Alva had de Nederlanden verlaten, waardoor er geen Spaans leger meer was", "Filips II had zijn steun aan Alva ingetrokken en vroeg Oranje weer als bestuurder", "Oranje had met zijn huurlingenleger het Lanakerveld gewonnen"],
+  "In 1568 durfde Oranje bij het Lanakerveld niet te vechten en werd zijn leger verslagen. In 1572 had de Opstand juist steun van steden in Holland en Zeeland, mede door de woede over Alva's nieuwe belasting.", true);
+
+mc('a', "Alva liet steden plunderen die zich niet snel overgaven. Leg uit hoe de opstandelingen dit gebruikten.",
+  "Ze maakten er propaganda van: verhalen over Spaanse wreedheid moesten aanhangers voor de Opstand opleveren",
+  ["Ze plunderden zelf Spaanse steden om wraak te nemen en geld te verdienen", "Ze hielden de plunderingen geheim om paniek onder de bevolking te voorkomen", "Ze stuurden de verhalen naar Alva om hem te laten stoppen met plunderen"],
+  "Propaganda zijn toespraken, teksten of kunst om aanhangers te krijgen. De opstandelingen gebruikten de plunderingen om te laten zien hoe wreed de Spanjaarden waren.");
+
+mc('a', "Beoordeel waarom het Ontzet van Leiden een keerpunt in de Opstand was.",
+  "Oranjes leger zette de polders onder water en Leiden werd gered, waardoor de Opstand kansrijk leek",
+  ["Alva gaf zich na dit beleg over en vertrok uit de Nederlanden", "Filips II erkende hierna de Republiek als onafhankelijke staat", "De Spanjaarden werden hierna uit alle gewesten verdreven"],
+  "Bij Leiden hield de stad stand doordat de polders onder water werden gezet. Het was nog niet het einde van de oorlog, maar de Opstand leek nu kansrijk.", true);
+
+mc('a', "Een Hollandse koopman is in 1572 woedend over Alva's nieuwe belasting, de Tiende Penning, omdat hij daardoor minder verdient. Welk motief voor de Opstand past het best bij hem?",
+  "Een economisch motief: hoge belasting en minder inkomsten",
+  ["Een religieus motief: hij wil dat protestanten niet langer vervolgd worden", "Een politiek motief: hij is tegen de centralisatie van het bestuur", "Geen van de motieven, want belasting speelde in 1572 geen rol"],
+  "Het economische motief gaat over armoede, hoge prijzen en zware belasting. Vaak speelden meerdere motieven tegelijk een rol, maar bij deze koopman gaat het vooral om geld.");
+
+mc('a', "Verklaar waarom de gewesten na de Spaanse Furie (1576) toch niet samen bleven strijden tegen Spanje.",
+  "Katholieken en protestanten verschilden te veel van mening, waardoor de zuidelijke gewesten weer voor Filips kozen",
+  ["De Spaanse soldaten vertrokken en alle gewesten kregen hun privileges terug", "Willem van Oranje werd vermoord, waardoor de samenwerking stopte", "Filips II betaalde de soldaten alsnog, waardoor de woede verdween"],
+  "Na de plundering van Antwerpen wilden alle gewesten de Spanjaarden verdrijven. Maar door het verschil tussen katholieken en protestanten sloten de zuidelijke gewesten de Unie van Atrecht en kozen weer voor Filips.");
+
+mc('a', "In 1580 stelt een bestuurder in Zeeland voor om apart vrede met Spanje te sluiten, omdat zijn gewest daar voordeel van heeft. Leg uit wat de Unie van Utrecht (1579) hierover bepaalt.",
+  "Dat mag niet: de gewesten hebben afgesproken alleen samen vrede te sluiten",
+  ["Dat mag, want elk gewest bleef zelf beslissen over oorlog en vrede", "Dat mag, als Willem van Oranje daar toestemming voor geeft", "Dat mag niet: alleen Filips II mag nog vrede sluiten"],
+  "In de Unie van Utrecht spraken de opstandige gewesten af samen te vechten en alleen samen vrede te sluiten.");
+
+mc('a', "Leg uit welke redenering de opstandelingen in het Plakkaat van Verlating (1581) gebruikten om Filips II af te zweren.",
+  "Een vorst die zijn onderdanen onderdrukt is een tiran, en een tiran hoeft niet meer gehoorzaamd te worden",
+  ["Filips II was overleden en er was geen opvolger meer", "Filips II was geen katholiek meer en kon daarom niet langer vorst zijn", "De paus had Filips II zijn titel als vorst afgenomen"],
+  "In 1581 zwoeren de opstandelingen Filips af, omdat hij volgens hen een tiran was die zijn onderdanen onderdrukte.");
+
+mc('a', "Verklaar waarom de Republiek na het Plakkaat van Verlating (1581) een bijzonder soort staat werd.",
+  "De gewesten vonden geen nieuwe vorst en gingen zichzelf besturen als een verzameling zelfstandige gewesten",
+  ["Willem van Oranje werd tot koning gekroond en regeerde voortaan alleen", "Margaretha van Parma werd opnieuw landvoogdes van alle zeven gewesten", "Alle gewesten werden samengevoegd tot één gewest met één wetboek"],
+  "Er werd geen nieuwe vorst gevonden. Willem van Oranje werd in 1584 vermoord en in 1588 ontstond de Republiek der Zeven Verenigde Nederlanden.");
+
+mc('r', "Noem het jaar waarin de Republiek der Zeven Verenigde Nederlanden ontstond.",
+  "1588",
+  ["1568", "1579", "1648"],
+  "In 1588 ontstond de Republiek. In 1568 begon de Opstand, in 1579 werd de Unie van Utrecht gesloten en in 1648 volgde de Vrede van Münster.");
+
+mc('a', "Verklaar waarom Holland in de Republiek de meeste invloed had.",
+  "Holland betaalde het meeste geld, en wie het meest betaalt krijgt de meeste invloed",
+  ["Holland had als enige gewest een stadhouder uit het huis Oranje-Nassau", "Holland was het oudste gewest en bepaalde daarom alle regels", "Holland had het grootste leger van alle gewesten"],
+  "Holland was het rijkste gewest en betaalde het meest. Daardoor had het de meeste invloed en was de raadspensionaris van Holland erg machtig.");
+
+mc('a', "De Republiek moet beslissen of zij de oorlog met Spanje voortzet. Leg uit hoe zo'n besluit in de Republiek werd genomen.",
+  "De gewesten besloten samen in de Staten-Generaal over oorlog en buitenlandse politiek",
+  ["De stadhouder besloot dit alleen, want hij was een Oranje-Nassau", "Elk gewest besloot zelf of het meedeed aan de oorlog", "De raadspensionaris van Holland nam de beslissing zonder overleg"],
+  "De Staten-Generaal in Den Haag besloten gezamenlijk over oorlog en buitenlandse politiek. Voor andere zaken hadden de gewesten eigen regels.");
+
+mc('a', "Vergelijk de stadhouder en de raadspensionaris. Welke uitspraak is juist?",
+  "De stadhouder was opperbevelhebber van het leger; de raadspensionaris was een machtige ambtenaar van Holland",
+  ["De raadspensionaris was opperbevelhebber van het leger; de stadhouder was een ambtenaar van Holland", "De stadhouder zat de Staten-Generaal voor; de raadspensionaris leidde de vloot", "Beide waren hoge ambtenaren van Holland, maar de stadhouder was minder machtig"],
+  "De stadhouder (altijd een Oranje-Nassau) was opperbevelhebber van het leger. De raadspensionaris was een hoge ambtenaar van Holland en voorzitter van de Staten-Generaal.", true);
+
+mc('a', "Welke situatie laat het beste zien dat de Republiek een verzameling zelfstandige gewesten was en geen eenheidsstaat?",
+  "Elk gewest had eigen regels, belastingen en munten",
+  ["Alle besluiten werden in Den Haag door één stadhouder genomen", "Alle gewesten betaalden evenveel belasting aan de Staten-Generaal", "Spanje bleef de landsheer van alle zeven gewesten"],
+  "Elk gewest had zijn eigen regels, belastingen en munten. Alleen over oorlog en buitenlandse politiek besloten de gewesten samen.");
+
+mc('r', "Noem wat Spanje in 1648 deed bij de Vrede van Münster.",
+  "Spanje erkende de Republiek als onafhankelijke staat",
+  ["Spanje gaf alleen Holland en Zeeland hun vrijheid", "Spanje kreeg de Republiek terug onder Filips", "Spanje verkocht de Zuidelijke Nederlanden aan de Republiek"],
+  "Bij de Vrede van Münster in 1648 erkende Spanje de Republiek als onafhankelijke staat. Daarmee eindigde de Tachtigjarige Oorlog.");
+
+mc('a', "Een stadsbestuur wil zelf blijven beslissen over zijn markten en rechtspraak en niet alles door Brussel laten regelen. Welk motief voor verzet past hierbij het best?",
+  "Een politiek motief: verzet tegen centralisatie",
+  ["Een religieus motief: de vervolging van protestanten", "Een economisch motief: armoede en hoge prijzen", "Een persoonlijk motief: haat tegen Willem van Oranje"],
+  "Bij het politieke motief ging het om verzet tegen de centralisatie: steden en edelen wilden hun eigen macht en regels houden.");
+
+mc('a', "Verklaar waarom de lakennijverheid in Leiden groeide nadat vluchtelingen uit de Zuidelijke Nederlanden waren aangekomen.",
+  "De vluchtelingen brachten de saai mee, een goedkope stof van goede kwaliteit die goed verkocht werd",
+  ["De vluchtelingen brachten veel geld mee, waarmee Leiden de Spaanse wol kon kopen", "De vluchtelingen brachten kudden schapen mee, waardoor wol in Leiden gratis was", "De Leidse bestuurders verboden de invoer van laken uit andere steden"],
+  "Twee op de drie Leidenaren werkten in de lakennijverheid. De saai die de vluchtelingen meebrachten was goedkoop en goed, en daarom een succes.");
+
+mc('a', "Leg uit waarom keurmeesters van het lakengilde laken controleerden en een keurmerk gaven.",
+  "Een keurmerk liet kopers zien dat het laken van goede kwaliteit was, wat goed was voor de naam van Leidse stoffen",
+  ["Zo kon het gilde zien welke wevers het meeste laken maakten en daar belasting over heffen", "Zo konden alleen rijke handelaren nog laken kopen", "Zo werd voorkomen dat laken naar het buitenland ging"],
+  "Keurmeesters controleerden de kwaliteit en gaven goed laken een keurmerk. Kopers konden daardoor vertrouwen op de kwaliteit van Leids laken.");
+
+mc('a', "Verklaar waarom de Republiek graan uit het Oostzeegebied haalde en wat dat opleverde voor boeren en steden.",
+  "Graan groeide slecht op de natte grond; door de vaste aanvoer konden boeren en steden zich specialiseren",
+  ["Graan groeide goed in Holland, maar boeren verdienden meer aan het telen van hout", "Spanje verbood de Republiek om zelf graan te verbouwen, zodat boeren moesten verhuizen", "Door de graanaanvoer moesten alle boeren stoppen en naar de stad verhuizen"],
+  "Op de natte grond van Holland en Utrecht groeide graan slecht. De handel in Oostzeegraan heette de moedernegotie en zorgde voor vaste aanvoer, waardoor specialisatie mogelijk werd.", true);
+
+mc('a', "Een boer bij Tholen verbouwt meekrap en geen graan. Verklaar waarom dat in de 17e eeuw voor hem verstandig was.",
+  "Hij kon graan kopen via de moedernegotie en met meekrap, bestemd voor de internationale handel, meer verdienen",
+  ["Meekrap was verplicht gesteld door het lakengilde, dus hij had geen keuze", "Graan werd in de Republiek nauwelijks gegeten, dus telen had geen zin", "Er kwam geen graan uit de Oostzee, dus hij moest wel iets anders gaan telen"],
+  "Door de vaste graanaanvoer hoefden boeren niet meer zelf graan te telen. Ze konden specialiseren in producten als meekrap voor de Republiek en de internationale handel.");
+
+mc('a', "Een Amsterdamse handelaar laat Spaanse wijn in zijn pakhuis liggen tot de prijs hoger is. Welk begrip past het best bij de rol van Amsterdam in deze situatie?",
+  "Stapelmarkt: plaats waar goederen worden opgeslagen om later te verhandelen",
+  ["Beurs: plaats waar handelaren afspraken maken", "Moedernegotie: de handel in graan uit het Oostzeegebied", "Keurmerk: bewijs dat laken van goede kwaliteit is"],
+  "Op een stapelmarkt liggen waren in pakhuizen tot de prijs goed is. Amsterdam was de stapelmarkt van Europa.", true);
+
+mc('a', "Leg uit waarom het fluitschip het vervoer van goederen goedkoper maakte.",
+  "Door de brede romp paste er veel lading in en was weinig bemanning nodig",
+  ["Door de smalle romp voer het schip veel sneller dan alle andere schepen", "Het werd gebouwd van Nederlands eikenhout, dat gratis was", "Het hoefde onderweg nooit te stoppen in havens"],
+  "Het fluitschip had een brede romp voor veel lading en had weinig bemanning nodig. Zo werden de kosten per vracht laag.");
+
+mc('a', "Verklaar waarom investeerders in de 17e eeuw samen geld in een compagnie legden in plaats van ieder een eigen schip uit te rusten.",
+  "Zo spreidden ze het risico van handelsreizen: gaat een schip verloren, dan verliest ieder maar een klein deel",
+  ["Zo kreeg iedereen precies evenveel winst, ongeacht zijn inleg", "Zo waren ze verzekerd van winst op elke reis", "Zo kon de stadhouder hun schepen niet in beslag nemen"],
+  "Handelsreizen waren riskant. Door samen te investeren werd het risico gespreid. Wie meer inlegde, kreeg meer winst. Dit heet handelskapitalisme.");
+
+mc('a', "Verklaar waarom Amsterdam na 1585 snel groeide tot handelscentrum.",
+  "Antwerpen verloor zijn handel door de blokkade van de Schelde, waardoor kooplieden naar Amsterdam trokken",
+  ["Spanje verplaatste de handelsbeurs van Antwerpen naar Amsterdam", "Amsterdam werd de hoofdstad van de Zuidelijke Nederlanden", "De Schelde werd geopend, waardoor schepen via Amsterdam konden varen"],
+  "Spaanse troepen veroverden Antwerpen en de opstandelingen blokkeerden de Schelde. De Antwerpse economie stortte in en Antwerpse kooplieden trokken, samen met veel andere immigranten, naar Amsterdam.");
+
+mc('a', "Vergelijk de belangen van land- en kustgewesten tot 1648. Welke uitspraak past?",
+  "Landgewesten wilden een sterk leger tegen Spanje, kustgewesten een sterke vloot",
+  ["Landgewesten wilden een sterke vloot, kustgewesten een sterk leger tegen Spanje", "Landgewesten wilden zo snel mogelijk vrede, kustgewesten wilden oorlog", "Beide soorten gewesten wilden vooral geld voor de lakennijverheid"],
+  "Land- en kustgewesten hadden andere belangen: de landgewesten wilden tot 1648 een sterk leger, de kustgewesten die leefden van de handel wilden een sterke vloot.");
+
+mc('a', "Leg uit wat een generaliteitsland in de Republiek was.",
+  "Een op Spanje veroverd, vooral katholiek gebied zonder zelfbestuur, waaraan regels werden opgelegd",
+  ["Een gewest dat het meeste belasting betaalde en daardoor de meeste invloed had", "Een arm gewest in het oosten dat wel zelf zijn bestuur regelde", "Een gebied waar de stadhouder als vorst regeerde"],
+  "Generaliteitslanden waren na 1588 op Spanje veroverd en vooral katholiek. Ze hadden geen zelfbestuur en kregen hun regels opgelegd.");
+
+mc('a', "Je gebruikt een Wikipedia-tekst over de Republiek voor je werkstuk. Beoordeel welke aanpak het best past bij het controleren van de betrouwbaarheid.",
+  "Controleren of de tekst betrouwbare bronnen noemt, omdat iedereen de tekst kan aanpassen",
+  ["De tekst overnemen, want een grote website is altijd betrouwbaar", "Alleen kijken hoe lang de tekst is, want een lange tekst is door een deskundige geschreven", "Kijken of de tekst bovenaan in Google staat"],
+  "Vraag je bij een website af: wat is het doel, wie schreef het (deskundige?), kan iedereen de tekst aanpassen en worden betrouwbare bronnen genoemd? Bij Wikipedia kan iedereen aanpassen.");
+
+mc('a', "Verklaar waarom in Holland in de 17e eeuw 60% van de mensen in de stad woonde, terwijl dat begin 16e eeuw 35% was.",
+  "Handel en nijverheid in de steden boden werk en veel immigranten kozen voor veiligheid en werk in de stad",
+  ["Boeren verloren hun land aan Spanje en moesten naar de stad", "De overheid verplichtte mensen om in de stad te wonen", "Hollandse steden werden groter doordat ze gebieden in het zuiden veroverden"],
+  "De handel trok tienduizenden immigranten aan (veiligheid, protestants geloof, werk). Daardoor groeiden de steden.");
+
+mc('a', "Op het schilderij van de beurs van Amsterdam (Job Berckheyde, 1670) hoort elke zuil bij een bepaald product, streek of soort werk. Leg uit wat dit zegt over de handel.",
+  "De handel was goed georganiseerd, zodat handelaren snel de juiste partner voor hun zaken vonden",
+  ["Handelaren mochten alleen praten met handelaren uit hun eigen stad", "De beurs was alleen voor rijke regenten en niet voor handelaren", "De waren lagen opgeslagen bij de zuilen tot ze verkocht waren"],
+  "De beurs is de plaats waar handelaren afspraken maken. Door de zuilen wisten handelaren waar ze moesten zijn voor een bepaald product, streek of soort werk.");
+
+/* ---------- Open vragen ---------- */
+op('a', "Verklaar waarom de inval van Willem van Oranje in 1568 mislukte en waarom de Opstand vanaf 1572 wel voet aan de grond kreeg.",
+  "In 1568 stak Oranje met een huurlingenleger de Maas over, maar bij het Lanakerveld durfde hij niet te vechten en zijn leger werd verslagen. In 1572 veroverden aanhangers van Oranje Den Briel en veel steden in Holland en Zeeland sloten zich aan, onder meer uit woede over de Tiende Penning van Alva. Daardoor had de Opstand nu steun van steden en een plek om te blijven.",
+  "Goed antwoord: een reden voor het mislukken in 1568 en een reden voor de steun in 1572.");
+
+op('a', "Vergelijk het religieuze, het politieke en het economische motief voor de Opstand. Geef bij elk motief een voorbeeld.",
+  "Religieus: protestanten werden vervolgd, bijvoorbeeld door de inquisitie. Politiek: verzet tegen de centralisatie, omdat edelen en steden hun macht en privileges wilden houden. Economisch: armoede, hoge prijzen en zware belasting, zoals de Tiende Penning. Vaak speelden meerdere motieven tegelijk een rol.",
+  "Goed antwoord: alle drie de motieven met een passend voorbeeld.");
+
+op('o', "Ontwerp een korte pamflettekst (maximaal drie zinnen) die opstandelingen in 1573 verspreiden om meer aanhangers te krijgen. Gebruik de Tiende Penning en de plunderingen van Alva, en leg in één zin uit waarom jouw tekst propaganda is.",
+  "Voorbeeld: 'Alva wil elke tiende penning van uw verdiensten en laat steden plunderen die zich niet snel overgeven. Sluit u aan bij Oranje voordat uw stad de volgende is!' Uitleg: dit is propaganda, want de tekst probeert mensen met een sterk beeld van Spaanse wreedheid aan de kant van de Opstand te krijgen.",
+  "Goed antwoord: Tiende Penning en plundering komen voor, de toon wil overtuigen, en je legt uit dat het propaganda is.", true);
+
+op('a', "Leg verband uit tussen Alva's harde optreden (plunderingen en de Tiende Penning) en de groei van de steun voor de Opstand.",
+  "Alva wilde met harde hand orde houden, maar de plunderingen maakten steden bang en boos, en de Tiende Penning raakte de portemonnee van burgers. Daardoor sloten steeds meer steden zich aan bij Oranje. De opstandelingen gebruikten de plunderingen bovendien in hun propaganda.",
+  "Goed antwoord: een keten van harde aanpak, woede en meer steun.");
+
+op('a', "Verklaar waarom het Ontzet van Leiden als een keerpunt in de Opstand wordt gezien.",
+  "Oranjes leger zette de polders rond Leiden onder water, waardoor de stad werd ontzet (zoals eerder Alkmaar standhield). Het toonde dat de Spaanse macht niet onverslaanbaar was. Daardoor leek de Opstand kansrijk en kregen de opstandelingen meer vertrouwen.",
+  "Goed antwoord: noemt de redding van Leiden en het gevolg voor de kansen van de Opstand.");
+
+op('a', "Vergelijk de Unie van Atrecht en de Unie van Utrecht (1579) en verklaar waarom de gewesten na de Spaanse Furie niet samen bleven.",
+  "Na de Spaanse Furie (1576) wilden alle gewesten de Spanjaarden verdrijven, maar katholieken en protestanten verschilden te veel. De zuidelijke gewesten sloten de Unie van Atrecht en kozen weer voor Filips. De opstandige gewesten sloten de Unie van Utrecht (1579): samen vechten en alleen samen vrede sluiten. Het verschil is dus: terug naar Filips of doorgaan met de Opstand.",
+  "Goed antwoord: beide unies met hun keuze, en het geloofsverschil als reden.", true);
+
+op('a', "Leg uit waarom de Spaanse Furie (1576) eerst voor eensgezindheid zorgde, maar daarna niet tot blijvende samenwerking van alle gewesten leidde.",
+  "Spaanse soldaten plunderden onbetaald Antwerpen. Dat maakte alle gewesten boos, dus wilden ze de Spanjaarden samen verdrijven. Maar de katholieken en protestanten verschilden te veel van elkaar, zodat de zuidelijke gewesten uiteindelijk weer voor Filips kozen en het noorden doorging met de Opstand.",
+  "Goed antwoord: gemeenschappelijke vijand eerst, geloofsverschil daarna.");
+
+op('o', "Ontwerp een korte toespraak (drie zinnen) die een opstandeling in 1581 houdt om uit te leggen waarom Filips II afgezworen mag worden. Gebruik het woord 'tiran'.",
+  "Voorbeeld: 'Een vorst hoort zijn onderdanen te beschermen. Filips II onderdrukt ons met plunderingen, zware belasting en vervolging, en is daarom een tiran. Wie zijn onderdanen onderdrukt, heeft geen recht meer op onze gehoorzaamheid, dus zweren wij hem af.'",
+  "Goed antwoord: de redenering klopt (onderdrukking, tiran, afzweren) en past bij het Plakkaat van Verlating.");
+
+op('a', "Beoordeel of het Plakkaat van Verlating (1581) een logische stap was na de gebeurtenissen sinds 1568. Geef twee argumenten en een eigen oordeel.",
+  "Voor: de Opstand duurde al jaren, steden waren geplunderd en er was veel verzet tegen de Tiende Penning en de centralisatie; ook hadden de opstandige gewesten in 1579 al afgesproken samen te blijven vechten. Tegen/kanttekening: het was een grote stap, want ze zweren hun landsheer af en hadden nog geen nieuwe vorst. Oordeel: logisch, want na zoveel conflicten was verzoening met Filips bijna onmogelijk. Elk oordeel met een argument is goed.",
+  "Goed antwoord: twee argumenten uit de stof en een oordeel dat daarbij past.");
+
+op('a', "Verklaar waarom de Republiek een verzameling zelfstandige gewesten was en welk probleem dat kon geven bij het nemen van besluiten.",
+  "Er was geen nieuwe vorst gevonden, dus de gewesten bleven elk hun eigen regels, belastingen en munten houden. Alleen over oorlog en buitenlandse politiek besloten ze samen in de Staten-Generaal. Probleem: de gewesten moesten het eens worden en hadden soms andere belangen, zoals land- en kustgewesten, waardoor besluiten moeilijk of traag konden zijn.",
+  "Goed antwoord: noemt het ontbreken van een vorst, de zelfstandigheid en een probleem bij besluiten.");
+
+op('a', "Vergelijk de macht van de stadhouder en de raadspensionaris in de Republiek.",
+  "De stadhouder (altijd een Oranje-Nassau, zoals Maurits en Frederik Hendrik) was opperbevelhebber van het leger en kon zo veel gebied veroveren. De raadspensionaris was een hoge ambtenaar van Holland en voorzitter van de Staten-Generaal. Hij was erg machtig omdat Holland het meest betaalde. Verschil: de stadhouder had militaire macht, de raadspensionaris bestuurlijke macht via Holland.",
+  "Goed antwoord: beide functies met hun macht, en minstens één verschil.");
+
+op('o', "Kies: de stadhouder, Holland of de Staten-Generaal. Beargumenteer met twee argumenten dat jouw keuze de meeste invloed had in de Republiek.",
+  "Voorbeeld Holland: 1) Holland betaalde het meest (ca. 60% van de belasting), 2) de raadspensionaris van Holland was erg machtig en zat de Staten-Generaal voor. Voorbeeld stadhouder: 1) opperbevelhebber van het leger, 2) Maurits en Frederik Hendrik veroverden veel gebied. Voorbeeld Staten-Generaal: 1) besloot over oorlog en buitenlandse politiek, 2) vergaderde in Den Haag namens alle gewesten.",
+  "Goed antwoord: een duidelijke keuze met twee argumenten uit de stof.");
+
+op('a', "Leg uit welke rol Maurits en Frederik Hendrik speelden in de Tachtigjarige Oorlog en wat de Vrede van Münster (1648) betekende voor de Republiek.",
+  "Maurits en Frederik Hendrik waren stadhouders en dus opperbevelhebber van het leger. Ze veroverden veel gebied op Spanje. In 1648 erkende Spanje bij de Vrede van Münster de Republiek als onafhankelijke staat, waarmee de Tachtigjarige Oorlog eindigde.",
+  "Goed antwoord: noemt de militaire rol en de erkenning in 1648.");
+
+op('a', "Leg verband uit tussen de komst van vluchtelingen uit de Zuidelijke Nederlanden en de bloei van de Leidse lakennijverheid.",
+  "De vluchtelingen brachten de saai mee, een goedkope stof van goede kwaliteit. Daardoor kon Leiden veel laken verkopen en werkten twee op de drie Leidenaren in de lakennijverheid. Keurmeesters van het gilde zorgden met een keurmerk dat de kwaliteit goed bleef.",
+  "Goed antwoord: vluchtelingen, saai en gevolg voor de werkgelegenheid of verkoop.");
+
+op('a', "Leg uit hoe de moedernegotie leidde tot specialisatie in de Hollandse landbouw. Gebruik een voorbeeld.",
+  "Graan groeide slecht op de natte grond van Holland en Utrecht, dus het werd uit het Oostzeegebied gehaald (de moedernegotie). Door die vaste aanvoer hoefden boeren en steden geen graan meer te verbouwen en konden ze specialiseren, bijvoorbeeld meekrap in Tholen, bierbrouwen, veeteelt of visserij. Die producten waren voor de Republiek en voor de internationale handel.",
+  "Goed antwoord: vaste graanaanvoer, specialisatie en een voorbeeld.");
+
+op('a', "Verklaar hoe het fluitschip, de stapelmarkt en de beurs samen zorgden dat Amsterdam het centrum van de Europese handel werd.",
+  "Met het goedkope fluitschip kon je goederen goedkoop vervoeren, en de schepen voeren nooit leeg. In Amsterdam, de stapelmarkt, lagen waren in pakhuizen tot de prijs goed was. Op de beurs onderhandelden handelaren en maakten ze afspraken. Zo kwamen handel, opslag en afspraken allemaal in Amsterdam samen.",
+  "Goed antwoord: alle drie de onderdelen met een korte uitleg en verbinding met Amsterdam.");
+
+op('o', "Jij en drie vrienden willen sneakers inkopen in het buitenland en verkopen via een webshop. Dat is riskant: een levering kan misgaan. Ontwerp een afspraak over hoeveel ieder inlegt en hoe jullie de winst verdelen, en leg uit welke twee begrippen uit de 17e eeuw hierbij passen.",
+  "Voorbeeld: Ieder legt 200 euro in, samen 800 euro. Gaat een levering mis, dan verliest ieder maar een deel. Wie meer inlegt, krijgt meer winst; leg je 400 in, dan krijg je een dubbel aandeel. Begrippen: compagnie (samen geld inleggen om risico te spreiden) en handelskapitalisme (investeren in handel om zoveel mogelijk geld te verdienen).",
+  "Goed antwoord: risicospreiding, winst naar verhouding van de inleg en twee begrippen die kloppen.", true);
+
+op('a', "Verklaar waarom handelsreizen in de 17e eeuw riskant waren en hoe een compagnie dat risico kleiner maakte.",
+  "Schepen konden zinken, geroofd worden of te laat aankomen, waardoor de lading verloren ging. Bij een compagnie legden investeerders samen geld in, zodat het verlies bij een mislukte reis over meerdere mensen werd verdeeld. Wie meer inlegde, kreeg ook meer winst.",
+  "Goed antwoord: een risico, en hoe samen investeren dat spreidt.");
+
+op('a', "Verklaar waarom Amsterdam in de 17e eeuw het centrum van de Europese handel werd. Noem minstens drie oorzaken.",
+  "1) Ligging aan de Noordzee, tussen de Oostzee en de Middellandse Zee. 2) In 1585 veroverden de Spanjaarden Antwerpen en blokkeerden de opstandelingen de Schelde, waardoor de Antwerpse economie instortte en kooplieden naar Amsterdam trokken. 3) Tienduizenden immigranten kwamen af op veiligheid, protestants geloof en werk. 4) Het fluitschip, de stapelmarkt en de beurs maakten de handel efficiënt.",
+  "Goed antwoord: minstens drie oorzaken, elk met een korte uitleg.", true);
+
+op('a', "Beoordeel de stelling: 'In de Republiek profiteerde iedereen van de handelsrijkdom.' Geef een argument voor, een argument tegen en een eigen oordeel.",
+  "Voor: de lonen waren hoger dan elders in Europa en er was meestal genoeg eten, ook voor armen. Tegen: de rijkdom was ongelijk verdeeld; een kleine groep regentenfamilies had de macht, veel armen deden zwaar werk voor lage lonen en landgewesten en generaliteitslanden waren armer en hadden minder invloed. Oordeel: iedereen profiteerde een beetje, maar de rijken en Holland het meest.",
+  "Goed antwoord: argument voor, tegen en een oordeel dat daarbij past.", true);
+
+op('a', "Vergelijk de landgewesten en de kustgewesten. Gebruik rijkdom, macht en belangen.",
+  "Kustgewesten (met Holland als rijkste) leefden van handel, betaalden veel belasting en hadden veel invloed. Landgewesten (oosten en zuiden) leefden van landbouw, waren armer en hadden minder macht. Belangen: landgewesten wilden tot 1648 een sterk leger tegen Spanje, kustgewesten een sterke vloot.",
+  "Goed antwoord: minstens twee vergelijkingspunten bij beide soorten gewesten.");
+
+op('a', "Leg uit waarom de generaliteitslanden minder te zeggen hadden dan de andere gewesten.",
+  "De generaliteitslanden waren na 1588 op Spanje veroverd en vooral katholiek. Ze hadden geen zelfbestuur, dus kregen ze regels opgelegd door de Staten-Generaal. De andere gewesten bestuurden zichzelf en zaten in de Staten-Generaal.",
+  "Goed antwoord: veroverd gebied, geen zelfbestuur, regels opgelegd.");
+
+op('o', "Je zoekt voor een werkstuk informatie over de Leidse lakennijverheid en vindt een website van een hobbyist. Ontwerp een stappenplan van vier vragen om te beoordelen of die site betrouwbaar is en pas elke vraag toe op een verzonnen voorbeeld.",
+  "Voorbeeld: 1) Wat is het doel: informeren, verkopen of overtuigen? (Een site die vooral stoffen verkoopt, wil verkopen.) 2) Wie schreef het en is dat een deskundige? (Een historicus is beter dan een anonieme blogger.) 3) Kan iedereen de tekst aanpassen? (Zoals bij Wikipedia; dan is extra controle nodig.) 4) Worden betrouwbare bronnen genoemd? (Een lijst met boeken of archieven is een goed teken.)",
+  "Goed antwoord: de vier vragen (doel, schrijver, aanpasbaar, bronnen) met een toepassing bij elke vraag.");
+
+op('a', "Verklaar waarom het keurmerk van de keurmeesters belangrijk was voor de handel in Leids laken.",
+  "Keurmeesters van het lakengilde controleerden de kwaliteit van het laken en gaven goed laken een keurmerk. Kopers wisten daardoor dat ze goede kwaliteit kregen, ook als ze de maker niet kenden. Dat gaf Leidse stoffen een goede naam en hielp de verkoop in de internationale handel.",
+  "Goed antwoord: kwaliteitscontrole, vertrouwen van kopers en gevolg voor de verkoop.");
+
+op('o', "Kies ligging, de val van Antwerpen of de immigranten. Beargumenteer met twee argumenten dat jouw keuze de belangrijkste reden was dat Amsterdam centrum van de Europese handel werd.",
+  "Voorbeeld ligging: 1) aan de Noordzee, tussen Oostzee en Middellandse Zee, dus handige route voor graan, hout, wijn en zout; 2) goederen konden makkelijk door heel Europa verscheept worden. Voorbeeld val van Antwerpen: 1) na 1585 stortte de Antwerpse economie in; 2) Antwerpse kooplieden brachten kennis en geld naar Amsterdam. Voorbeeld immigranten: 1) tienduizenden nieuwkomers zorgden voor werk- en handelskracht; 2) ze kwamen voor veiligheid, protestants geloof en werk.",
+  "Goed antwoord: een duidelijke keuze met twee argumenten uit de stof.");
+
+op('o', "Je bent in 1620 afgevaardigde van een landgewest in de Staten-Generaal. Ontwerp een korte toespraak (drie zinnen) waarin je vraagt om meer geld voor het leger. Gebruik twee argumenten en leg uit waarom een afgevaardigde van een kustgewest het hiermee oneens zou zijn.",
+  "Voorbeeld: 'Wij zijn aan de landkant het meest bedreigd door Spaanse legers, dus een sterk leger beschermt de hele Republiek. Zonder veilige grenzen kunnen ook de handelssteden niet bloeien. Een kustgewest wil juist geld voor de vloot, omdat zijn rijkdom afhangt van handel over zee.'",
+  "Goed antwoord: twee argumenten voor het leger en een verschil van belang met het kustgewest.");
+
+op('a', "Verklaar waarom in Holland in de 17e eeuw zoveel mensen in de stad woonden en welk gevolg dat kon hebben voor de verdeling van rijkdom.",
+  "De handel en nijverheid in de steden boden werk en veel immigranten kwamen voor veiligheid en werk. Daardoor steeg het aandeel stedelingen van 35% naar 60%. Gevolg: veel mensen deden zwaar werk voor lage lonen terwijl een kleine groep rijke regentenfamilies de macht had, dus de rijkdom was ongelijk verdeeld.",
+  "Goed antwoord: een reden voor verstedelijking en een gevolg voor ongelijkheid.");
+
+op('r', "Leg in je eigen woorden uit wat een stapelmarkt is en noem de stad die deze rol in Europa had.",
+  "Een stapelmarkt is een plaats waar goederen worden opgeslagen om later te verhandelen, bijvoorbeeld wanneer de prijs goed is. Amsterdam was de stapelmarkt van Europa.",
+  "Goed antwoord: opslag om later te verkopen, en Amsterdam.");
+
+op('r', "Noem de drie motieven voor de Opstand en geef bij elk motief een korte omschrijving.",
+  "Religieus: protestanten werden vervolgd. Politiek: verzet tegen de centralisatie. Economisch: armoede, hoge prijzen en zware belasting.",
+  "Goed antwoord: drie motieven, elk met een korte omschrijving.");
+
+/* ---------- Trekking ---------- */
+function shuffle(a) {
+  var b = a.slice();
+  for (var i = b.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = b[i]; b[i] = b[j]; b[j] = t;
+  }
+  return b;
+}
+function sleutel(set) { return set.map(function (v) { return POOL.indexOf(v); }).sort(function (a, b) { return a - b; }).join(','); }
+function geldig(set) {
+  var r = 0, o = 0;
+  set.forEach(function (v) { if (v.l === 'r') r++; if (v.l === 'o') o++; });
+  return r <= 4 && o >= 2;
+}
+function trek(vorigeSleutel) {
+  var MC = POOL.filter(function (v) { return v.type === 'mc'; });
+  var OP = POOL.filter(function (v) { return v.type === 'open'; });
+  var set = null;
+  for (var i = 0; i < 3000; i++) {
+    set = shuffle(MC).slice(0, 5).concat(shuffle(OP).slice(0, 5));
+    if (geldig(set) && sleutel(set) !== vorigeSleutel) break;
+  }
+  return shuffle(set);
+}
+function startSet() {
+  var s = POOL.filter(function (v) { return v.s; });
+  var mcs = s.filter(function (v) { return v.type === 'mc'; });
+  var ops = s.filter(function (v) { return v.type === 'open'; });
+  return mcs.concat(ops);
+}
+/* ===UI=== */
+
+var huidig = [];
+var gecontroleerd = false;
+
+function el(tag, cls, text) {
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+function bouw(set) {
+  gecontroleerd = false;
+  huidig = set.map(function (v) {
+    var q = { v: v };
+    if (v.type === 'mc') {
+      var opties = shuffle([{ t: v.ok, goed: true }].concat(v.bad.map(function (b) { return { t: b, goed: false }; })));
+      q.opties = opties;
+      q.gekozen = -1;
+    }
+    return q;
+  });
+  var box = document.getElementById('vragen');
+  box.textContent = '';
+  huidig.forEach(function (q, i) {
+    var card = el('section', 'card');
+    q.card = card;
+    var head = el('div', 'qhead');
+    head.appendChild(el('span', 'num', String(i + 1)));
+    head.appendChild(el('span', 'tag', q.v.type === 'mc' ? 'Meerkeuzevraag' : 'Open vraag'));
+    card.appendChild(head);
+    card.appendChild(el('p', 'qtext', q.v.q));
+
+    if (q.v.type === 'mc') {
+      var groep = el('div');
+      groep.setAttribute('role', 'radiogroup');
+      q.labels = [];
+      q.opties.forEach(function (o, k) {
+        var lab = el('label', 'opt');
+        var inp = document.createElement('input');
+        inp.type = 'radio';
+        inp.name = 'vraag' + i;
+        inp.value = String(k);
+        inp.addEventListener('change', function () {
+          q.gekozen = k;
+          q.labels.forEach(function (l, m) { l.classList.toggle('picked', m === k); });
+        });
+        lab.appendChild(inp);
+        lab.appendChild(el('span', null, o.t));
+        q.labels.push(lab);
+        groep.appendChild(lab);
+      });
+      card.appendChild(groep);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.setAttribute('aria-label', 'Jouw antwoord op vraag ' + (i + 1));
+      ta.placeholder = 'Schrijf hier je antwoord...';
+      q.ta = ta;
+      card.appendChild(ta);
+    }
+    q.fb = el('div');
+    card.appendChild(q.fb);
+    box.appendChild(card);
+  });
+  var sc = document.getElementById('score');
+  sc.className = 'score hidden';
+  sc.textContent = '';
+  document.getElementById('controleer').disabled = false;
+}
+
+function controleer() {
+  if (gecontroleerd) return;
+  gecontroleerd = true;
+  var goed = 0, totaal = 0;
+  huidig.forEach(function (q) {
+    q.card.classList.add('locked');
+    q.fb.textContent = '';
+    if (q.v.type === 'mc') {
+      totaal++;
+      var juist = q.gekozen >= 0 && q.opties[q.gekozen].goed;
+      if (juist) goed++;
+      q.labels.forEach(function (lab, k) {
+        lab.querySelector('input').disabled = true;
+        if (q.opties[k].goed) lab.classList.add('correct');
+        else if (k === q.gekozen) lab.classList.add('wrong');
+      });
+      var fb = el('div', 'fb ' + (juist ? 'good' : 'bad'));
+      fb.appendChild(el('strong', 'lead', juist ? 'Goed!' : (q.gekozen < 0 ? 'Niet beantwoord. De juiste optie is gemarkeerd.' : 'Helaas, dat is niet juist. De juiste optie is gemarkeerd.')));
+      fb.appendChild(el('p', null, q.v.u));
+      q.fb.appendChild(fb);
+    } else {
+      q.ta.readOnly = true;
+      var f = el('div', 'fb model');
+      f.appendChild(el('strong', 'lead', 'Modelantwoord'));
+      f.appendChild(el('p', null, q.v.m));
+      f.appendChild(el('p', null, 'Toelichting: ' + q.v.t + ' Vergelijk dit met je eigen antwoord en pas het zo nodig aan.'));
+      q.fb.appendChild(f);
+    }
+  });
+  var sc = document.getElementById('score');
+  sc.className = 'score';
+  var tekst = 'Score meerkeuze: ' + goed + ' van de ' + totaal + ' goed.';
+  var extra = goed === totaal ? ' Uitstekend!' : (goed >= 3 ? ' Goed bezig.' : ' Lees de toelichtingen en probeer het nog eens met nieuwe vragen.');
+  sc.textContent = tekst + extra + ' De open vragen beoordeel je zelf met het modelantwoord.';
+  document.getElementById('controleer').disabled = true;
+  sc.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function nieuw() {
+  bouw(trek(sleutel(huidig.map(function (q) { return q.v; }))));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* Thema */
+function zetThema(t, bewaar) {
+  document.documentElement.setAttribute('data-theme', t);
+  var b = document.getElementById('thema');
+  b.textContent = t === 'dark' ? 'Lichte modus' : 'Donkere modus';
+  b.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+  if (bewaar) { try { localStorage.setItem('thema-h2', t); } catch (e) {} }
+}
+
+document.getElementById('controleer').addEventListener('click', controleer);
+document.getElementById('nieuw').addEventListener('click', nieuw);
+document.getElementById('thema').addEventListener('click', function () {
+  var nu = document.documentElement.getAttribute('data-theme');
+  zetThema(nu === 'dark' ? 'light' : 'dark', true);
+});
+zetThema(document.documentElement.getAttribute('data-theme'), false);
+bouw(startSet());
+</script>
+</body>
+</html>
