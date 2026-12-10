@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oefentoets Nederlands VWO 2 - Meer dan lezen</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--tx:#1b2230;--mu:#5a6577;--bd:#d9deea;--ac:#3b5bdb;--acx:#fff;--ok:#1f8a4c;--okb:#e3f6ea;--no:#c0392b;--nob:#fde8e6;--in:#eef2ff}
+[data-theme=dark]{--bg:#12151c;--card:#1b202b;--tx:#e8ecf5;--mu:#9aa5b8;--bd:#2f3748;--ac:#7c97ff;--acx:#10131a;--ok:#5fd08a;--okb:#16301f;--no:#ff8a7d;--nob:#3a1b18;--in:#232a3d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:16px}
+header{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:clamp(1.3rem,4vw,1.8rem);margin:.2em 0}
+.sub{color:var(--mu);margin:0 0 12px}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:10px 16px}
+button:disabled{opacity:.5;cursor:default}
+button.pri{background:var(--ac);color:var(--acx);border-color:var(--ac);font-weight:600}
+.q{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px 16px;margin:14px 0}
+.meta{font-size:.8rem;color:var(--mu);display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.tag{background:var(--in);border-radius:99px;padding:1px 10px}
+.qt{font-weight:600;margin:4px 0 10px}
+label.opt{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border:1px solid var(--bd);border-radius:10px;margin:6px 0;cursor:pointer}
+label.opt.good{background:var(--okb);border-color:var(--ok)}
+label.opt.bad{background:var(--nob);border-color:var(--no)}
+label.opt input{margin-top:5px}
+textarea{width:100%;min-height:96px;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);resize:vertical}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--in);display:none}
+.fb.show{display:block}
+.fb.g{background:var(--okb)}.fb.b{background:var(--nob)}
+.fb ul{margin:6px 0 0;padding-left:20px}
+.fb .mdl{margin:4px 0 10px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+#score{font-weight:700;padding:10px 0;display:none}
+.hint{font-size:.9rem;color:var(--mu)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div><h1>Oefentoets Nederlands - Meer dan lezen</h1>
+<p class="sub">VWO 2 &middot; Cursus 1, &sect;2 t/m &sect;6 &middot; 5 meerkeuzevragen en 5 open vragen</p></div>
+<button id="theme" type="button" aria-label="Wissel tussen licht en donker">Donker</button>
+</header>
+<div id="qs"></div>
+<div class="bar">
+<button class="pri" id="check" type="button">Controleer</button>
+<button id="new" type="button">Nieuwe vragen</button>
+</div>
+<div id="score" role="status"></div>
+<p class="hint">Open vragen kijk je zelf na: vergelijk je antwoord met het modelantwoord en de kernpunten.</p>
+</div>
+<script>
+const MC=[
+{t:"§2 Signaalwoorden",q:"Analyseer het fragment en bepaal welk tekstverband overheerst: “Lisa gamede tot laat. Inmiddels zat haar moeder beneden te wachten. Uiteindelijk ging ze toch naar bed.”",o:["Chronologisch","Tegenstellend","Toelichtend","Concluderend"],a:0,e:"Inmiddels en uiteindelijk geven een volgorde in de tijd aan: chronologisch."},
+{t:"§2 Signaalwoorden",q:"Beoordeel welke zin een tegenstelling aangeeft.",o:["Aan de ene kant wil ik meer zakgeld, aan de andere kant wil ik er niet voor werken.","Ten eerste ben ik moe, ten tweede heb ik honger.","Kortom, ik ga naar huis.","Denk maar aan de vorige les."],a:0,e:"Aan de ene kant ... aan de andere kant is tegenstellend. De rest is opsommend, samenvattend en toelichtend."},
+{t:"§2 Signaalwoorden",q:"Verklaar de functie van “neem nou” in: “Veel scholieren slapen te weinig. Neem nou Sam: hij zit tot 1 uur op TikTok.”",o:["Het leidt een voorbeeld in (toelichtend)","Het geeft een conclusie aan","Het geeft een tegenstelling aan","Het geeft een tijdsvolgorde aan"],a:0,e:"Neem nou, denk maar aan en bijvoorbeeld wijzen op een voorbeeld: toelichtend."},
+{t:"§2 Signaalwoorden",q:"Vergelijk de signaalwoorden en bepaal welk paar bij hetzelfde verband hoort.",o:["Kortom - samengevat","Bovendien - echter","Daarentegen - dus","Voordat - zoals"],a:0,e:"Kortom en samengevat zijn allebei samenvattend. De andere paren combineren verschillende verbanden."},
+{t:"§2 Signaalwoorden",q:"Analyseer: “Jeroen miste drie trainingen, dus de trainer zet hem op de bank.” Welk verband geeft “dus” aan?",o:["Concluderend","Opsommend","Toelichtend","Vergelijkend"],a:0,e:"Dus trekt een conclusie uit wat ervoor staat."},
+{t:"§2 Signaalwoorden",q:"Beoordeel welk signaalwoord bij twee verbanden hoort (concluderend én samenvattend).",o:["Al met al","Daarentegen","Bovendien","Nadat"],a:0,e:"Al met al kan een conclusie of een samenvatting inleiden."},
+{t:"§3 Verbanden",q:"Analyseer: “Door de storm viel de stroom uit.” Welk verband is dit?",o:["Oorzakelijk","Redengevend","Doel-middel","Voorwaardelijk"],a:0,e:"De storm veroorzaakt het gevolg, zonder dat een mens iets kiest of vindt: oorzakelijk."},
+{t:"§3 Verbanden",q:"Verklaar waarom “Ik neem de fiets, want het is mooi weer” redengevend is.",o:["Iemand kiest iets en geeft daar een reden voor","Het weer veroorzaakt zonder tussenkomst van iemand een gevolg","Er wordt een voorwaarde gesteld","Er wordt een vergelijking gemaakt"],a:0,e:"Het gaat om een keuze van een persoon (fietsen) met een reden. Dat is redengevend, niet oorzakelijk."},
+{t:"§3 Verbanden",q:"Bepaal welk verband: “Hoewel het ging regenen, speelden we de wedstrijd uit.”",o:["Toegevend","Doel-middel","Oorzakelijk","Voorwaardelijk"],a:0,e:"Hoewel geeft de andere kant van de zaak: toegevend."},
+{t:"§3 Verbanden",q:"Beoordeel welk signaalwoord past bij: “Je mag naar het feest, ___ je huiswerk af is.”",o:["mits (voorwaardelijk)","hoewel (toegevend)","doordat (oorzakelijk)","evenals (vergelijkend)"],a:0,e:"Mits stelt een voorwaarde. Alleen dan is de zin logisch."},
+{t:"§3 Verbanden",q:"Beoordeel welke zin een doel-middelverband heeft.",o:["Ik spaar elke maand om een nieuwe telefoon te kopen.","Ik heb gespaard, want ik wil een telefoon.","Ik spaar meer dan mijn broer.","Als ik spaar, koop ik een telefoon."],a:0,e:"Om te geeft het doel (telefoon) bij het middel (sparen). De andere zinnen zijn redengevend, vergelijkend en voorwaardelijk."},
+{t:"§3 Verbanden",q:"Analyseer: “Finn is sneller dan Daan.” Welk verband zit hierin?",o:["Vergelijkend","Toegevend","Oorzakelijk","Chronologisch"],a:0,e:"Een vergrotende trap met dan is vergelijkend."},
+{t:"§3 Verbanden",q:"Vergelijk: (A) “Het veld is glad doordat het gevroren heeft.” (B) “Ik blijf thuis omdat ik het veld te glad vind.” Welk antwoord is juist?",o:["A is oorzakelijk, B is redengevend","A is redengevend, B is oorzakelijk","Beide zijn oorzakelijk","Beide zijn redengevend"],a:0,e:"A: vorst veroorzaakt gladheid. B: een keuze/mening van iemand is de reden."},
+{t:"§4 Feit en mening",q:"Beoordeel welke zin een feit is (ook als het onwaar zou zijn).",o:["Amsterdam is de hoofdstad van Frankrijk.","Amsterdam is de mooiste stad van Europa.","Je zou Amsterdam moeten bezoeken.","Volgens mij is Amsterdam te druk."],a:0,e:"Je kunt controleren of het waar is (het is onwaar). Een onwaar feit blijft een feit."},
+{t:"§4 Feit en mening",q:"Analyseer welke zin een mening bevat.",o:["Mijns inziens duurt de pauze te kort.","De pauze duurt 20 minuten.","De pauze begint om 10.15 uur.","Er zijn 400 leerlingen in de pauze."],a:0,e:"Mijns inziens is een meningsignaal. De rest is controleerbaar."},
+{t:"§4 Feit en mening",q:"Bepaal wat het argument is in: “Er moet een schoolvoetbaltoernooi komen, omdat bewegen goed is voor je concentratie.”",o:["Bewegen is goed voor je concentratie","Er moet een schoolvoetbaltoernooi komen","Een toernooi is leuk","Er moet iets veranderen"],a:0,e:"Na omdat staat het argument. Het standpunt is: er moet een toernooi komen."},
+{t:"§4 Feit en mening",q:"Beoordeel in welke zin een feit staat.",o:["Volgens het CBS sport 60% van de jongeren wekelijks.","Volgens mij sporten jongeren te weinig.","Jongeren zouden meer moeten sporten.","Ik vind sporten saai."],a:0,e:"Het percentage kun je controleren. De andere zinnen zijn meningen (let op: volgens mij is een meningsignaal)."},
+{t:"§4 Feit en mening",q:"Beoordeel welk signaalwoord een argument inleidt.",o:["Immers","Mijns inziens","Er moet","Naar mijn mening"],a:0,e:"Want, omdat, immers en namelijk leiden een argument in. De andere drie wijzen op een mening."},
+{t:"§4 Feit en mening",q:"Beoordeel welke bewering over feiten juist is.",o:["Een feit kun je controleren op waar of onwaar","Een feit is altijd waar","Een feit is wat de meeste mensen vinden","Een feit begint altijd met een getal"],a:0,e:"Het gaat om controleerbaarheid, niet om waarheid."},
+{t:"§5 Hoofd- en bijzaken",q:"Beoordeel welk onderdeel van een tekst meestal een bijzaak is.",o:["Een anekdote of voorbeeld","De kernzin","De conclusie in het slot","De zin in de inleiding met het onderwerp"],a:0,e:"Anekdotes, voorbeelden en vergelijkingen verduidelijken en zijn bijzaken."},
+{t:"§5 Hoofd- en bijzaken",q:"Verklaar waar je het eerst zoekt naar hoofdzaken (voorkeursplaatsen).",o:["Inleiding, slot en begin en eind van alinea’s","Alleen in het midden van de alinea’s","In tussenkopjes en voorbeelden","In de zinnen met signaalwoorden als bijvoorbeeld"],a:0,e:"Dat zijn de voorkeursplaatsen van hoofdzaken."},
+{t:"§5 Hoofd- en bijzaken",q:"Analyseer: een alinea begint met een verhaaltje over een klasgenoot en eindigt met: “Schermtijd is dus slecht voor je nachtrust.” Waar zit de kernzin waarschijnlijk?",o:["In de laatste zin","In de eerste zin","In de verhaaltje-zinnen","Er is geen kernzin"],a:0,e:"De kernzin staat meestal eerst, maar soms laatst. Hier vat de slotzin met dus alles samen."},
+{t:"§5 Hoofd- en bijzaken",q:"Kies het schema dat past bij: “Door te weinig slaap neemt je concentratie af.”",o:["Weinig slaap → minder concentratie","Slaap ↔ concentratie","1. slaap 2. concentratie","• slaap • concentratie"],a:0,e:"Oorzaak-gevolg geef je weer met een pijl. Opsomming is 1-2-3 of •, tegenstelling is ↔."},
+{t:"§5 Hoofd- en bijzaken",q:"Beoordeel welke volgorde bij samenvatten klopt.",o:["Hoofdzaken onderstrepen, dan kernzinnen overnemen en met signaalwoorden tot één tekst maken","Eerst alle voorbeelden overnemen, dan inkorten","Alleen de inleiding samenvatten","Eerst signaalwoorden schrappen, dan kernzinnen zoeken"],a:0,e:"Stap 1 onderstrepen, stap 2 kernzinnen overnemen en verbinden met signaalwoorden."},
+{t:"§6 Stappenplan lezen",q:"Je kijkt naar titel, kopjes en plaatjes en vraagt je af wat je al weet over het onderwerp. Welke leesstap is dit?",o:["Oriënterend lezen","Globaal lezen","Precies lezen","Samenvatten"],a:0,e:"Onderwerp, voorkennis en verwachting horen bij oriënterend lezen (stap 1)."},
+{t:"§6 Stappenplan lezen",q:"Bepaal wat je bij globaal lezen doet.",o:["Inleiding, middenstuk en slot bepalen en deelonderwerpen vinden via kernzinnen","Elk woord opzoeken","Alleen de titel lezen","De hoofdgedachte opschrijven"],a:0,e:"Globaal lezen is stap 2: structuur en deelonderwerpen via kernzinnen."},
+{t:"§6 Stappenplan lezen",q:"Welke activiteit hoort bij precies lezen (stap 3)?",o:["De hoofdgedachte en het tekstdoel noteren","Alleen kijken naar de plaatjes","De titel lezen en gokken","Alleen de inleiding lezen"],a:0,e:"Bij precies lezen controleer je je verwachting, markeer je en noteer je hoofdgedachte en tekstdoel."}
+];
+const OP=[
+{t:"§2 Signaalwoorden",q:"Ontwerp een tekstje van 3 zinnen over social media met minstens drie signaalwoorden uit drie verschillende verbanden. Benoem bij elk signaalwoord het verband.",m:"Voorbeeld: “Ten eerste kost social media veel tijd. Bovendien ben je er snel afgeleid, zoals bij het maken van huiswerk. Kortom, gebruik het met mate.” Ten eerste/bovendien = opsommend, zoals = toelichtend, kortom = samenvattend.",k:["Drie echte signaalwoorden gebruikt","Drie verschillende verbanden","Verbanden juist benoemd","Zinnen over het onderwerp"]},
+{t:"§2 Signaalwoorden",q:"Vergelijk een samenvattend en een concluderend signaalwoord. Leg uit wat het verschil is en geef van elk een voorbeeldzin.",m:"Samenvattend (kortom) herhaalt kort wat al gezegd is. Concluderend (dus) trekt een gevolgtrekking uit het voorgaande. Voorbeelden: “Kortom, het was een leuke dag.” en “Het regent, dus de training gaat niet door.”",k:["Samenvattend = kort herhalen","Concluderend = gevolgtrekking","Eén voorbeeld per verband"]},
+{t:"§2 Signaalwoorden",q:"Bedenk twee zinnen over huiswerk met een tegenstelling, elk met een ander signaalwoord.",m:"“Huiswerk is vervelend, maar het helpt je wel te leren.” en “Aan de ene kant heb ik veel huiswerk, aan de andere kant is er weinig tijd.” Ook echter, daarentegen of toch kan.",k:["Twee zinnen over huiswerk","Twee verschillende tegenstellende signaalwoorden","Echt een tegenstelling in de inhoud"]},
+{t:"§2 Signaalwoorden",q:"Analyseer het fragment en benoem de verbanden: “Vroeger leerde je alles uit boeken. Nu zoek je het online op, bijvoorbeeld op Wikipedia. Al met al is leren veel makkelijker geworden.”",m:"Vroeger/nu = chronologisch (met een tegenstelling in de tijd). Bijvoorbeeld = toelichtend. Al met al = concluderend of samenvattend.",k:["Vroeger = chronologisch","Bijvoorbeeld = toelichtend","Al met al = conclusie/samenvatting"]},
+{t:"§2 Signaalwoorden",q:"Bedenk drie redenen om te gaan sporten en gebruik een opsommend signaalwoord bij elke reden. Verklaar waarom dit helpt bij de leesbaarheid.",m:"“Om te beginnen is het gezond. Daarnaast is het gezellig. Ten slotte krijg je meer energie.” De signaalwoorden laten zien dat er een rij redenen komt en wanneer die ophoudt.",k:["Drie redenen","Drie opsommende signaalwoorden","Uitleg: structuur en overzicht"]},
+{t:"§3 Verbanden",q:"Vergelijk het oorzakelijke en het redengevende verband en geef bij elk een eigen voorbeeld.",m:"Oorzakelijk: gevolg zonder invloed van een mens: “Door de regen is de weg glad.” Redengevend: iemand kiest of vindt iets en geeft een reden: “Ik blijf thuis, want het regent.”",k:["Oorzakelijk = zonder keuze van een mens","Redengevend = keuze/mening met reden","Twee passende eigen voorbeelden"]},
+{t:"§3 Verbanden",q:"Beoordeel: “Omdat ik het leuk vind, ga ik voetballen.” Is dit oorzakelijk of redengevend? Beargumenteer je keuze.",m:"Redengevend. Iemand kiest zelf om te gaan voetballen en geeft zijn reden (omdat ik het leuk vind). Er is een persoon met een keuze.",k:["Redengevend","Keuze van een persoon","Omdat als signaalwoord van reden"]},
+{t:"§3 Verbanden",q:"Bedenk een voorwaardelijke zin over je telefoon op school en onderstreep het signaalwoord. Verklaar waarom het voorwaardelijk is.",m:"“Je mag je telefoon in de pauze gebruiken, mits hij de rest van de dag in je tas blijft.” Mits geeft een voorwaarde: alleen als daaraan wordt voldaan, gebeurt het andere.",k:["Zin over telefoon","Voorwaardelijk signaalwoord (als, mits, indien, tenzij)","Uitleg: alleen onder deze voorwaarde"]},
+{t:"§3 Verbanden",q:"Ontwerp een toegevende zin met hoewel en benoem welke twee kanten van de zaak erin zitten.",m:"“Hoewel ik moe was, ging ik toch naar de training.” Kant 1: moe zijn (reden om thuis te blijven). Kant 2: toch gaan.",k:["Zin met hoewel/ook al","Twee tegengestelde kanten","Beide kanten benoemd"]},
+{t:"§3 Verbanden",q:"Bedenk een zin met een doel en een middel (bijvoorbeeld met “zodat” of “om te”). Benoem het doel en het middel.",m:"“Ik gebruik flashcards om de woordjes te onthouden.” Middel = flashcards, doel = woordjes onthouden.",k:["Signaalwoord van doel-middel","Doel benoemd","Middel benoemd"]},
+{t:"§3 Verbanden",q:"Verklaar het verschil tussen “Door de regen is de weg glad” en “Ik blijf thuis, want het regent.”",m:"Eerste zin: oorzakelijk, regen heeft een gevolg zonder dat iemand iets kiest. Tweede zin: redengevend, iemand besluit iets en geeft een reden.",k:["Eerste = oorzakelijk","Tweede = redengevend","Verschil: wel/geen keuze van een mens"]},
+{t:"§4 Feit en mening",q:"Analyseer: “Mobiele telefoons moeten verboden worden in de klas. Ze leiden namelijk af, en uit onderzoek blijkt dat leerlingen met telefoon lager scoren.” Haal het standpunt en de argumenten eruit.",m:"Standpunt: telefoons moeten verboden worden in de klas. Argument 1: ze leiden af (namelijk). Argument 2: uit onderzoek blijkt dat leerlingen met telefoon lager scoren.",k:["Standpunt: moeten verboden worden","Argument 1: afleiding","Argument 2: onderzoek/scores","Signaalwoord namelijk"]},
+{t:"§4 Feit en mening",q:"Beoordeel of “Voetbal is leuker dan hockey” een feit of mening is. Beargumenteer en herschrijf de zin tot een feit.",m:"Mening, want leuk is persoonlijk en niet te controleren. Als feit: “Voetbal heeft in Nederland meer leden dan hockey.”",k:["Mening","Uitleg: niet controleerbaar","Herschreven tot controleerbare zin"]},
+{t:"§4 Feit en mening",q:"Beargumenteer of een onwaar feit nog steeds een feit is, met een eigen voorbeeld.",m:"Ja, want een feit is controleerbaar, niet per se waar. “Nederland heeft 5 provincies” is onwaar, maar je kunt het controleren, dus het is een (onwaar) feit.",k:["Ja, nog steeds een feit","Controleerbaar is het criterium","Eigen voorbeeld"]},
+{t:"§4 Feit en mening",q:"Bedenk een standpunt over schooltijden met twee argumenten. Gebruik een meningsignaal en een argumentsignaal.",m:"“Mijns inziens moet school later beginnen, want tieners hebben meer slaap nodig. Bovendien zijn ze dan beter bij de les, omdat ze uitgeruster zijn.”",k:["Duidelijk standpunt","Twee argumenten","Meningsignaal (mijns inziens/volgens mij)","Argumentsignaal (want/omdat)"]},
+{t:"§4 Feit en mening",q:"Beoordeel de kwaliteit van dit argument: “Je moet vegetarisch eten, want ik vind het zo.” Leg uit en verbeter het.",m:"Zwak: het argument is alleen een mening en geeft geen reden. Beter: “Je moet vegetarisch eten, want de veeteelt veroorzaakt veel CO2-uitstoot.”",k:["Argument is geen echte reden","Alleen een mening","Verbeterd met feit of reden"]},
+{t:"§4 Feit en mening",q:"Analyseer: (1) Er zijn 28 leerlingen in mijn klas. (2) Dat zijn er te veel. (3) Onze klas is namelijk te klein. Welke zin is feit, mening of argument?",m:"1 = feit (te tellen). 2 = mening/standpunt (te veel). 3 = argument (namelijk), waarin ook een mening zit (te klein).",k:["1 feit","2 mening","3 argument via namelijk"]},
+{t:"§5 Hoofd- en bijzaken",q:"Verklaar waarom een anekdote een bijzaak is, ook als hij aan het begin van een tekst staat.",m:"Een anekdote is een verhaaltje om de lezer te pakken of iets te illustreren. De informatie die de lezer echt nodig heeft staat in de hoofdzaken. Een voorkeursplaats betekent dus niet dat alles daar hoofdzaak is.",k:["Anekdote illustreert of trekt aandacht","Hoofdzaak = belangrijkste informatie","Voorkeursplaats is geen garantie"]},
+{t:"§5 Hoofd- en bijzaken",q:"Beoordeel en bepaal de kernzin: “Ik zat laatst bij een vriend. Hij speelde urenlang Fortnite. Gamen kost jongeren dus veel tijd. Mijn vriend merkte het zelf ook.” Leg uit.",m:"Kernzin: “Gamen kost jongeren dus veel tijd.” Dat is de hoofdzaak, de rest is voorbeeld (anekdote). Dus geeft aan dat het de conclusie is.",k:["Juiste kernzin","Rest is voorbeeld/anekdote","Dus wijst op hoofdzaak"]},
+{t:"§5 Hoofd- en bijzaken",q:"Ontwerp een schema met pijlen voor: “Door te weinig slaap neemt je concentratie af, waardoor je slechtere cijfers haalt.” Verklaar je keuze voor dit type schema.",m:"Te weinig slaap → minder concentratie → slechtere cijfers. Dit is een oorzaak-gevolgschema (pijl) omdat het om een keten van gevolgen gaat.",k:["Pijlenschema met 3 delen","Volgorde juist","Uitleg: oorzaak-gevolg"]},
+{t:"§5 Hoofd- en bijzaken",q:"Vat samen in maximaal 2 zinnen: “Veel tieners slapen te weinig. Ze zitten tot laat op hun telefoon. Neem Noor, die tot 2 uur TikTok kijkt. Daardoor zijn ze overdag moe. Slaaptekort verlaagt bovendien de prestaties op school.”",m:"Veel tieners slapen te weinig doordat ze laat op hun telefoon zitten. Daardoor zijn ze moe en presteren ze slechter op school.",k:["Kernzinnen gebruikt","Bijzaak Noor weggelaten","Signaalwoorden gebruikt","Maximaal 2 zinnen"]},
+{t:"§5 Hoofd- en bijzaken",q:"Verklaar wat je doet als een alinea geen kernzin heeft en waarom dat handig is bij samenvatten.",m:"Dan bepaal je zelf de hoofdzaak en formuleer je die in je eigen woorden in één zin. Zo kun je toch elke alinea in je samenvatting gebruiken.",k:["Zelf de hoofdzaak bepalen","In eigen woorden in één zin","Nodig om alinea mee te nemen"]},
+{t:"§5 Hoofd- en bijzaken",q:"Vergelijk een schema van opsomming en een schema van tegenstelling: welke tekens gebruik je en wanneer?",m:"Opsomming: 1-2-3, • of - voor onderdelen die naast elkaar staan. Tegenstelling: ↔ tussen twee zaken die elkaar tegenspreken. Oorzaak-gevolg heeft een pijl →.",k:["Opsomming: 1-2-3 of •","Tegenstelling: ↔","Wanneer je ze gebruikt"]},
+{t:"§6 Stappenplan lezen",q:"Beoordeel: Finn slaat oriënterend lezen over en begint direct met precies lezen. Beargumenteer wat het nadeel is.",m:"Zonder oriënteren weet hij het onderwerp en zijn voorkennis niet en heeft hij geen verwachting. Hij leest trager en mist de structuur. Hij kan zijn verwachting ook niet controleren.",k:["Geen onderwerp/voorkennis","Geen verwachting om te controleren","Slechter overzicht of trager"]},
+{t:"§6 Stappenplan lezen",q:"Ontwerp een leesplan voor een tekst voor geschiedenis, met wat je bij elk van de drie stappen doet.",m:"1. Oriënterend: titel en kopjes, wat weet ik al? 2. Globaal: inleiding, middenstuk, slot, deelonderwerpen via kernzinnen. 3. Precies: markeren, kantlijn, hoofdgedachte en tekstdoel noteren.",k:["Stap 1 oriënteren","Stap 2 globaal","Stap 3 precies","Concrete acties per stap"]},
+{t:"§6 Stappenplan lezen",q:"Vergelijk globaal en precies lezen. Wat is het verschil in doel en aanpak?",m:"Globaal: overzicht van de structuur en deelonderwerpen via kernzinnen. Precies: begrijpen, markeren van kernzinnen en signaalwoorden en hoofdgedachte en tekstdoel noteren.",k:["Globaal = overzicht","Precies = details en markeren","Hoofdgedachte en tekstdoel bij precies"]},
+{t:"§6 Stappenplan lezen",q:"Bedenk drie vragen die je bij oriënterend lezen stelt bij de titel “Waarom slapen tieners laat?”",m:"Wat is het onderwerp? Wat weet ik al over slaap en tieners? Wat gaat de tekst waarschijnlijk zeggen, bijvoorbeeld over telefoons of de biologische klok?",k:["Onderwerp","Voorkennis","Verwachting","Vragen sluiten aan bij de titel"]}
+];
+const $=s=>document.querySelector(s);
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+let cur=[],checked=false;
+function pick(){
+  const mc=sh(MC).slice(0,5).map(q=>{const ix=sh(q.o.map((_,i)=>i));return {type:"mc",t:q.t,q:q.q,o:ix.map(i=>q.o[i]),a:ix.indexOf(q.a),e:q.e};});
+  const op=sh(OP).slice(0,5).map(q=>Object.assign({type:"op"},q));
+  cur=sh(mc.concat(op));
+}
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function render(){
+  checked=false;$("#score").style.display="none";$("#check").disabled=false;
+  const box=$("#qs");box.innerHTML="";
+  cur.forEach((q,n)=>{
+    const d=el("div","q");
+    const m=el("div","meta");
+    m.appendChild(el("span",null,"Vraag "+(n+1)));
+    m.appendChild(el("span","tag",q.t));
+    m.appendChild(el("span","tag",q.type=="mc"?"Meerkeuze":"Open"));
+    d.appendChild(m);d.appendChild(el("div","qt",q.q));
+    if(q.type=="mc"){
+      q.o.forEach((o,i)=>{
+        const l=el("label","opt");const r=document.createElement("input");
+        r.type="radio";r.name="q"+n;r.value=i;l.appendChild(r);l.appendChild(el("span",null,o));d.appendChild(l);
+      });
+    }else{const t=document.createElement("textarea");t.placeholder="Typ hier je antwoord...";d.appendChild(t);}
+    d.appendChild(el("div","fb"));
+    box.appendChild(d);
+  });
+  window.scrollTo({top:0});
+}
+function check(){
+  if(checked)return;checked=true;
+  let good=0;
+  document.querySelectorAll(".q").forEach((d,n)=>{
+    const q=cur[n],fb=d.querySelector(".fb");fb.classList.add("show");
+    if(q.type=="mc"){
+      const sel=d.querySelector("input:checked");const v=sel?+sel.value:-1;
+      d.querySelectorAll("label.opt").forEach((l,i)=>{if(i==q.a)l.classList.add("good");else if(i==v)l.classList.add("bad");});
+      d.querySelectorAll("input").forEach(i=>i.disabled=true);
+      const ok=v==q.a;if(ok)good++;
+      fb.classList.add(ok?"g":"b");
+      fb.appendChild(el("b",null,(v<0?"Niet beantwoord. ":ok?"Goed! ":"Fout. ")));
+      fb.appendChild(el("span",null,q.e));
+    }else{
+      d.querySelector("textarea").readOnly=true;
+      fb.appendChild(el("b",null,"Modelantwoord"));
+      fb.appendChild(el("div","mdl",q.m));
+      fb.appendChild(el("b",null,"Kernpunten (vergelijk met jouw antwoord)"));
+      const ul=el("ul");q.k.forEach(x=>ul.appendChild(el("li",null,x)));fb.appendChild(ul);
+    }
+  });
+  const s=$("#score");s.style.display="block";
+  s.textContent="Meerkeuze: "+good+" van 5 goed. Kijk de open vragen zelf na met het modelantwoord.";
+  $("#check").disabled=true;
+  s.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function setTheme(t){document.documentElement.dataset.theme=t;$("#theme").textContent=t=="dark"?"Licht":"Donker";try{localStorage.setItem("th",t)}catch(e){}}
+let st=null;try{st=localStorage.getItem("th")}catch(e){}
+setTheme(st||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+$("#theme").onclick=()=>setTheme(document.documentElement.dataset.theme=="dark"?"light":"dark");
+$("#check").onclick=check;
+$("#new").onclick=()=>{pick();render();};
+pick();render();
+</script>
+</body>
+</html>
