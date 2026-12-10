@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oefentoets Natuurkunde H4 Licht – VWO 2</title>
+<style>
+:root{
+  --bg:#f4f6fb; --card:#ffffff; --text:#1d2433; --muted:#5b6478; --border:#d9deea;
+  --accent:#2f6fde; --accent-text:#ffffff; --good:#1f8a4c; --good-bg:#e6f6ec; --bad:#c0392b; --bad-bg:#fbeaea;
+  --half:#b26a00; --half-bg:#fff4e0; --input:#ffffff; --tag:#eef2fb;
+}
+[data-theme="dark"]{
+  --bg:#11151d; --card:#1b212d; --text:#e7ebf3; --muted:#a2abbe; --border:#323b4d;
+  --accent:#6b9bff; --accent-text:#0d1220; --good:#5fd08f; --good-bg:#16301f; --bad:#ff7b6e; --bad-bg:#3a1c1a;
+  --half:#ffbe55; --half-bg:#3a2c12; --input:#141923; --tag:#253047;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;transition:background .2s,color .2s}
+.wrap{max-width:820px;margin:0 auto;padding:16px 14px 60px}
+header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:8px 0 18px}
+h1{font-size:1.45rem;margin:0 0 4px;line-height:1.25}
+.sub{color:var(--muted);font-size:.95rem;margin:0}
+.btn{appearance:none;border:2px solid var(--accent);background:var(--accent);color:var(--accent-text);font:inherit;font-weight:600;
+  padding:12px 20px;border-radius:12px;cursor:pointer;min-height:48px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:focus-visible,.opt input:focus-visible+span,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.theme{flex:0 0 auto;width:48px;height:48px;padding:0;font-size:1.3rem;border-radius:50%}
+.intro{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:18px;color:var(--muted);font-size:.95rem}
+.q{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:16px}
+.q.good{border-color:var(--good)} .q.bad{border-color:var(--bad)} .q.half{border-color:var(--half)}
+.qhead{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.num{font-weight:700;color:var(--accent);margin-right:4px}
+.tag{background:var(--tag);color:var(--muted);font-size:.78rem;padding:3px 9px;border-radius:999px}
+.qtext{margin:0 0 12px;font-weight:500}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:block;position:relative;cursor:pointer}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt span{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:2px solid var(--border);border-radius:12px;min-height:48px;background:var(--input)}
+.opt span::before{content:"";flex:0 0 20px;height:20px;margin-top:2px;border:2px solid var(--muted);border-radius:50%;box-sizing:border-box}
+.opt input:checked+span{border-color:var(--accent)}
+.opt input:checked+span::before{border:6px solid var(--accent)}
+.opt.correct span{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong span{border-color:var(--bad);background:var(--bad-bg)}
+textarea{width:100%;min-height:110px;font:inherit;color:var(--text);background:var(--input);border:2px solid var(--border);border-radius:12px;padding:12px;resize:vertical}
+input.numin{font:inherit;color:var(--text);background:var(--input);border:2px solid var(--border);border-radius:12px;padding:12px;width:140px;min-height:48px}
+.fb{display:none;margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.95rem}
+.fb.show{display:block}
+.fb.good{background:var(--good-bg)} .fb.bad{background:var(--bad-bg)} .fb.half{background:var(--half-bg)}
+.fb strong.v{display:block;margin-bottom:4px}
+.good .v{color:var(--good)} .bad .v{color:var(--bad)} .half .v{color:var(--half)}
+.kw{display:inline-block;margin:3px 4px 0 0;padding:2px 8px;border-radius:999px;font-size:.82rem;border:1px solid var(--border)}
+.kw.hit{border-color:var(--good);color:var(--good)} .kw.miss{border-color:var(--bad);color:var(--bad)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.actions .btn{flex:1 1 200px}
+#score{display:none;background:var(--card);border:2px solid var(--accent);border-radius:14px;padding:16px;margin:18px 0;font-size:1.05rem}
+#score.show{display:block}
+#score .big{font-size:1.6rem;font-weight:700;color:var(--accent)}
+@media (max-width:520px){body{font-size:16px} h1{font-size:1.25rem} .q{padding:14px 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>Oefentoets Natuurkunde – H4 Licht</h1>
+    <p class="sub">VWO 2 · §4.1 t/m §4.4 · 10 vragen</p>
+  </div>
+  <button class="btn ghost theme" id="themeBtn" type="button" aria-label="Wissel tussen licht en donker">🌙</button>
+</header>
+
+<div class="intro">
+  Hoi Finn! Beantwoord alle 10 vragen en klik daarna onderaan op <b>Controleer</b>.
+  Bij meerkeuzevragen zie je meteen of je het goed hebt. Bij open vragen zie je een voorbeeldantwoord en welke belangrijke woorden erin horen; vergelijk dat zelf met jouw antwoord.
+  Wil je andere vragen? Klik op <b>Nieuwe vragen</b>.
+</div>
+
+<form id="quiz" onsubmit="return false"></form>
+
+<div id="score"></div>
+
+<div class="actions">
+  <button class="btn" id="checkBtn" type="button">Controleer</button>
+  <button class="btn ghost" id="newBtn" type="button">Nieuwe vragen</button>
+</div>
+</div>
+
+<script>
+/* ---------- Vragenbank ----------
+ type mc: o = opties, a = index juiste optie, u = uitleg
+ type open: m = modelantwoord, k = kernwoordgroepen (elke groep = synoniemen), n = getal (optioneel, voor rekenvragen)
+ b = Bloom-niveau label
+*/
+var BANK = [
+/* ===== §4.1 Lichtstralen ===== */
+{id:1,t:"mc",p:"§4.1",b:"Kennis",q:"Welk van deze voorwerpen is een lichtbron?",o:["De maan","Een kampvuur","Een spiegel","Een wit blad papier"],a:1,u:"Een lichtbron geeft zelf licht, zoals een vuur, lamp of de zon. De maan, een spiegel en papier kaatsen alleen licht terug."},
+{id:2,t:"mc",p:"§4.1",b:"Kennis",q:"Welk soort lichtbundel geeft een laserpen?",o:["Divergent","Convergent","Evenwijdig","Diffuus"],a:2,u:"Bij een laser lopen alle stralen in dezelfde richting: een evenwijdige bundel."},
+{id:3,t:"mc",p:"§4.1",b:"Begrijpen",q:"Je houdt een vergrootglas in de zon en er ontstaat een fel puntje op de grond. Wat voor bundel komt er uit het vergrootglas?",o:["Divergent","Evenwijdig","Convergent","Er is geen bundel"],a:2,u:"Een vergrootglas buigt de stralen naar elkaar toe: een convergente bundel. Alle stralen komen in één punt samen, daarom wordt dat puntje zo fel en heet."},
+{id:4,t:"mc",p:"§4.1",b:"Analyseren",q:"In een disco zie je de laserstralen door de lucht lopen, maar thuis in je kamer zie je de straal van je laserpen niet. Wat is de beste verklaring?",o:["In de disco is de laser veel sterker","In de disco hangt rook; het licht kaatst op de rookdeeltjes naar je ogen","Thuis is de lucht te warm voor licht","Laserlicht is alleen in het donker zichtbaar"],a:1,u:"Een lichtbundel zelf zie je niet. Pas als er rook of mist is, kaatst een deel van het licht op de deeltjes naar je ogen."},
+{id:5,t:"mc",p:"§4.1",b:"Begrijpen",q:"Waarom kun je de maan 's nachts zien?",o:["De maan geeft zelf licht","De maan kaatst zonlicht terug naar de aarde","De maan kaatst licht van de sterren terug","Je ogen zenden licht uit naar de maan"],a:1,u:"De maan is geen lichtbron. Je ziet hem doordat hij zonlicht terugkaatst dat in je ogen komt."},
+{id:6,t:"mc",p:"§4.1",b:"Analyseren",q:"Je loopt 's avonds langs een straatlantaarn. Je loopt steeds verder van de lantaarn af. Wat gebeurt er met je schaduw op de stoep?",o:["Die wordt korter","Die wordt langer","Die blijft even lang","Die verdwijnt meteen"],a:1,u:"Teken lijnen vanaf de lamp langs je hoofd. Hoe verder je van de lamp staat, hoe schuiner die lijn loopt en hoe verder weg hij de grond raakt: je schaduw wordt langer."},
+{id:7,t:"mc",p:"§4.1",b:"Analyseren",q:"Een lamp hangt boven een tafel. Je laat de lamp zakken, dichter naar de tafel toe. Wat gebeurt er met de schaduw van de tafel op de vloer?",o:["De schaduw wordt groter","De schaduw wordt kleiner","De schaduw blijft hetzelfde","Er is geen schaduw meer"],a:0,u:"Als de lamp dichterbij komt, lopen de lijnen langs de randen van de tafel schuiner naar buiten. Daardoor wordt de schaduw groter."},
+{id:8,t:"mc",p:"§4.1",b:"Begrijpen",q:"Hoe teken je de schaduw van een voorwerp?",o:["Trek lijnen vanaf je oog langs het voorwerp","Trek lijnen vanaf de lamp langs de randen van het voorwerp","Trek lijnen loodrecht op de grond onder het voorwerp","Trek een normaal op het voorwerp"],a:1,u:"Trek lijnen vanaf de lamp langs de randen van het voorwerp. Het gebied waar geen licht komt, is schaduw."},
+{id:9,t:"mc",p:"§4.1",b:"Evalueren",q:"Sanne zegt: 'Ik zie mijn boek doordat er licht uit mijn ogen naar het boek gaat.' Wat vind je van deze uitspraak?",o:["Klopt, je ogen zenden licht uit","Klopt niet: je ziet het boek doordat licht van het boek in je ogen komt","Klopt alleen als het donker is","Klopt alleen bij gekleurde boeken"],a:1,u:"Je ziet iets pas als er licht van dat voorwerp in je ogen komt. Je ogen vangen licht op, ze zenden het niet uit."},
+{id:10,t:"open",p:"§4.1",b:"Begrijpen",q:"Leg uit waarom je een kast in je kamer kunt zien als de lamp aan is, maar niet als het helemaal donker is.",m:"Een kast is geen lichtbron. Je ziet hem alleen doordat hij licht van de lamp terugkaatst (reflecteert) naar je ogen. Als het donker is, valt er geen licht op de kast, dus komt er ook geen licht van de kast in je ogen.",k:[["geen lichtbron","geeft zelf geen licht","zelf geen licht"],["reflect","terugkaats","kaatst","weerkaats"],["oog","ogen"]]},
+{id:11,t:"open",p:"§4.1",b:"Vergelijken",q:"Vergelijk een zaklamp en een laser. Beschrijf voor allebei wat voor lichtbundel ze geven en leg uit waarom een laser handiger is om iets ver weg aan te wijzen.",m:"Een zaklamp geeft een divergente bundel: de stralen gaan uit elkaar, dus het licht wordt over een steeds grotere plek verdeeld. Een laser geeft een evenwijdige bundel: alle stralen gaan dezelfde kant op. Daardoor blijft de lichtvlek ook ver weg klein en fel, dus je kunt precies iets aanwijzen.",k:[["divergent","uit elkaar"],["evenwijdig","parallel","dezelfde richting"],["klein","fel","smal","niet uit elkaar"]]},
+{id:12,t:"open",p:"§4.1",b:"Analyseren",q:"Bij een concert zie je de lichtbundels van de spots pas goed als er een rookmachine aangaat. Verklaar dit.",m:"Een lichtbundel zelf zie je niet, want het licht gaat niet naar je ogen maar gewoon rechtdoor. Als er rook is, kaatst een deel van het licht op de rookdeeltjes. Dat teruggekaatste licht komt in je ogen, en daardoor zie je de bundel.",k:[["rook","deeltjes"],["kaats","reflect","weerkaats","verstrooi"],["oog","ogen"]]},
+{id:13,t:"open",p:"§4.1",b:"Creëren",q:"Ontwerp een simpel proefje om te laten zien dat licht in rechte lijnen loopt. Beschrijf wat je nodig hebt, wat je doet en wat je verwacht te zien.",m:"Bijvoorbeeld: neem drie kartonnetjes met elk een klein gaatje en zet ze achter elkaar. Zet een lamp aan het begin. Als de gaatjes precies op één rechte lijn staan, zie je de lamp door alle gaatjes. Schuif je één kartonnetje een stukje opzij, dan zie je de lamp niet meer. Dat laat zien dat licht in een rechte lijn loopt. (Een laser door rook of een schaduwproef is ook goed.)",k:[["recht","rechte lijn"],["lamp","laser","zaklamp"],["gaatje","karton","rook","schaduw","scherm"]]},
+{id:14,t:"open",p:"§4.1",b:"Analyseren",q:"Een straatlantaarn staat 's avonds achter je. Beschrijf hoe je met tekenen kunt bepalen hoe lang je schaduw is.",m:"Je trekt een rechte lijn vanaf de lamp langs de bovenkant van je hoofd tot op de grond. Waar die lijn de grond raakt, eindigt je schaduw. Tussen je voeten en dat punt komt geen licht: dat is je schaduw.",k:[["lijn","lijnen"],["lamp","lantaarn"],["hoofd","bovenkant","rand"],["geen licht"]]},
+{id:15,t:"open",p:"§4.1",b:"Evalueren",q:"Thijs zegt: 'Een spiegel is een lichtbron, want ik zie er licht uit komen.' Beoordeel of Thijs gelijk heeft en geef een argument.",m:"Thijs heeft geen gelijk. Een lichtbron maakt zelf licht (zoals een lamp of de zon). Een spiegel maakt zelf geen licht; hij kaatst alleen licht terug dat er van een lichtbron op valt. In het donker zie je in een spiegel ook niets.",k:[["geen gelijk","niet gelijk","klopt niet","nee"],["zelf","maakt geen licht","geeft geen licht"],["kaats","reflect","weerkaats"]]},
+{id:16,t:"open",p:"§4.1",b:"Creëren",q:"Je wilt bij een fietslamp dat het licht een grote plek voor je fiets verlicht. Welk soort lichtbundel kies je? Leg uit waarom de andere twee soorten minder geschikt zijn.",m:"Een divergente bundel, want de stralen gaan uit elkaar en verlichten zo een grote plek op de weg. Een evenwijdige bundel verlicht maar een smalle streep. Een convergente bundel komt in één punt samen, dus dan verlicht je maar een klein stukje.",k:[["divergent","uit elkaar"],["evenwijdig","parallel"],["convergent","punt","naar elkaar"]]},
+
+/* ===== §4.2 Spectrum ===== */
+{id:20,t:"mc",p:"§4.2",b:"Kennis",q:"Wat zijn de primaire kleuren van licht?",o:["Rood, geel, blauw","Rood, groen, blauw","Geel, magenta, cyaan","Rood, oranje, violet"],a:1,u:"Bij licht zijn de primaire kleuren rood, groen en blauw (RGB)."},
+{id:21,t:"mc",p:"§4.2",b:"Kennis",q:"Wat zijn de primaire kleuren van inkt en verf?",o:["Rood, groen, blauw","Geel, magenta, cyaan","Rood, geel, blauw","Zwart, wit, grijs"],a:1,u:"Bij inkt en verf zijn de primaire kleuren geel, magenta en cyaan."},
+{id:22,t:"mc",p:"§4.2",b:"Begrijpen",q:"Je laat rood, groen en blauw licht even sterk op dezelfde plek van een wit scherm vallen. Welke kleur zie je daar?",o:["Zwart","Bruin","Wit","Grijs-blauw"],a:2,u:"Rood, groen en blauw licht evenveel samen geeft wit."},
+{id:23,t:"mc",p:"§4.2",b:"Begrijpen",q:"Je mengt gele, magenta en cyaan verf evenveel door elkaar. Welke kleur krijg je ongeveer?",o:["Wit","Zwart","Groen","Lichtgrijs"],a:1,u:"Bij verf en inkt geeft de drie primaire kleuren evenveel samen zwart. Verf werkt anders dan licht."},
+{id:24,t:"mc",p:"§4.2",b:"Kennis",q:"Welke straling gebruikt de afstandsbediening van je tv?",o:["Ultraviolet","Röntgen","Infrarood","Gammastraling"],a:2,u:"Een tv-afstandsbediening stuurt infraroodstraling naar de tv. Je ziet het niet, maar een telefooncamera kan het soms wel laten zien."},
+{id:25,t:"mc",p:"§4.2",b:"Kennis",q:"Welke straling ligt in het spectrum direct naast rood licht (aan de kant buiten het zichtbare licht)?",o:["Ultraviolet","Infrarood","Röntgen","Microgolf"],a:1,u:"Infrarood betekent 'onder rood': het ligt naast rood licht, buiten het deel dat je kunt zien."},
+{id:26,t:"mc",p:"§4.2",b:"Kennis",q:"Welke volgorde van het spectrum is juist?",o:["Gamma – röntgen – UV – zichtbaar – infrarood – microgolf – radio","Radio – UV – zichtbaar – röntgen – infrarood – gamma – microgolf","Gamma – UV – röntgen – zichtbaar – microgolf – infrarood – radio","UV – gamma – zichtbaar – röntgen – radio – microgolf – infrarood"],a:0,u:"De volgorde is: gamma, röntgen, ultraviolet, zichtbaar licht, infrarood, microgolf, radio."},
+{id:27,t:"mc",p:"§4.2",b:"Begrijpen",q:"Waarom smeer je zonnebrandcrème op een zonnige dag?",o:["Om je te beschermen tegen te veel infrarood","Om je te beschermen tegen te veel UV-straling","Om meer zichtbaar licht op te vangen","Om röntgenstraling tegen te houden"],a:1,u:"UV-straling maakt je bruin, maar te veel UV beschadigt je huid. Zonnebrand beschermt daartegen."},
+{id:28,t:"mc",p:"§4.2",b:"Analyseren",q:"Met een warmtecamera (IR-camera) kun je 's nachts mensen zien in het donker. Hoe kan dat?",o:["Mensen kaatsen maanlicht terug","Mensen zenden zelf infraroodstraling uit, omdat ze warm zijn","De camera zendt UV-straling uit","Mensen geven zelf zichtbaar licht"],a:1,u:"Alle warme dingen, ook mensen, zenden infrarood (warmtestraling) uit. Een IR-camera vangt dat op, ook zonder zichtbaar licht."},
+{id:29,t:"mc",p:"§4.2",b:"Analyseren",q:"Een scherm van je telefoon bestaat uit kleine puntjes (pixels). Welke kleuren kan elk pixel maken om alle kleuren te kunnen tonen?",o:["Geel, magenta en cyaan","Rood, groen en blauw","Alleen wit en zwart","Alle zeven regenboogkleuren"],a:1,u:"Een beeldscherm werkt met licht, dus met de primaire kleuren van licht: rood, groen en blauw. Alle drie vol aan geeft wit."},
+{id:30,t:"mc",p:"§4.2",b:"Begrijpen",q:"Wat gebeurt er als je wit licht door een prisma laat gaan?",o:["Het licht wordt zwart","Het licht splitst in de kleuren van de regenboog","Het licht wordt infrarood","Er gebeurt niets"],a:1,u:"Wit licht bestaat uit alle kleuren tegelijk. Een prisma (of cd) splitst het in het spectrum: de regenboogkleuren."},
+{id:31,t:"mc",p:"§4.2",b:"Evalueren",q:"Welke uitspraak over zichtbaar licht is juist?",o:["Zichtbaar licht is het grootste deel van het hele spectrum","Zichtbaar licht is maar een klein deel van het hele spectrum","Zichtbaar licht ligt tussen röntgen en gamma","Zichtbaar licht ligt tussen microgolf en radio"],a:1,u:"Zichtbaar licht is maar een klein stukje van het hele spectrum, tussen ultraviolet en infrarood."},
+{id:32,t:"mc",p:"§4.2",b:"Evalueren",q:"Lotte zegt: 'Op een bewolkte dag kun je niet verbranden, want je voelt de zon niet.' Wat klopt het best?",o:["Klopt, zonder warmte geen verbranding","Klopt niet: je voelt vooral infrarood (warmte), maar UV kan toch door de wolken komen en je huid beschadigen","Klopt, UV gaat nooit door wolken","Klopt niet, want wolken maken extra UV"],a:1,u:"Warmte die je voelt is infrarood. Verbranden komt door UV. Die twee zijn verschillend, dus ook zonder warm gevoel kun je verbranden."},
+{id:33,t:"open",p:"§4.2",b:"Begrijpen",q:"Leg uit wat een prisma laat zien over wit licht.",m:"Een prisma splitst wit licht in de kleuren van de regenboog (het spectrum). Dat laat zien dat wit licht eigenlijk bestaat uit alle kleuren tegelijk.",k:[["splits","uit elkaar","verdeel"],["regenboog","spectrum","kleuren"],["alle kleuren"]]},
+{id:34,t:"open",p:"§4.2",b:"Vergelijken",q:"Vergelijk het mengen van gekleurd licht met het mengen van verf. Noem voor allebei de primaire kleuren en wat je krijgt als je ze alle drie evenveel mengt.",m:"Licht: primaire kleuren rood, groen en blauw; alle drie evenveel samen geeft wit. Verf/inkt: primaire kleuren geel, magenta en cyaan; alle drie evenveel samen geeft zwart. Licht mengen en verf mengen werken dus anders.",k:[["rood"],["groen"],["blauw"],["wit"],["geel"],["magenta"],["cyaan"],["zwart"]]},
+{id:35,t:"open",p:"§4.2",b:"Analyseren",q:"Je richt de afstandsbediening van de tv op de camera van je telefoon en drukt op een knop. Op het telefoonscherm zie je een lampje knipperen, maar met je eigen ogen zie je niets. Verklaar dit.",m:"De afstandsbediening zendt infraroodstraling uit. Infrarood ligt buiten het zichtbare deel van het spectrum (naast rood), dus je ogen kunnen het niet zien. De camera van je telefoon is wel gevoelig voor (een deel van) infrarood en laat het zien als een lichtje.",k:[["infrarood","ir-","warmtestraling"],["niet zien","onzichtbaar","buiten het zichtbare","zie je niet"],["camera"]]},
+{id:36,t:"open",p:"§4.2",b:"Evalueren",q:"Je vriend zegt: 'Bruin worden is gezond, dus hoe langer in de zon hoe beter.' Beoordeel deze uitspraak met behulp van wat je weet over UV-straling.",m:"Dat klopt niet. UV-straling maakt je wel bruin, maar te veel UV is schadelijk voor je huid (verbranden, huidschade). Daarom moet je niet te lang in de zon en moet je zonnebrandcrème smeren.",k:[["klopt niet","niet waar","oneens","niet gezond","nee"],["uv","ultraviolet"],["schadelijk","beschadig","verbrand","huidkanker","schade"],["zonnebrand","insmeren","smeren"]]},
+{id:37,t:"open",p:"§4.2",b:"Kennis",q:"Zet deze stralingssoorten in de goede volgorde, beginnend bij gamma: infrarood, radio, röntgen, zichtbaar licht, microgolf, ultraviolet.",m:"Gamma – röntgen – ultraviolet – zichtbaar licht – infrarood – microgolf – radio.",k:[["röntgen","rontgen"],["ultraviolet","uv"],["zichtbaar"],["infrarood"],["microgolf"],["radio"]]},
+{id:38,t:"open",p:"§4.2",b:"Creëren",q:"Bedenk een manier om met een cd en een zaklamp (of zonlicht) een regenboog op de muur te maken. Beschrijf wat je doet en verklaar wat je ziet.",m:"Je laat het licht van de zaklamp of de zon op de glimmende kant van een cd vallen en houdt de cd schuin, zodat het licht op de muur valt. Op de muur zie je de kleuren van de regenboog. Dat komt doordat de cd het witte licht splitst in alle kleuren; wit licht bestaat namelijk uit alle kleuren tegelijk.",k:[["cd"],["wit licht","witte licht"],["splits","uit elkaar"],["kleuren","regenboog","spectrum"]]},
+{id:39,t:"open",p:"§4.2",b:"Analyseren",q:"Een beeldscherm laat een wit vlak zien. Als je met een vergrootglas heel dichtbij kijkt, zie je alleen rode, groene en blauwe puntjes. Verklaar hoe je toch wit ziet.",m:"Rood, groen en blauw zijn de primaire kleuren van licht. Als ze alle drie evenveel licht geven, mengen ze in je ogen tot wit. Van een afstand zie je de puntjes niet los, dus je ziet wit.",k:[["rood"],["groen"],["blauw"],["evenveel","alle drie","samen","mengen"],["wit"]]},
+{id:40,t:"open",p:"§4.2",b:"Creëren",q:"Een brandweerman zoekt in een rokerig, donker huis naar mensen. Bedenk welk apparaat hij het beste kan gebruiken en leg uit welke straling daarbij hoort en waarom het werkt.",m:"Een warmtecamera (infraroodcamera). Mensen zijn warm en zenden daardoor infraroodstraling (warmtestraling) uit. De camera vangt die straling op, ook als er geen zichtbaar licht is, dus hij ziet de mensen toch.",k:[["camera","warmtecamera","ir-camera","infraroodcamera"],["infrarood","warmtestraling"],["warm","warmte"]]},
+
+/* ===== §4.3 Reflectie ===== */
+{id:50,t:"mc",p:"§4.3",b:"Kennis",q:"Wat is de normaal bij een spiegel?",o:["De lichtstraal die op de spiegel valt","Een hulplijn loodrecht op de spiegel, op het punt waar de straal de spiegel raakt","De lijn langs de spiegel","De teruggekaatste straal"],a:1,u:"De normaal is een hulplijn die loodrecht (90°) op de spiegel staat, precies op het invalspunt."},
+{id:51,t:"mc",p:"§4.3",b:"Kennis",q:"Tussen welke lijnen meet je de hoek van inval i?",o:["Tussen de spiegel en de invallende straal","Tussen de normaal en de invallende straal","Tussen de invallende en de teruggekaatste straal","Tussen de normaal en de spiegel"],a:1,u:"De hoek van inval i meet je altijd tussen de normaal en de invallende straal, niet tussen straal en spiegel."},
+{id:52,t:"mc",p:"§4.3",b:"Toepassen",q:"Een lichtstraal valt op een spiegel met een hoek van inval van 35°. Hoe groot is de hoek van terugkaatsing?",o:["55°","35°","70°","145°"],a:1,u:"Volgens de spiegelwet is i = t. Dus t = 35°."},
+{id:53,t:"mc",p:"§4.3",b:"Analyseren",q:"Een lichtstraal maakt een hoek van 30° met het spiegeloppervlak. Hoe groot is de hoek van terugkaatsing t?",o:["30°","60°","90°","120°"],a:1,u:"Pas op: de hoek met de spiegel is niet de hoek van inval. De normaal staat op 90°, dus i = 90° − 30° = 60°. Daarom is t ook 60°."},
+{id:54,t:"mc",p:"§4.3",b:"Analyseren",q:"De hoek tussen de invallende straal en de teruggekaatste straal is 100°. Hoe groot is de hoek van inval?",o:["100°","50°","40°","80°"],a:1,u:"De hoek tussen de twee stralen is i + t. Omdat i = t, is i = 100° : 2 = 50°."},
+{id:55,t:"mc",p:"§4.3",b:"Begrijpen",q:"Je staat 2 meter voor de spiegel in de badkamer. Hoe ver achter de spiegel lijkt je spiegelbeeld te staan?",o:["1 meter","2 meter","4 meter","Precies op de spiegel"],a:1,u:"Het spiegelbeeld staat even ver achter de spiegel als het voorwerp ervoor staat: 2 meter."},
+{id:56,t:"mc",p:"§4.3",b:"Analyseren",q:"Je staat 1,5 m voor een spiegel. Hoe groot is de afstand tussen jou en je spiegelbeeld?",o:["1,5 m","3,0 m","0,75 m","4,5 m"],a:1,u:"Je spiegelbeeld staat 1,5 m achter de spiegel. Jij staat 1,5 m ervoor. Samen: 1,5 + 1,5 = 3,0 m."},
+{id:57,t:"mc",p:"§4.3",b:"Begrijpen",q:"Waarom kan iedereen in de klas de tekst op een wit vel papier lezen, ook vanaf de zijkant?",o:["Papier is een lichtbron","Papier geeft diffuse reflectie: het ruwe oppervlak kaatst licht alle kanten op","Papier absorbeert al het licht","Papier is een spiegel"],a:1,u:"Papier heeft een ruw oppervlak. Daardoor wordt het licht alle kanten op gekaatst (diffuse reflectie) en ziet iedereen het."},
+{id:58,t:"mc",p:"§4.3",b:"Kennis",q:"Hoe meet je de hoek van inval met een geodriehoek?",o:["Nulpunt op de lamp, hoek groter dan 90° aflezen","Nulpunt op het invalspunt, de hoek kleiner dan 90° aflezen","Nulpunt op het oog, altijd 90° aflezen","Nulpunt ergens op de spiegel, de grootste hoek aflezen"],a:1,u:"Leg het nulpunt van de geodriehoek op het invalspunt en lees de hoek af die kleiner is dan 90°."},
+{id:59,t:"mc",p:"§4.3",b:"Analyseren",q:"Een lichtstraal valt loodrecht op een spiegel (dus precies langs de normaal). Wat gebeurt er met de straal?",o:["Hij gaat dwars door de spiegel","Hij kaatst precies terug in dezelfde richting als waar hij vandaan kwam","Hij kaatst onder 90° weg langs de spiegel","Hij verdwijnt"],a:1,u:"Als de straal langs de normaal valt, is i = 0°. Dan is t ook 0°: de straal kaatst recht terug."},
+{id:60,t:"mc",p:"§4.3",b:"Evalueren",q:"Twee leerlingen meten bij dezelfde proef: Ali meet i = 40° en t = 40°. Bo meet i = 40° en t = 50°. Wie heeft waarschijnlijk goed gemeten?",o:["Ali, want i hoort gelijk te zijn aan t","Bo, want t is altijd groter dan i","Allebei, want het maakt niet uit","Geen van beiden, want i + t moet 180° zijn"],a:0,u:"Volgens de spiegelwet is i = t. Bo heeft waarschijnlijk vanaf de spiegel gemeten in plaats van vanaf de normaal, of slordig gemeten."},
+{id:61,t:"mc",p:"§4.3",b:"Begrijpen",q:"Je ziet een lamp via een spiegel. Waar lijkt het licht vandaan te komen?",o:["Van de echte lamp","Van het spiegelbeeld van de lamp, achter de spiegel","Van je eigen oog","Van de rand van de spiegel"],a:1,u:"Het licht lijkt te komen uit het spiegelbeeld van de lamp, dat even ver achter de spiegel staat als de lamp ervoor."},
+{id:62,t:"open",p:"§4.3",b:"Toepassen",q:"Bereken: een lichtstraal valt op een spiegel met een hoek van inval van 27°. Hoe groot is de hoek van terugkaatsing? Geef alleen het getal in graden.",m:"t = 27°, want volgens de spiegelwet is de hoek van inval gelijk aan de hoek van terugkaatsing (i = t).",n:27,k:[]},
+{id:63,t:"open",p:"§4.3",b:"Toepassen",q:"Bereken: een lichtstraal maakt een hoek van 50° met het oppervlak van de spiegel. Hoe groot is de hoek van terugkaatsing t? Geef alleen het getal in graden.",m:"De normaal staat loodrecht (90°) op de spiegel. i = 90° − 50° = 40°. Volgens de spiegelwet is t = i = 40°.",n:40,k:[]},
+{id:64,t:"open",p:"§4.3",b:"Toepassen",q:"Bereken: de invallende en de teruggekaatste straal maken samen een hoek van 118° met elkaar. Hoe groot is de hoek van terugkaatsing? Geef alleen het getal in graden.",m:"De hoek tussen de stralen is i + t = 118°. Omdat i = t, is t = 118° : 2 = 59°. (Net als in het voorbeeld in je boek.)",n:59,k:[]},
+{id:65,t:"open",p:"§4.3",b:"Toepassen",q:"Bereken: je staat 1,2 m voor de spiegel in de badkamer. Je loopt 0,4 m naar de spiegel toe. Hoe groot is nu de afstand tussen jou en je spiegelbeeld, in meter?",m:"Na het lopen sta je 1,2 − 0,4 = 0,8 m voor de spiegel. Je spiegelbeeld staat 0,8 m achter de spiegel. Afstand tussen jou en je spiegelbeeld: 0,8 + 0,8 = 1,6 m.",n:1.6,k:[]},
+{id:66,t:"open",p:"§4.3",b:"Toepassen",q:"Bereken: een lichtstraal maakt een hoek van 20° met de spiegel. Hoe groot is de hoek tussen de invallende en de teruggekaatste straal? Geef alleen het getal in graden.",m:"i = 90° − 20° = 70°, dus t = 70°. De hoek tussen de stralen is i + t = 70° + 70° = 140°.",n:140,k:[]},
+{id:67,t:"open",p:"§4.3",b:"Begrijpen",q:"Leg in je eigen woorden uit hoe je tekent welke weg het licht van een lamp via een spiegel naar je oog aflegt.",m:"Teken eerst het spiegelbeeld van de lamp: even ver achter de spiegel als de lamp ervoor staat. Trek dan een rechte lijn van het spiegelbeeld naar het oog. Waar die lijn de spiegel raakt, kaatst het licht. Teken tot slot de straal van de lamp naar dat punt en van dat punt naar het oog.",k:[["spiegelbeeld"],["even ver","achter de spiegel"],["lijn"],["oog"],["raakt","kaatst","snijdt","invalspunt"]]},
+{id:68,t:"open",p:"§4.3",b:"Vergelijken",q:"Vergelijk een spiegel en een wit vel papier. Allebei kaatsen ze veel licht terug. Leg uit waarom je jezelf wel in de spiegel ziet, maar niet in het papier.",m:"Een spiegel is heel glad: alle stralen kaatsen netjes terug volgens i = t, dus er ontstaat een spiegelbeeld. Papier is ruw: het licht wordt alle kanten op gekaatst (diffuse reflectie). Daardoor ontstaat er geen spiegelbeeld, maar ziet iedereen het papier wel.",k:[["glad"],["ruw"],["diffus","alle kanten","alle richtingen"],["spiegelbeeld","i = t","i=t","spiegelwet"]]},
+{id:69,t:"open",p:"§4.3",b:"Evalueren",q:"Emma meet bij een proef de hoek tussen de invallende straal en de spiegel, en noemt dat de hoek van inval. Beoordeel haar werkwijze en leg uit hoe het wel moet.",m:"Haar werkwijze is fout. De hoek van inval meet je tussen de normaal en de invallende straal, niet tussen de spiegel en de straal. Ze moet eerst de normaal tekenen (loodrecht op de spiegel bij het invalspunt), dan het nulpunt van de geodriehoek op het invalspunt leggen en de hoek tussen normaal en straal aflezen (kleiner dan 90°).",k:[["fout","niet goed","klopt niet","verkeerd"],["normaal"],["loodrecht","90"],["invalspunt","nulpunt"]]},
+{id:70,t:"open",p:"§4.3",b:"Creëren",q:"Je wilt met een spiegel zonlicht in een donker hoekje van je kamer laten schijnen. Beschrijf hoe je de spiegel moet neerzetten en gebruik daarbij de spiegelwet.",m:"Bijvoorbeeld: zet de spiegel zo neer dat de normaal precies midden tussen de invallende zonnestraal en de richting naar het hoekje ligt. Dan is de hoek van inval gelijk aan de hoek van terugkaatsing (i = t) en kaatst het licht naar het hoekje. In de praktijk draai je de spiegel tot de lichtvlek op de goede plek valt.",k:[["normaal"],["i = t","i=t","gelijk","spiegelwet","hoek van inval"],["midden","draai","kantel","schuin"]]},
+{id:71,t:"open",p:"§4.3",b:"Analyseren",q:"Op een natte weg 's nachts verblinden de koplampen van tegenliggers je veel meer dan op een droge weg. Verklaar dit met wat je weet over reflectie.",m:"Een droge weg is ruw: het licht van de koplampen wordt alle kanten op gekaatst (diffuse reflectie), dus er komt maar een klein deel in je ogen. Een natte weg is glad als een spiegel: het licht kaatst volgens i = t in één richting terug, en dat kan precies in je ogen komen. Daardoor word je verblind.",k:[["ruw","droog"],["glad","spiegel"],["diffus","alle kanten","alle richtingen"],["ogen","oog","verblind"]]},
+{id:72,t:"open",p:"§4.3",b:"Creëren",q:"Ontwerp een periscoop (een buis waarmee je over een muur kunt kijken) met twee spiegels. Beschrijf hoe de spiegels moeten staan en leg uit waarom.",m:"Je zet in een verticale buis bovenin en onderin een spiegel, allebei schuin onder 45°, evenwijdig aan elkaar. Licht dat horizontaal bovenin valt, heeft een hoek van inval van 45° en kaatst dus ook onder 45° terug: 90° gedraaid, recht naar beneden. Onderin gebeurt hetzelfde en gaat het licht weer horizontaal naar je oog.",k:[["45"],["twee spiegels","spiegels","evenwijdig"],["i = t","i=t","gelijk","terugkaats","kaatst"],["90","naar beneden","omlaag"]]},
+
+/* ===== §4.4 Absorptie ===== */
+{id:80,t:"mc",p:"§4.4",b:"Kennis",q:"Wat gebeurt er bij absorptie van licht?",o:["Het licht kaatst terug","Het licht verdwijnt in het materiaal en het voorwerp wordt warmer","Het licht wordt gesplitst in kleuren","Het licht gaat sneller"],a:1,u:"Bij absorptie verdwijnt het licht in het materiaal. Het voorwerp wordt daardoor warmer."},
+{id:81,t:"mc",p:"§4.4",b:"Begrijpen",q:"Een witte auto staat onder een gele straatlamp. Welke kleur lijkt de auto?",o:["Wit","Geel","Zwart","Blauw"],a:1,u:"Wit kaatst alle kleuren terug, dus het krijgt de kleur van het licht dat erop valt: geel."},
+{id:82,t:"mc",p:"§4.4",b:"Analyseren",q:"Een blauw T-shirt wordt alleen met rood licht beschenen. Welke kleur zie je?",o:["Blauw","Rood","Paars","Zwart"],a:3,u:"Een blauw voorwerp kaatst alleen blauw terug en absorbeert de rest. Er valt geen blauw licht op, dus er wordt niets teruggekaatst: het lijkt zwart."},
+{id:83,t:"mc",p:"§4.4",b:"Begrijpen",q:"Een rode appel ligt in wit licht. Wat gebeurt er met het licht?",o:["De appel absorbeert rood en kaatst de rest terug","De appel kaatst rood terug en absorbeert de andere kleuren","De appel kaatst alle kleuren terug","De appel absorbeert alle kleuren"],a:1,u:"Een gekleurd voorwerp kaatst alleen zijn eigen kleur terug en absorbeert de rest. Dus de appel kaatst rood terug."},
+{id:84,t:"mc",p:"§4.4",b:"Analyseren",q:"Op een zonnige dag zet je een zwarte en een witte fiets in de zon. Welk zadel wordt het warmst?",o:["Het witte, want wit kaatst alles terug","Het zwarte, want zwart absorbeert alle kleuren","Ze worden even warm","Geen van beide wordt warm"],a:1,u:"Zwart absorbeert al het licht. Geabsorbeerd licht maakt het voorwerp warmer. Wit kaatst juist het meeste terug."},
+{id:85,t:"mc",p:"§4.4",b:"Kennis",q:"Waarom ziet een zwart voorwerp er zwart uit?",o:["Het kaatst alle kleuren terug","Het absorbeert alle kleuren, er komt geen licht van in je ogen","Het geeft zelf zwart licht","Het kaatst alleen blauw terug"],a:1,u:"Zwart absorbeert alle kleuren. Er komt dus (bijna) geen licht van in je ogen en je ziet zwart."},
+{id:86,t:"mc",p:"§4.4",b:"Analyseren",q:"Een groen blaadje wordt beschenen met groen licht. Welke kleur zie je?",o:["Zwart","Groen","Wit","Rood"],a:1,u:"Het blaadje kaatst groen terug. Er valt groen licht op, dus het kaatst dat terug en het blijft groen."},
+{id:87,t:"mc",p:"§4.4",b:"Evalueren",q:"In een kledingwinkel hangen gele lampen. Je wilt een blauwe trui kopen. Wat is het beste advies?",o:["Geen probleem, de kleur is onder elke lamp hetzelfde","Bekijk de trui even bij daglicht (wit licht), want onder geel licht lijkt een blauwe trui bijna zwart","Bekijk de trui in het donker","Bekijk de trui onder rood licht"],a:1,u:"Een blauw voorwerp kaatst alleen blauw terug. Geel licht bevat geen blauw, dus de trui lijkt donker/zwart. In wit licht zie je de echte kleur."},
+{id:88,t:"mc",p:"§4.4",b:"Analyseren",q:"Een wit vel papier wordt tegelijk beschenen door een rode en een blauwe lamp. Wat gebeurt er?",o:["Het papier absorbeert beide kleuren","Het papier kaatst zowel het rode als het blauwe licht terug","Het papier kaatst alleen rood terug","Het papier wordt zwart"],a:1,u:"Wit kaatst alle kleuren terug die erop vallen, dus zowel rood als blauw."},
+{id:89,t:"open",p:"§4.4",b:"Begrijpen",q:"Leg uit waarom een wit voorwerp altijd de kleur aanneemt van het licht dat erop valt.",m:"Wit kaatst alle kleuren terug en absorbeert (bijna) niets. Welke kleur licht er ook op valt, die kleur kaatst terug naar je ogen. Dus valt er geel licht op, dan zie je geel.",k:[["alle kleuren"],["kaats","reflect","weerkaats"],["licht dat erop valt","kleur van het licht","erop valt"]]},
+{id:90,t:"open",p:"§4.4",b:"Analyseren",q:"Een rode auto staat 's nachts onder een straatlamp die alleen blauw licht geeft. Welke kleur lijkt de auto? Verklaar je antwoord.",m:"De auto lijkt zwart. Een rood voorwerp kaatst alleen rood licht terug en absorbeert de andere kleuren. Er valt alleen blauw licht op, en dat wordt geabsorbeerd. Er komt dus geen licht van de auto in je ogen.",k:[["zwart","donker"],["alleen rood","rood terug","eigen kleur"],["absorbe","opgenomen"],["blauw"]]},
+{id:91,t:"open",p:"§4.4",b:"Evalueren",q:"Je gaat op een hete zomerdag naar het strand. Beoordeel of je beter een zwart of een wit T-shirt kunt aantrekken. Gebruik het woord absorptie in je antwoord.",m:"Een wit T-shirt is beter. Wit kaatst bijna al het licht terug. Zwart absorbeert alle kleuren licht; bij absorptie wordt het materiaal warmer. Een zwart shirt wordt dus warmer en dan krijg je het sneller heet.",k:[["wit"],["absorp","absorbe"],["warm","heet"],["kaats","reflect","weerkaats"]]},
+{id:92,t:"open",p:"§4.4",b:"Vergelijken",q:"Vergelijk wat er met wit licht gebeurt als het valt op (1) een wit, (2) een zwart en (3) een groen voorwerp.",m:"(1) Wit kaatst alle kleuren terug, dus het ziet er wit uit. (2) Zwart absorbeert alle kleuren, dus er komt geen licht terug en het ziet er zwart uit (en wordt warmer). (3) Groen kaatst alleen groen terug en absorbeert de rest, dus het ziet er groen uit.",k:[["alle kleuren"],["absorbe"],["alleen groen","groen terug","eigen kleur"],["kaats","reflect"]]},
+{id:93,t:"open",p:"§4.4",b:"Creëren",q:"Ontwerp een proef om te onderzoeken of een zwart voorwerp warmer wordt in de zon dan een wit voorwerp. Beschrijf wat je nodig hebt, wat je doet en hoe je zorgt dat het een eerlijke proef is.",m:"Neem twee dezelfde blikjes of bekers met evenveel water van dezelfde begintemperatuur. Verf/plak de ene zwart en de andere wit. Zet ze tegelijk naast elkaar in de zon, even lang (bijvoorbeeld 30 minuten). Meet daarna met een thermometer de temperatuur. Eerlijk: alleen de kleur verschilt, de rest (hoeveelheid water, plek, tijd, soort beker) is gelijk. Verwachting: zwart wordt warmer, omdat het meer licht absorbeert.",k:[["thermometer","temperatuur","meet"],["zwart"],["wit"],["hetzelfde","gelijk","evenveel","eerlijk","zelfde"],["absorbe","warmer"]]},
+{id:94,t:"open",p:"§4.4",b:"Analyseren",q:"Op een feestje hangt alleen rood licht. Iemand draagt een wit shirt met een blauw logo. Wat zie je van het shirt en het logo? Verklaar.",m:"Het shirt lijkt rood, want wit kaatst alle kleuren terug, dus ook het rode licht. Het blauwe logo lijkt zwart, want blauw kaatst alleen blauw terug en absorbeert het rode licht. Er komt van het logo dus geen licht in je ogen.",k:[["rood"],["zwart"],["absorbe"],["alle kleuren","wit kaatst"]]},
+{id:95,t:"open",p:"§4.4",b:"Creëren",q:"Een fotograaf wil een rode tomaat zo fotograferen dat hij er zwart uitziet. Bedenk welke kleur lamp hij kan gebruiken en leg uit waarom dat werkt.",m:"Hij kan bijvoorbeeld een blauwe of groene lamp gebruiken (een kleur zonder rood). Een rode tomaat kaatst alleen rood terug en absorbeert de andere kleuren. Als er geen rood licht op valt, wordt al het licht geabsorbeerd en lijkt de tomaat zwart.",k:[["blauw","groen"],["alleen rood","rood terug","eigen kleur"],["absorbe"],["zwart"]]},
+{id:96,t:"open",p:"§4.4",b:"Evalueren",q:"Jesse zegt: 'Een blauw voorwerp maakt zelf blauw licht.' Beoordeel deze uitspraak.",m:"Dat klopt niet. Een blauw voorwerp is geen lichtbron. Het kaatst van het licht dat erop valt alleen het blauwe deel terug en absorbeert de andere kleuren. Daarom zie je blauw. In het donker of onder licht zonder blauw lijkt het zwart.",k:[["klopt niet","niet waar","fout","oneens","nee"],["geen lichtbron","maakt geen licht","zelf geen licht"],["kaats","reflect"],["absorbe"]]}
+];
+
+/* ---------- Hulpfuncties ---------- */
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function norm(s){return String(s).toLowerCase().replace(/\s+/g," ");}
+
+/* Kies 5 mc + 5 open, verspreid over paragrafen, liefst niet dezelfde als vorige keer */
+function pickSet(){
+  var last=[];try{last=JSON.parse(localStorage.getItem("h4licht_last")||"[]");}catch(e){}
+  function pick(type,n){
+    var pool=BANK.filter(function(q){return q.t===type;});
+    var fresh=shuffle(pool.filter(function(q){return last.indexOf(q.id)<0;}));
+    var old=shuffle(pool.filter(function(q){return last.indexOf(q.id)>=0;}));
+    var ordered=fresh.concat(old), chosen=[], perPar={};
+    // eerst spreiden: max 2 per paragraaf
+    ordered.forEach(function(q){if(chosen.length<n&&(perPar[q.p]||0)<2){chosen.push(q);perPar[q.p]=(perPar[q.p]||0)+1;}});
+    ordered.forEach(function(q){if(chosen.length<n&&chosen.indexOf(q)<0)chosen.push(q);});
+    return chosen;
+  }
+  var mc=pick("mc",5), op=pick("open",5);
+  // zorg dat er minstens 1 rekenvraag in zit
+  if(!op.some(function(q){return q.n!==undefined;})){
+    var calc=shuffle(BANK.filter(function(q){return q.n!==undefined;}))[0];
+    var idx=op.findIndex(function(q){return q.p==="§4.3";}); if(idx<0)idx=0;
+    op[idx]=calc;
+  }
+  var set=shuffle(mc.concat(op));
+  // sorteer op paragraaf zodat het logisch leest
+  set.sort(function(a,b){return a.p<b.p?-1:a.p>b.p?1:0;});
+  try{localStorage.setItem("h4licht_last",JSON.stringify(set.map(function(q){return q.id;})));}catch(e){}
+  return set;
+}
+
+var current=[];
+function render(){
+  current=pickSet();
+  var f=document.getElementById("quiz"),h="";
+  current.forEach(function(q,i){
+    h+='<div class="q" id="q'+i+'"><div class="qhead"><span class="num">Vraag '+(i+1)+'</span>'+
+       '<span class="tag">'+q.p+'</span><span class="tag">'+(q.t==="mc"?"Meerkeuze":(q.n!==undefined?"Rekenen":"Open vraag"))+'</span>'+
+       '<span class="tag">'+q.b+'</span></div><p class="qtext">'+esc(q.q)+'</p>';
+    if(q.t==="mc"){
+      q._order=shuffle(q.o.map(function(_,k){return k;}));
+      h+='<div class="opts" role="radiogroup">';
+      q._order.forEach(function(k){
+        h+='<label class="opt" data-k="'+k+'"><input type="radio" name="r'+i+'" value="'+k+'"><span>'+esc(q.o[k])+'</span></label>';
+      });
+      h+='</div>';
+    }else if(q.n!==undefined){
+      h+='<label>Antwoord: <input class="numin" type="text" inputmode="decimal" id="a'+i+'" autocomplete="off"></label> '+(q.q.indexOf("meter")>=0?"m":"°");
+    }else{
+      h+='<textarea id="a'+i+'" placeholder="Typ hier je antwoord..."></textarea>';
+    }
+    h+='<div class="fb" id="f'+i+'"></div></div>';
+  });
+  f.innerHTML=h;
+  var s=document.getElementById("score");s.className="";s.innerHTML="";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function check(){
+  var points=0;
+  current.forEach(function(q,i){
+    var box=document.getElementById("q"+i),fb=document.getElementById("f"+i),state,html;
+    if(q.t==="mc"){
+      var sel=document.querySelector('input[name="r'+i+'"]:checked');
+      box.querySelectorAll(".opt").forEach(function(l){
+        l.classList.remove("correct","wrong");
+        var k=+l.getAttribute("data-k");
+        if(k===q.a)l.classList.add("correct");
+        else if(sel&&+sel.value===k)l.classList.add("wrong");
+      });
+      if(!sel){state="bad";html='<strong class="v">Niet ingevuld</strong>';}
+      else if(+sel.value===q.a){state="good";points+=1;html='<strong class="v">Goed!</strong>';}
+      else{state="bad";html='<strong class="v">Helaas, dat is niet goed.</strong>Het goede antwoord is: <b>'+esc(q.o[q.a])+'</b><br>';}
+      html+=esc(q.u);
+    }else if(q.n!==undefined){
+      var raw=document.getElementById("a"+i).value.replace(",",".").replace(/[^0-9.\-]/g,"");
+      var v=parseFloat(raw);
+      if(raw===""||isNaN(v)){state="bad";html='<strong class="v">Niet ingevuld</strong>';}
+      else if(Math.abs(v-q.n)<0.051){state="good";points+=1;html='<strong class="v">Goed!</strong>';}
+      else{state="bad";html='<strong class="v">Niet goed. Het antwoord is '+String(q.n).replace(".",",")+'.</strong>';}
+      html+='<b>Uitwerking:</b> '+esc(q.m);
+    }else{
+      var ans=norm(document.getElementById("a"+i).value),hits=0,kwh="";
+      q.k.forEach(function(g){
+        var hit=g.some(function(w){return ans.indexOf(w)>=0;});
+        if(hit)hits++;
+        kwh+='<span class="kw '+(hit?"hit":"miss")+'">'+(hit?"✓ ":"✗ ")+esc(g[0])+'</span>';
+      });
+      var ratio=q.k.length?hits/q.k.length:0;
+      if(ans.trim().length<3){state="bad";html='<strong class="v">Niet ingevuld</strong>';}
+      else if(ratio>=0.75){state="good";points+=1;html='<strong class="v">Ziet er goed uit!</strong>';}
+      else if(ratio>=0.4){state="half";points+=0.5;html='<strong class="v">Deels goed, er mist nog iets.</strong>';}
+      else{state="bad";html='<strong class="v">Er missen nog belangrijke punten.</strong>';}
+      html+='<b>Voorbeeldantwoord:</b> '+esc(q.m)+'<br><b>Belangrijke woorden:</b><br>'+kwh+
+            '<br><small>Vergelijk het voorbeeld zelf met jouw antwoord. Andere woorden met dezelfde betekenis tellen ook!</small>';
+    }
+    box.classList.remove("good","bad","half");box.classList.add(state);
+    fb.className="fb show "+state;fb.innerHTML=html;
+  });
+  var s=document.getElementById("score"),cijfer=Math.max(1,Math.round((1+9*points/current.length)*10)/10);
+  var msg=points>=8?"Top gedaan, Finn!":points>=6?"Goed bezig! Kijk nog even naar de vragen die niet goed gingen.":"Lees de uitleg bij de foute vragen en probeer daarna 'Nieuwe vragen'.";
+  s.innerHTML='<div class="big">'+String(points).replace(".",",")+' van de '+current.length+' punten</div>Geschat cijfer: <b>'+String(cijfer).replace(".",",")+'</b><br>'+msg+
+    '<br><small>Open vragen worden automatisch geschat op belangrijke woorden. Kijk zelf ook even naar het voorbeeldantwoord.</small>';
+  s.className="show";
+  s.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+/* ---------- Thema ---------- */
+var themeBtn=document.getElementById("themeBtn");
+function setTheme(t){document.documentElement.setAttribute("data-theme",t);themeBtn.textContent=t==="dark"?"☀️":"🌙";}
+var saved=null;try{saved=localStorage.getItem("h4licht_theme");}catch(e){}
+setTheme(saved||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+if(window.matchMedia){matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(e){var s=null;try{s=localStorage.getItem("h4licht_theme");}catch(x){} if(!s)setTheme(e.matches?"dark":"light");});}
+themeBtn.addEventListener("click",function(){
+  var t=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";
+  setTheme(t);try{localStorage.setItem("h4licht_theme",t);}catch(e){}
+});
+
+document.getElementById("checkBtn").addEventListener("click",check);
+document.getElementById("newBtn").addEventListener("click",render);
+render();
+</script>
+</body>
+</html>
