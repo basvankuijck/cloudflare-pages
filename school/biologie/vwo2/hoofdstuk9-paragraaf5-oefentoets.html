@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oefentoets Biologie VWO 2 - Hoofdstuk 9 §9.5 Transport van stoffen</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--tx:#1d2433;--mu:#5b6578;--bd:#d9deea;--ac:#2563eb;--acx:#fff;--ok:#16a34a;--okb:#dcfce7;--no:#dc2626;--nob:#fee2e2;--mo:#eef3ff;--sh:0 2px 10px rgba(20,30,60,.07)}
+:root[data-theme=dark]{--bg:#0f141f;--card:#182030;--tx:#e8ecf5;--mu:#9aa6bd;--bd:#2c3750;--ac:#6ea0ff;--acx:#0b1020;--ok:#4ade80;--okb:#12341f;--no:#f87171;--nob:#3b1818;--mo:#1b2640;--sh:none}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header,main{max-width:820px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:.2em 0}
+.sub{color:var(--mu);margin:0 0 .6em}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:9px 14px}
+button.p{background:var(--ac);color:var(--acx);border-color:var(--ac);font-weight:600}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.q{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:14px 0;box-shadow:var(--sh)}
+.q h2{font-size:1rem;margin:0 0 8px;color:var(--mu);font-weight:600}
+.tag{display:inline-block;font-size:.75rem;padding:1px 8px;border-radius:99px;background:var(--mo);color:var(--ac);margin-left:6px}
+.q p.t{margin:0 0 10px;font-weight:500}
+.q p.t b.v{color:var(--ac)}
+label.o{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border:1px solid var(--bd);border-radius:10px;margin:6px 0;cursor:pointer}
+label.o input{margin-top:4px}
+label.o.ok{background:var(--okb);border-color:var(--ok)}
+label.o.no{background:var(--nob);border-color:var(--no)}
+textarea{width:100%;min-height:96px;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);resize:vertical}
+.fb{margin-top:10px;padding:11px 13px;border-radius:10px;background:var(--mo);display:none}
+.fb.show{display:block}
+.fb ul{margin:6px 0 6px 0;padding-left:0;list-style:none}
+.fb li{margin:4px 0}
+.fb li label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.res{font-weight:700;margin-bottom:4px}
+.res.ok{color:var(--ok)}.res.no{color:var(--no)}
+#score{display:none;background:var(--card);border:2px solid var(--ac);border-radius:14px;padding:14px;margin:14px 0}
+#score.show{display:block}
+.act{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 35%);padding:18px 0 12px;display:flex;gap:8px;flex-wrap:wrap}
+.act button{flex:1 1 150px}
+@media(max-width:480px){body{font-size:15.5px}header,main{padding:12px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar" style="justify-content:space-between">
+    <h1>Oefentoets Biologie</h1>
+    <button id="themeBtn" type="button" aria-label="Wissel tussen licht en donker">Donker</button>
+  </div>
+  <p class="sub">VWO 2 &middot; Hoofdstuk 9 Hart en bloedvaten &middot; §9.5 Transport van stoffen. 10 vragen: 5 meerkeuze en 5 open. Maak alles en klik onderaan op Controleer.</p>
+</header>
+<main>
+  <div id="score" role="status"></div>
+  <form id="quiz" onsubmit="return false"></form>
+  <div class="act">
+    <button class="p" id="checkBtn" type="button">Controleer</button>
+    <button id="newBtn" type="button">Nieuwe vragen</button>
+  </div>
+</main>
+
+<script>
+/* Vraagpool. MC: eerste optie in o[] is het juiste antwoord (volgorde wordt geschud). Open: m = modelantwoord, k = kernpunten. */
+var MC=[
+{v:"Verklaar",q:"Tijdens een voetbaltraining komt de lymfe in je benen sneller op gang. Wat is de beste verklaring?",o:["Bewegende spieren drukken de lymfevaten samen en kleppen laten de lymfe maar één kant op stromen.","Het hart pompt de lymfe harder rond omdat je sneller ademt.","De lymfevaten zetten uit en zuigen daardoor lymfe aan.","Lymfeknopen produceren extra lymfe zodra je zweet."],e:"Lymfe heeft geen eigen pomp. Spieren knijpen de vaten samen en kleppen zorgen voor één richting."},
+{v:"Beoordeel",q:"Een klasgenoot zegt: 'Lymfe wordt net als bloed door het hart rondgepompt.' Welke reactie is juist?",o:["Onjuist: het lymfevatenstelsel heeft geen pomp, lymfe stroomt langzaam dankzij spieren en kleppen.","Juist: het hart pompt lymfe en bloed tegelijk rond.","Onjuist: lymfe stroomt helemaal niet, ze staat stil in de knopen.","Juist: lymfe wordt rondgepompt door de lymfeknopen."],e:"Geen pomp bij lymfe: spieren die de vaten samendrukken en kleppen zorgen voor transport."},
+{v:"Verklaar",q:"Je hebt een ontstoken keel en je voelt dikke, pijnlijke knobbels in je hals. Wat is de beste verklaring?",o:["In de lymfeknopen maken veel witte bloedcellen de ziekteverwekkers onschadelijk, daardoor zwellen ze op.","De lymfeknopen slaan ijzer op en raken daardoor overvol.","De hals-lymfeknopen maken gal aan om de bacteriën te verteren.","Het bloed stolt in de hals zodat de ziekteverwekkers vast komen te zitten."],e:"Lymfeknopen bevatten veel witte bloedcellen die ziekteverwekkers onschadelijk maken; bij een infectie zijn ze extra actief."},
+{v:"Vergelijk",q:"Vergelijk bloedplasma, weefselvloeistof en lymfe. Welke bewering klopt?",o:["Weefselvloeistof ontstaat uit bloedplasma; het deel dat een lymfevat in gaat heet lymfe.","Lymfe ontstaat in de cellen en gaat daarna via het haarvat naar de weefselvloeistof.","Bloedplasma ontstaat uit lymfe die de lymfeknopen uitkomt.","Weefselvloeistof en lymfe zijn dezelfde vloeistof als bloed, inclusief alle rode bloedcellen."],e:"Plasma lekt uit het haarvat = weefselvloeistof. Een klein deel gaat een lymfevat in = lymfe."},
+{v:"Verklaar",q:"Na een lange vliegreis zijn Finns enkels dik. Wat is de beste verklaring?",o:["Door het lange stilzitten drukken de spieren de lymfevaten niet samen, dus vocht uit de weefsels wordt slecht afgevoerd.","De nieren maken in het vliegtuig te veel urine aan.","De lever maakt tijdens het vliegen te veel bloedeiwitten.","De kleppen in de lymfevaten sluiten permanent door de luchtdruk."],e:"Zonder spierbewegingen stroomt lymfe nauwelijks, vocht hoopt zich op."},
+{v:"Analyseer",q:"Een glucosemolecuul wordt in de dunne darm opgenomen in het bloed. Wat is de eerste halte van het bloed daarna?",o:["De lever, via de poortader.","Het hart, via de grote lichaamsslagader.","De nieren, via de nierslagader.","De longen, via de longader."],e:"Via de poortader komt het bloed met opgenomen stoffen uit de darm direct in de lever."},
+{v:"Verklaar",q:"Waarom is het handig dat bloed uit de darm eerst door de lever gaat voordat het in de rest van het lichaam komt?",o:["De lever kan schadelijke stoffen onschadelijk maken en de samenstelling van het bloed constant houden voordat het verder gaat.","De lever warmt het bloed op zodat de darm niet afkoelt.","Zo hoeft het hart minder hard te pompen.","In de lever worden alle voedingsstoffen verbrand zodat er niets overblijft."],e:"De lever houdt het bloed gezond en constant: giftige stoffen als alcohol worden onschadelijk gemaakt."},
+{v:"Verklaar",q:"Iemand neemt via voeding veel te veel ijzer en vitaminen binnen. Wat doet de lever hiermee?",o:["Hij slaat het teveel op.","Hij zet het om in gal en voert het af via de nieren.","Hij laat het ongehinderd door het bloed stromen.","Hij breekt het af tot koolstofdioxide."],e:"Te veel ijzer of vitaminen: de lever slaat ze op. Bij tekort maakt hij juist stoffen aan."},
+{v:"Verklaar",q:"Waarom is ontlasting bruin?",o:["Een gele stof uit de afbraak van oude rode bloedcellen komt via de gal in de darm.","Doordat gal veel ijzer bevat dat bruin kleurt.","Door urine die in de darm terechtkomt.","Doordat de nieren bruine afvalstoffen via de darm afvoeren."],e:"De lever breekt oude rode bloedcellen af; de gele stof gaat via de gal naar de darm en kleurt de ontlasting bruin."},
+{v:"Analyseer",q:"Iemand drinkt jarenlang veel alcohol. Waarom loopt juist de lever extra risico op schade?",o:["De lever maakt alcohol onschadelijk en wordt daardoor zelf zwaar belast.","De lever scheidt alcohol uit met de urine en raakt verstopt.","Alcohol komt als enige stof niet via de poortader maar via de lymfe bij de lever.","De lever slaat alcohol op, net als ijzer, tot hij vol is."],e:"Giftige stoffen als alcohol en drugs maakt de lever onschadelijk. Bij veel alcohol is dat zware, voortdurende belasting."},
+{v:"Verklaar",q:"Het bloed dat de lever verlaat is warm. Wat is hiervoor de beste verklaring?",o:["De lever is zeer actief: hij gebruikt 20% van de zuurstof en levert in rust ruim 25% van de lichaamswarmte.","De lever is een spier die door sporten warm wordt.","De lever verwarmt het bloed met de warmte van de gal.","Alleen de zon verwarmt het bloed via de huid."],e:"Veel stofwisseling in de lever kost zuurstof en levert veel warmte."},
+{v:"Verklaar",q:"Na een gezellige avond drinkt Finn veel water. Wat doen de nieren hierna?",o:["Ze halen het extra water uit het bloed, er ontstaat meer urine.","Ze bewaren al het extra water zodat je minder hoeft te drinken.","Ze maken juist minder urine zodat het bloed verdunt.","Ze sturen het extra water via de lymfevaten terug naar de darm."],e:"Nieren houden de waterhuishouding op peil: bij veel drinken halen ze extra water eruit."},
+{v:"Beoordeel",q:"Welke uitspraak over zout in je lichaam is het best te verdedigen?",o:["Je hebt maar een klein beetje zout nodig, te veel is schadelijk; de nieren houden de zouthuishouding op peil.","Hoe meer zout, hoe gezonder, de nieren breken het toch af.","Zout is altijd schadelijk en moet je volledig vermijden.","De lever regelt de zouthuishouding, de nieren doen dat niet."],e:"De nieren houden de zout- en waterhuishouding op peil. Je hebt een klein beetje zout nodig."},
+{v:"Analyseer",q:"Per minuut stroomt ruim 1 liter bloed door de nieren, per dag maak je ongeveer 1,5 liter urine. Wat kun je hieruit afleiden?",o:["Er stroomt veel meer vloeistof langs de nieren dan er als urine uitkomt, dus het grootste deel blijft in het lichaam.","Alle vloeistof die door de nieren stroomt verlaat als urine het lichaam.","De nieren maken elke minuut 1 liter urine.","De nieren gebruiken het bloed op en de lever maakt nieuw bloed."],e:"Ruim 1 liter per minuut is ongeveer 1500 liter per dag, tegenover 1,5 liter urine."},
+{v:"Voorspel",q:"Door een niersteen blokkeert de linkerurineleider. Wat is het meest waarschijnlijke gevolg?",o:["Urine uit de linkernier kan niet naar de blaas; de rechternier en de rechterurineleider werken gewoon door.","Alle urine van het lichaam kan niet meer naar de blaas.","Het bloed stroomt niet meer door de linkernier omdat de nierslagader dichtgaat.","De urine stroomt terug naar de lever."],e:"Elke nier heeft een eigen urineleider. Route: nier, urineleider, blaas, plasbuis."},
+{v:"Vergelijk",q:"Vergelijk het bloed in de nierslagader met het bloed in de nierader. Welke bewering is het meest waarschijnlijk juist?",o:["Het bloed in de nierader bevat minder afvalstoffen en minder overtollig water/zout dan dat in de nierslagader.","Het bloed in de nierader bevat meer afvalstoffen dan het bloed in de nierslagader.","Beide bloedvaten bevatten precies hetzelfde bloed.","De nierader voert urine af naar de blaas."],e:"De nieren filteren het bloed: de slagader voert aan, de ader voert gezuiverd bloed af."},
+{v:"Analyseer",q:"Welke combinatie in het grote overzicht van stoffen in en uit het lichaam klopt?",o:["Ademhaling: zuurstof erin, koolstofdioxide eruit. Vertering: voedingsstoffen erin, ontlasting eruit. Uitscheiding: afvalstoffen eruit met urine.","Ademhaling: voedingsstoffen erin. Vertering: urine eruit. Uitscheiding: zuurstof erin.","Ademhaling: ontlasting eruit. Vertering: koolstofdioxide eruit. Uitscheiding: gal erin.","Ademhaling: urine eruit. Vertering: zuurstof erin. Uitscheiding: voedingsstoffen erin."],e:"Het bloed verbindt ademhaling, vertering en uitscheiding met alle weefsels."},
+{v:"Analyseer",q:"Tijdens een sprint maken spiercellen koolstofdioxide. Welke route legt dit stofje het meest waarschijnlijk af?",o:["Spiercel, weefselvloeistof, haarvat, ader, hart, longen, uitademen.","Spiercel, lymfeknoop, lever, nier, urine.","Spiercel, darm, poortader, lever, gal.","Spiercel, urineleider, blaas, plasbuis."],e:"Afvalstoffen gaan dezelfde weg terug: via weefselvloeistof naar het haarvat, daarna via bloed naar de longen."},
+{v:"Voorspel",q:"Bij een operatie in de oksel zijn lymfeknopen verwijderd. Wat verwacht je het meest waarschijnlijk in die arm?",o:["De arm kan opzwellen omdat weefselvloeistof/lymfe minder goed wordt afgevoerd.","De arm krijgt een tekort aan zuurstof omdat de slagader dicht is.","De arm gaat meer urine aanmaken.","De arm stolt niet meer als je je snijdt."],e:"Lymfe wordt afgevoerd via lymfevaten en gezuiverd in knopen. Bij verstoring hoopt vocht zich op."},
+{v:"Vergelijk",q:"Je vergelijkt lymfe voor en na een lymfeknoop. Wat is waarschijnlijk het verschil?",o:["Lymfe in het afvoerende vat bevat minder ziekteverwekkers dan in het aanvoerende vat.","Lymfe in het afvoerende vat bevat meer ziekteverwekkers.","Lymfe in het afvoerende vat is bloed geworden.","Er is geen verschil, de knoop is alleen een kruispunt."],e:"Witte bloedcellen in de lymfeknoop maken ziekteverwekkers onschadelijk: de lymfe wordt gezuiverd."},
+{v:"Bedenk",q:"Je wilt onderzoeken of veel drinken leidt tot meer urine. Welk ontwerp is het best?",o:["Dezelfde proefpersonen drinken op twee dagen 0,5 liter of 2 liter, verder eten en doen ze hetzelfde; je meet steeds de hoeveelheid urine.","Eén persoon drinkt veel en een ander eet veel zout; je kijkt wie het eerst moet plassen.","Je vraagt vrienden wat ze denken dat er gebeurt.","Je meet alleen hoeveel zweet iemand maakt na het sporten."],e:"Goed ontwerp: één variabele veranderen, de rest gelijk houden, urine meten."},
+{v:"Verklaar",q:"Bij een leverziekte blijft een snijwond lang bloeden. Wat is de beste verklaring?",o:["De lever maakt bloedeiwitten zoals stollingseiwitten, er is dus een tekort.","De lever slaat bloed op, dat komt nu vrij.","De nieren filteren te veel stollingseiwitten uit het bloed.","De lymfeknopen verwijderen de bloedplaatjes."],e:"De lever maakt bloedeiwitten aan, waaronder stollingseiwitten."},
+{v:"Beoordeel",q:"Iemand zegt: 'In rust doet de lever bijna niets.' Wat is de beste weerlegging?",o:["Fout: de lever gebruikt 20% van de zuurstof en levert in rust ruim 25% van de lichaamswarmte, dus hij is erg actief.","Juist: de lever werkt alleen na het eten.","Fout: de lever maakt alleen urine, daarom werkt hij altijd.","Juist: de lever heeft alleen een opslagfunctie."],e:"Uit de cijfers blijkt hoe actief de lever is."},
+{v:"Vergelijk",q:"Welk verschil tussen bloedvatenstelsel en lymfevatenstelsel klopt?",o:["Bloed wordt door het hart rondgepompt, lymfe stroomt langzaam zonder pomp en eindigt vlak bij het hart in het bloedvatenstelsel.","Bloed stroomt langzaam zonder pomp en lymfe wordt door het hart rondgepompt.","Alleen het bloedvatenstelsel heeft kleppen.","Lymfevaten vormen een gesloten kring zonder verbinding met het bloedvatenstelsel."],e:"Vlak bij het hart monden twee lymfevaten uit in het bloedvatenstelsel."},
+{v:"Voorspel",q:"Stel dat de kleppen in lymfevaten niet meer goed sluiten. Wat is het meest waarschijnlijke gevolg?",o:["Lymfe stroomt (deels) terug en blijft in de weefsels hangen; het weefsel kan opzwellen.","Lymfe stroomt sneller naar het hart.","Het bloed stroomt terug in de lymfeknopen.","De lever maakt dan automatisch minder gal."],e:"Kleppen zorgen dat lymfe maar één kant op kan."},
+{v:"Verklaar",q:"Finn zweet veel tijdens een warme training en drinkt weinig. Zijn urine is donker en er is weinig. Wat is de beste verklaring?",o:["De nieren houden zoveel mogelijk water vast, dus de urine is geconcentreerd en er is weinig van.","De nieren maken extra urine om het lichaam af te koelen.","De lever scheidt het water uit via de gal.","De lymfeknopen slaan het water op."],e:"Nieren houden de waterhuishouding op peil."}
+];
+var OPEN=[
+{v:"Verklaar",q:"Verklaar stap voor stap (figuur 1) hoe glucose uit het bloed in een spiercel komt en hoe koolstofdioxide van de spiercel weer in het bloed terechtkomt.",m:"Het haarvat brengt glucose vlak bij de cel. Plasma lekt uit het haarvat en wordt weefselvloeistof. De cel neemt glucose op uit de weefselvloeistof en geeft CO2 af aan de weefselvloeistof. Het meeste weefselvloeistof gaat terug het haarvat in en gaat via aders naar het hart.",k:["Haarvat brengt stoffen vlak bij de cel","Plasma lekt uit het haarvat: weefselvloeistof","Cel neemt glucose op en geeft CO2 af aan weefselvloeistof","Meeste vloeistof terug het haarvat in, via aders naar het hart"]},
+{v:"Vergelijk",q:"Vergelijk weefselvloeistof en lymfe: wat is gelijk en wat is anders?",m:"Beide zijn afkomstig uit bloedplasma. Weefselvloeistof bevindt zich tussen de cellen en gaat grotendeels terug het haarvat in. Het kleine deel dat in een lymfevat terechtkomt heet lymfe. Lymfe stroomt daarna door lymfevaten en lymfeknopen naar het hart.",k:["Beide uit plasma ontstaan","Weefselvloeistof zit tussen de cellen","Lymfe is het deel dat in een lymfevat zit","Lymfe wordt langs lymfeknopen naar het hart gebracht"]},
+{v:"Verklaar",q:"Verklaar waarom de lymfe toch de goede kant op stroomt, terwijl het lymfevatenstelsel geen pomp heeft.",m:"Spieren drukken de lymfevaten samen, waardoor de lymfe wordt voortgeduwd. Kleppen in de vaten laten de lymfe maar één kant op stromen, dus terugstromen kan niet. Zo gaat de lymfe naar het hart.",k:["Geen pomp","Spieren drukken lymfevaten samen","Kleppen: één richting","Lymfe gaat naar het hart"]},
+{v:"Beoordeel",q:"Finn heeft een keelontsteking en voelt dikke knobbels in zijn hals. Zijn moeder maakt zich zorgen. Beoordeel of die zorg terecht is en beargumenteer.",m:"Meestal niet terecht: gezwollen knopen laten zien dat de lymfeknopen hun werk doen. Daarin maken veel witte bloedcellen ziekteverwekkers onschadelijk. Bij een infectie zijn ze extra actief en zwellen op. Wel verstandig om naar de huisarts te gaan als het lang duurt of erger wordt.",k:["Zwelling = lymfeknopen actief","Witte bloedcellen maken ziekteverwekkers onschadelijk","Meestal geen reden voor paniek, wel opletten bij langdurige klachten"]},
+{v:"Verklaar",q:"Na een lange autorit of vliegreis zijn je voeten dik. Verklaar dit met behulp van weefselvloeistof en lymfe en bedenk een oplossing.",m:"Uit haarvaten lekt steeds plasma als weefselvloeistof. Een klein deel moet door lymfevaten worden afgevoerd. Zonder beweging drukken spieren de lymfevaten niet samen, dus stroomt lymfe slecht en hoopt vocht zich op. Oplossing: regelmatig bewegen, lopen of de voeten bewegen en de benen omhoog leggen.",k:["Weefselvloeistof ontstaat steeds uit plasma","Lymfe heeft spieren nodig om te stromen","Zonder beweging ophoping","Oplossing: bewegen"]},
+{v:"Ontwerp",q:"Ontwerp een experiment om te onderzoeken of veel water drinken invloed heeft op de hoeveelheid urine. Noem hypothese, wat je verandert, wat je meet en wat gelijk moet blijven.",m:"Hypothese: als je meer drinkt, maak je meer urine. Onafhankelijke variabele: hoeveelheid water (bijv. 0,5 L of 2 L). Meten: hoeveelheid urine in bijvoorbeeld 3 uur. Gelijk houden: dezelfde personen, eten, zout, temperatuur, beweging. Herhaal met meer proefpersonen.",k:["Hypothese","Eén variabele veranderen","Urinevolume meten","Andere factoren gelijk houden","Herhalen / meer proefpersonen"]},
+{v:"Bedenk",q:"Bedenk drie gevolgen als de lever tijdelijk niet meer goed zou werken en leg bij elk gevolg uit welke leverfunctie het betreft.",m:"1) Wonden stollen slecht: de lever maakt stollingseiwitten. 2) Giftige stoffen zoals alcohol blijven in het bloed: de lever maakt ze onschadelijk. 3) Gele stof uit afgebroken rode bloedcellen hoopt zich op / ontlasting wordt licht: gal en afbraak van oude rode bloedcellen. Ook mogelijk: tekort aan voedingsstoffen of ijzer/vitaminen niet opgeslagen.",k:["Stolling / bloedeiwitten","Giftige stoffen blijven in bloed","Afbraak rode bloedcellen / gal","Elk gevolg gekoppeld aan een leverfunctie"]},
+{v:"Beoordeel",q:"Een vriend beweert: 'De lever is het belangrijkste orgaan van je lichaam.' Beoordeel deze stelling met minimaal twee argumenten voor en één argument tegen.",m:"Voor: de lever houdt het bloed gezond en constant, maakt gal, maakt giftige stoffen onschadelijk, maakt bloedeiwitten, slaat ijzer en vitaminen op, levert veel warmte. Tegen: andere organen zijn ook onmisbaar (hart pompt het bloed, longen zorgen voor zuurstof, nieren regelen water en zout); organen werken samen via het bloed, dus je kunt er geen 'belangrijkste' kiezen.",k:["Minimaal twee leverfuncties als argument","Tegenargument: andere organen onmisbaar","Conclusie met afweging"]},
+{v:"Verklaar",q:"Verklaar waarom de lever via de poortader direct bloed uit de darm krijgt en leg uit welk voordeel dit heeft als je bijvoorbeeld alcohol drinkt.",m:"Voedingsstoffen en andere stoffen worden in de darm in het bloed opgenomen. Dat bloed gaat via de poortader eerst naar de lever. Daar worden giftige stoffen als alcohol onschadelijk gemaakt en wordt de samenstelling van het bloed bijgesteld voordat het naar de rest van het lichaam gaat.",k:["Darm, poortader, lever","Lever maakt giftige stoffen onschadelijk","Samenstelling bloed constant voordat het verder gaat"]},
+{v:"Analyseer",q:"Beschrijf en verklaar de route van de gele stof die ontstaat bij de afbraak van een oude rode bloedcel tot hij de ontlasting bruin kleurt.",m:"De lever breekt de oude rode bloedcel af. De gele stof die ontstaat komt in de gal. Gal gaat naar de darm. De gele stof verlaat het lichaam met de ontlasting en kleurt die bruin.",k:["Lever breekt oude rode bloedcellen af","Gele stof komt in de gal","Gal gaat naar de darm","Ontlasting wordt bruin"]},
+{v:"Verklaar",q:"Finn drinkt na een toets twee grote flessen water. Verklaar wat de nieren doen en wat je daarvan merkt. Wat zou er gebeuren als hij een dag niets drinkt?",m:"De nieren houden de waterhuishouding op peil en halen het extra water uit het bloed, dus Finn moet vaker plassen en maakt meer urine. Als hij niets drinkt en veel zweet, houden de nieren meer water vast: minder, meer geconcentreerde urine.",k:["Nieren houden water op peil","Veel drinken: meer urine","Weinig drinken: minder urine, water wordt vastgehouden"]},
+{v:"Beoordeel",q:"Een energiedrankje en een zak chips bevatten veel zout. Beoordeel hoe gezond het is om dat vaak te doen en leg uit welke rol de nieren hierbij hebben.",m:"Je hebt maar een klein beetje zout nodig en te veel is schadelijk. De nieren houden de zout- en waterhuishouding op peil door extra zout uit het bloed te halen. Als je veel zout binnenkrijgt, worden de nieren zwaarder belast. Niet gezond om vaak te doen; af en toe is oké.",k:["Klein beetje zout nodig, te veel is schadelijk","Nieren regelen zout- en waterhuishouding","Oordeel met argument"]},
+{v:"Analyseer",q:"Door de nieren stroomt per minuut ruim 1 liter bloed, terwijl je per dag ongeveer 1,5 liter urine maakt. Reken dit om naar een dag en verklaar wat het verschil betekent.",m:"Ruim 1 liter per minuut is ruim 1440 liter per dag. Urine is slechts ongeveer 1,5 liter. Dus slechts een heel klein deel van de vloeistof die langs de nieren stroomt, wordt urine. Het bloed stroomt dus steeds opnieuw langs en wordt gefilterd; vrijwel alles blijft in het lichaam, de nieren halen er alleen afvalstoffen en overtollig water/zout uit.",k:["Omrekenen: ruim 1400 liter per dag","Vergelijken met 1,5 liter urine","Conclusie: maar klein deel wordt urine","Nieren filteren het bloed"]},
+{v:"Voorspel",q:"Bij nierstenen blokkeert een steen de rechterurineleider. Beschrijf de normale route van urine en voorspel wat er bij de blokkade gebeurt.",m:"Normale route: nier, urineleider, blaas, plasbuis. Bij een blokkade kan de urine uit de rechternier niet naar de blaas. De rechternier raakt volgelopen en dat kan pijn en schade geven. De linkernier en urineleider werken normaal.",k:["Route nier, urineleider, blaas, plasbuis","Urine rechternier kan niet naar blaas","Andere nier blijft werken"]},
+{v:"Vergelijk",q:"Vergelijk de functie van de lever en de nieren: noem twee overeenkomsten en twee verschillen.",m:"Overeenkomsten: beide houden de samenstelling van het bloed gezond en constant; beide krijgen veel bloed aangevoerd en voeren afvalstoffen af. Verschillen: de lever maakt gal, giftige stoffen onschadelijk en bloedeiwitten, slaat ijzer en vitaminen op; de nieren filteren het bloed en maken urine, houden water en zout op peil. De nieren horen bij het uitscheidingsstelsel, de lever niet.",k:["Overeenkomst: bloed constant houden","Overeenkomst: afvalstoffen verwerken","Verschil: gal/opslag/stollingseiwitten bij lever","Verschil: urine/water-zout bij nieren"]},
+{v:"Ontwerp",q:"Ontwerp een schema (in woorden, met pijlen) van de reis van een alcoholmolecuul uit een drankje tot het onschadelijk is gemaakt. Noem alle organen waar het langs komt.",m:"Drankje, maag/darm (opname in bloed), poortader, lever (onschadelijk gemaakt). Eventueel daarna: gezuiverd bloed via de lever naar hart en rest van het lichaam. Restproducten kunnen via nieren in urine worden uitgescheiden.",k:["Darm naar poortader","Lever maakt het onschadelijk","Logische volgorde met pijlen"]},
+{v:"Beoordeel",q:"Een klasgenoot zegt: 'Het lymfevatenstelsel is overbodig, bloedvaten brengen alle stoffen toch al rond.' Beoordeel deze stelling.",m:"Onjuist: een deel van het weefselvloeistof wordt niet door haarvaten teruggenomen, maar door lymfevaten als lymfe teruggebracht naar het hart. Zonder lymfevaten hoopt vocht op in de weefsels. Lymfeknopen zuiveren bovendien de lymfe met witte bloedcellen.",k:["Klein deel weefselvloeistof gaat lymfevat in","Lymfe terug naar het hart","Zuivering in lymfeknopen","Zonder lymfe vochtophoping"]},
+{v:"Analyseer",q:"Finn heeft een ontstoken wond aan zijn voet. In welke lymfeknopen verwacht je zwelling en waarom? Leg uit hoe de lymfe daar komt.",m:"Waarschijnlijk in de liezen. De lymfe uit de wond stroomt door lymfevaten omhoog (spieren en kleppen) en wordt in de lymfeknopen gezuiverd. Die knopen worden extra actief omdat witte bloedcellen de ziekteverwekkers onschadelijk maken.",k:["Liezen","Lymfe stroomt via lymfevaten, spieren en kleppen","Witte bloedcellen in lymfeknoop"]},
+{v:"Vergelijk",q:"Vergelijk de drie wegen waarlangs stoffen in en uit je lichaam gaan (ademhaling, vertering, uitscheiding) en verklaar welke rol de bloedsomloop daarbij speelt.",m:"Ademhaling: zuurstof erin, CO2 eruit. Vertering: voedingsstoffen erin, ontlasting eruit. Uitscheiding: afvalstoffen eruit met de urine. De bloedsomloop verbindt deze: het bloed vervoert alles van en naar de weefsels en organen.",k:["Ademhaling: O2 in, CO2 uit","Vertering: voedingsstoffen in, ontlasting uit","Uitscheiding: afvalstoffen uit via urine","Bloed verbindt alles"]},
+{v:"Bedenk",q:"Bedenk een eenvoudig model (bijvoorbeeld met een slang, kleppen en je handen) dat laat zien hoe lymfe door een lymfevat stroomt. Leg uit welk deel van het model welk deel van het lichaam voorstelt.",m:"Een slang met terugslagkleppen stelt het lymfevat voor, kleppen = kleppen in het vat. Je handen die de slang samenknijpen = spieren die het vat samendrukken. Vloeistof stroomt maar één kant op, zonder pomp. Eventueel: een zeef/spons als lymfeknoop.",k:["Slang = lymfevat","Kleppen","Knijpen = spieren","Eén richting, geen pomp"]},
+{v:"Verklaar",q:"De nieren liggen beschermd tussen de rugspieren en de ribben. Verklaar waarom bescherming van de nieren belangrijk is, aan de hand van wat ze doen.",m:"De nieren filteren per minuut ruim 1 liter bloed en houden de zout- en waterhuishouding op peil. Beschadiging zou het filteren hinderen en kan ernstig bloedverlies of verstoring van de water- en zoutbalans geven. Ribben en rugspieren beschermen dus een belangrijk, bloedrijk orgaan.",k:["Nieren filteren veel bloed","Water- en zouthuishouding","Schade is ernstig","Ligging: ribben en rugspieren beschermen"]},
+{v:"Analyseer",q:"De lever gebruikt 20% van de zuurstof en levert in rust ruim 25% van de lichaamswarmte. Leg het verband tussen deze twee gegevens uit.",m:"Zuurstof wordt in cellen gebruikt om stoffen om te zetten. Als de lever veel stoffen verwerkt (maken, opslaan, afbreken), gebruikt hij veel zuurstof en komt er veel warmte vrij. Hoe actiever, hoe meer zuurstof en warmte.",k:["Veel zuurstofverbruik = veel stofomzetting","Stofomzetting levert warmte","Lever is zeer actief"]},
+{v:"Beoordeel",q:"Een influencer zegt: 'Met een detoxkuur kun je je lever reinigen.' Beoordeel deze claim met argumenten uit de stof.",m:"De lever maakt zelf giftige stoffen onschadelijk en houdt het bloed gezond en constant. Een kuur is dus niet nodig; veel alcohol of drugs belast de lever juist. Een gezonde leefstijl is verstandiger dan een kuur.",k:["Lever zuivert zelf","Giftige stoffen onschadelijk","Conclusie: claim niet overtuigend"]},
+{v:"Bedenk",q:"Bedenk een hypothese en een manier om te onderzoeken of lymfeknopen bij een infectie sterker zwellen dan zonder infectie. Wat zou je meten?",m:"Hypothese: bij een infectie zwellen lymfeknopen meer, omdat de witte bloedcellen actief zijn. Onderzoek: vergelijk mensen met en zonder keelontsteking en meet de grootte van de lymfeknopen in de hals (bijv. met echo). Controlevariabelen: leeftijd, tijdstip.",k:["Hypothese met reden","Vergelijking met/zonder infectie","Meting: grootte lymfeknoop","Controlevariabelen"]},
+{v:"Analyseer",q:"Beschrijf de weg van lymfe door een lymfeknoop (figuur 2) en leg uit wat er onderweg met de lymfe gebeurt.",m:"De lymfe komt via het aanvoerende lymfevat de knoop in. Daar maken witte bloedcellen ziekteverwekkers onschadelijk. De gezuiverde lymfe gaat via het afvoerende lymfevat verder naar het hart. Kleppen zorgen voor één richting.",k:["Aanvoerend vat naar knoop","Witte bloedcellen maken ziekteverwekkers onschadelijk","Afvoerend vat verder","Kleppen: één richting"]},
+{v:"Beoordeel",q:"Een klasgenoot beweert: 'Voedingsstoffen uit de darm gaan rechtstreeks naar het hart.' Beoordeel deze uitspraak en verbeter hem.",m:"Onjuist: bloed uit de darm met voedingsstoffen gaat eerst via de poortader naar de lever. Daar wordt de samenstelling van het bloed bijgesteld en worden giftige stoffen onschadelijk gemaakt. Daarna gaat het bloed verder naar het hart.",k:["Onjuist","Eerst poortader naar lever","Lever past bloed aan / ontgift"]}
+];
+</script>
+<script>
+(function(){
+var root=document.documentElement,btn=document.getElementById('themeBtn');
+function setTheme(t){root.setAttribute('data-theme',t);btn.textContent=t==='dark'?'Licht':'Donker';try{localStorage.setItem('bio-theme',t)}catch(e){}}
+var saved=null;try{saved=localStorage.getItem('bio-theme')}catch(e){}
+var mq=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)');
+setTheme(saved||(mq&&mq.matches?'dark':'light'));
+if(mq&&mq.addEventListener)mq.addEventListener('change',function(e){var s=null;try{s=localStorage.getItem('bio-theme')}catch(x){}if(!s)setTheme(e.matches?'dark':'light')});
+btn.onclick=function(){setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark')};
+
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+var form=document.getElementById('quiz'),score=document.getElementById('score'),set=[],checked=false;
+
+function build(){
+  checked=false;score.className='';score.innerHTML='';
+  var m=shuf(MC).slice(0,5).map(function(x){return{t:'mc',d:x,opts:shuf(x.o.map(function(txt,i){return{txt:txt,ok:i===0}}))}});
+  var o=shuf(OPEN).slice(0,5).map(function(x){return{t:'open',d:x}});
+  set=shuf(m.concat(o));
+  var h='';
+  set.forEach(function(it,n){
+    var d=it.d;
+    h+='<section class="q" id="q'+n+'"><h2>Vraag '+(n+1)+'<span class="tag">'+(it.t==='mc'?'meerkeuze':'open')+'</span></h2>';
+    h+='<p class="t"><b class="v">'+esc(d.v)+':</b> '+esc(d.q.replace(/^\s+/,''))+'</p>';
+    if(it.t==='mc'){
+      it.opts.forEach(function(op,i){h+='<label class="o"><input type="radio" name="r'+n+'" value="'+i+'"><span>'+esc(op.txt)+'</span></label>'});
+    }else{
+      h+='<textarea id="a'+n+'" placeholder="Typ hier je antwoord..." aria-label="Antwoord vraag '+(n+1)+'"></textarea>';
+    }
+    h+='<div class="fb" id="f'+n+'"></div></section>';
+  });
+  form.innerHTML=h;
+  window.scrollTo(0,0);
+}
+
+function check(){
+  if(checked)return;checked=true;
+  var right=0,mcTot=0;
+  set.forEach(function(it,n){
+    var fb=document.getElementById('f'+n),d=it.d,h='';
+    if(it.t==='mc'){
+      mcTot++;
+      var labs=form.querySelectorAll('#q'+n+' label.o'),sel=form.querySelector('input[name=r'+n+']:checked');
+      var picked=sel?+sel.value:-1;
+      labs.forEach(function(l,i){var inp=l.querySelector('input');inp.disabled=true;
+        if(it.opts[i].ok)l.classList.add('ok');else if(i===picked)l.classList.add('no')});
+      var good=picked>-1&&it.opts[picked].ok;if(good)right++;
+      h='<div class="res '+(good?'ok':'no')+'">'+(good?'Goed!':(picked<0?'Niet beantwoord.':'Helaas, niet juist.'))+'</div><div>'+esc(d.e)+'</div>';
+    }else{
+      document.getElementById('a'+n).readOnly=true;
+      h='<div class="res">Modelantwoord</div><div>'+esc(d.m)+'</div><div style="margin-top:8px"><b>Kernpunten</b> (vink aan wat jij had):</div><ul>';
+      d.k.forEach(function(k){h+='<li><label><input type="checkbox" class="kp"> <span>'+esc(k)+'</span></label></li>'});
+      h+='</ul>';
+    }
+    fb.innerHTML=h;fb.className='fb show';
+  });
+  score.innerHTML='<div class="res">Meerkeuze: '+right+' van '+mcTot+' goed.</div><div id="kpTxt"></div><div style="color:var(--mu);font-size:.9rem;margin-top:4px">Lees bij de open vragen het modelantwoord en vink de kernpunten aan die jij genoemd hebt.</div>';
+  score.className='show';
+  var upd=function(){var all=form.querySelectorAll('.kp'),on=form.querySelectorAll('.kp:checked');document.getElementById('kpTxt').textContent='Open vragen: '+on.length+' van '+all.length+' kernpunten aangevinkt.'};
+  form.querySelectorAll('.kp').forEach(function(c){c.onchange=upd});upd();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('checkBtn').onclick=check;
+document.getElementById('newBtn').onclick=build;
+build();
+})();
+</script>
+</body>
+</html>
