@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geschiedenis H2 par. 2.1 De Renaissance – oefentoets</title>
+<style>
+:root{
+  --bg:#f4f6fb; --card:#ffffff; --text:#1c2333; --muted:#5a6479; --border:#d5dbe8;
+  --accent:#2f5bd8; --accent-text:#ffffff; --good:#1b7a3d; --good-bg:#e0f4e6;
+  --bad:#b3261e; --bad-bg:#fde8e6; --model-bg:#eef2ff;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141f; --card:#1a2030; --text:#e8ecf5; --muted:#a2adc4; --border:#323b52;
+    --accent:#7b9bff; --accent-text:#0d1220; --good:#6fd392; --good-bg:#16301f;
+    --bad:#ff8f86; --bad-bg:#3a1a18; --model-bg:#1f2742;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141f; --card:#1a2030; --text:#e8ecf5; --muted:#a2adc4; --border:#323b52;
+  --accent:#7b9bff; --accent-text:#0d1220; --good:#6fd392; --good-bg:#16301f;
+  --bad:#ff8f86; --bad-bg:#3a1a18; --model-bg:#1f2742;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px 14px 48px}
+header{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
+h1{font-size:1.5rem;line-height:1.25;margin:8px 0 6px}
+.instr{color:var(--muted);margin:0 0 18px}
+button{font:inherit;cursor:pointer;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);min-height:48px;padding:10px 18px}
+button.primary{background:var(--accent);color:var(--accent-text);border-color:var(--accent);font-weight:600}
+button:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible,textarea:focus-visible,input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+#theme{flex:none;min-width:48px;padding:10px 14px}
+.q{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin:0 0 14px}
+.q.ok{border-color:var(--good)} .q.no{border-color:var(--bad)}
+.qnum{font-size:.85rem;color:var(--muted);margin:0 0 4px;font-weight:600}
+.qtext{margin:0 0 12px;font-weight:600}
+.opt{display:block;position:relative;margin:0 0 8px}
+.opt input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;left:0;top:0}
+.opt span{display:block;padding:13px 14px;min-height:48px;border:1px solid var(--border);border-radius:12px;background:var(--bg)}
+.opt input:checked+span{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.opt.right span{background:var(--good-bg);border-color:var(--good)}
+.opt.wrong span{background:var(--bad-bg);border-color:var(--bad)}
+textarea{width:100%;min-height:120px;padding:12px;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:12px;resize:vertical}
+.verdict{margin:10px 0 0;font-weight:600}
+.verdict.good{color:var(--good)} .verdict.bad{color:var(--bad)}
+.model{margin-top:12px;padding:12px 14px;background:var(--model-bg);border-radius:12px;border:1px solid var(--border)}
+.model b{display:block;margin-bottom:4px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.actions button{flex:1 1 200px}
+#score{margin-top:16px;font-weight:600}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <h1>Geschiedenis H2 par. 2.1 De Renaissance – oefentoets</h1>
+  </div>
+  <button id="theme" type="button" aria-label="Wissel tussen licht en donker">🌓</button>
+</header>
+<p class="instr">Beantwoord alle tien vragen en druk onderaan op “Controleer”.</p>
+<form id="toets" onsubmit="return false"></form>
+<div class="actions">
+  <button id="check" class="primary" type="button">Controleer</button>
+  <button id="again" type="button">Nieuwe vragen</button>
+</div>
+<div id="score" role="status" aria-live="polite"></div>
+</main>
+
+<script>
+// ===== VRAGENBANK =====
+// type "mc": q = vraag, o = vier opties, a = index van goede antwoord
+// type "open": q = vraag, m = modelantwoord
+var BANK = [
+// ---------- MULTIPLE CHOICE ----------
+{t:"mc",q:"Verklaar waarom de Renaissance juist in Italië begon. Welke verklaring past het best?",o:["Rijke stadstaten gaven veel geld uit aan gebouwen en kunst, dus er was veel werk voor kunstenaars.","In Italië was de boekdrukkunst eerder uitgevonden dan in andere landen.","De Italiaanse steden werden bestuurd door kloosters die kunst stimuleerden.","Italië had als enige land contact met de Grieken en Romeinen."],a:0},
+{t:"mc",q:"Welk van deze kenmerken hoort NIET bij renaissancekunst?",o:["Het uitbeelden van een idee zonder levensechte figuren","Juiste verhoudingen tussen lichaamsdelen","Veel details","Diepte door perspectief"],a:0},
+{t:"mc",q:"Vergelijk het mensbeeld van de Middeleeuwen met dat van het humanisme. Wat is het belangrijkste verschil?",o:["Middeleeuwen: je hoort bij een groep; humanisme: ieder mens is een uniek individu.","Middeleeuwen: het leven op aarde is waardevol; humanisme: alleen het hiernamaals telt.","Middeleeuwen: mensen streven naar roem; humanisme: mensen vermijden macht.","Middeleeuwen: geloof is onbelangrijk; humanisme: geloof is het enige dat telt."],a:0},
+{t:"mc",q:"Welke uitspraak van een Italiaanse koopman uit 1480 past het best bij het humanisme?",o:["“Ik gebruik mijn talenten om rijk en beroemd te worden en help zo mijn stad vooruit.”","“Ik leef zo bescheiden mogelijk, want alleen het hiernamaals telt.”","“Ik doe wat mijn gilde zegt, een eigen mening heb ik niet nodig.”","“Ik ga in een klooster wonen en geef al mijn geld weg.”"],a:0},
+{t:"mc",q:"Welke gedachte paste bij het Middeleeuwse denken?",o:["Het leven op aarde is vooral een voorbereiding op het hiernamaals.","Elk mens moet zijn eigen talenten ontwikkelen om te schitteren.","Het aardse leven is het belangrijkste dat een mens heeft.","Je moet niet geloven wat de kerk zegt, maar alles zelf onderzoeken."],a:0},
+{t:"mc",q:"Welke gebeurtenis zorgde er vooral voor dat de ideeën van Erasmus snel door Europa verspreid werden?",o:["De boekdrukkunst, waardoor boeken sneller en goedkoper werden","De bouw van nieuwe kathedralen in Italië","De terugkeer van schilders uit Italië","De sluiting van de kloosters"],a:0},
+{t:"mc",q:"Wie of wat werd bespot in Lof der zotheid (1511)?",o:["Hebzuchtige, domme en verwaande priesters en monniken","Rijke Italiaanse kooplieden en hun paleizen","Schilders die de Oudheid na-aapten","De uitvinders van de boekdrukkunst"],a:0},
+{t:"mc",q:"In welke eeuw kwam de Renaissance in Noordwest-Europa op gang?",o:["De 16e eeuw","De 13e eeuw","De 14e eeuw","De 18e eeuw"],a:0},
+{t:"mc",q:"Waarom is Jan van Scorel belangrijk voor de verspreiding van de Renaissance?",o:["Hij leerde de nieuwe stijl in Italië en nam die mee naar het noorden.","Hij vertaalde het Nieuwe Testament opnieuw.","Hij ontdekte nieuwe zeeroutes naar Azië.","Hij bouwde de eerste drukpers in de Nederlanden."],a:0},
+{t:"mc",q:"Welke ontwikkeling maakte dat beeldhouwers en schilders het menselijk lichaam levensechter konden uitbeelden?",o:["Meer medische kennis van het lichaam","Strengere regels van de kerk","Het gebruik van goedkopere verf","De komst van de boekdrukkunst"],a:0},
+{t:"mc",q:"Wat was het doel van humanisten bij het bestuderen van Griekse en Romeinse teksten?",o:["De oorspronkelijke teksten lezen en vertalen zonder ze christelijk te verdraaien","De teksten vernietigen omdat ze niet christelijk waren","De teksten alleen gebruiken om preken te schrijven","De teksten geheimhouden voor gewone mensen"],a:0},
+{t:"mc",q:"Beoordeel de stelling “Humanisten wilden af van het geloof”. Welke reactie klopt met de stof?",o:["Dat klopt niet: het geloof bleef belangrijk, maar genieten van het leven mocht ook.","Dat klopt: humanisten verboden het geloof in hun steden.","Dat klopt: Erasmus schreef alleen maar tegen het christendom.","Dat klopt: humanisten geloofden alleen in de goden van de Romeinen."],a:0},
+{t:"mc",q:"In welke jaren leefde Desiderius Erasmus?",o:["1466-1536","1366-1436","1511-1580","1566-1636"],a:0},
+{t:"mc",q:"Welke stad was een rijke Italiaanse stadstaat in de tijd van de Renaissance?",o:["Florence","Parijs","Londen","Wenen"],a:0},
+{t:"mc",q:"Verklaar waarom het humanisme goed paste bij de rijke Italiaanse burgers.",o:["Zij bestuurden hun stad zelf en wilden hun talenten gebruiken voor roem, rijkdom en hun stad.","Zij waren bang voor het hiernamaals en leefden daarom zo sober mogelijk.","Zij werden bestuurd door de paus en moesten gehoorzamen.","Zij hadden geen geld en wilden daarom kunst maken."],a:0},
+{t:"mc",q:"Welk standpunt over opvoeding verdedigde Erasmus?",o:["Ook meisjes moesten onderwijs krijgen.","Alleen kinderen van edelen moesten leren lezen.","Kinderen moesten vooral leren gehoorzamen aan de pastoor.","Onderwijs moest alleen in het Grieks gegeven worden."],a:0},
+{t:"mc",q:"Welk gevolg hadden de ontdekkingsreizen vanaf ongeveer 1500 voor het denken van mensen?",o:["Mensen gingen zelfstandiger nadenken, ook over het geloof.","Mensen gingen meer geloven wat priesters zeiden.","Mensen verloren interesse in boeken.","Mensen stopten met het bestuderen van de Oudheid."],a:0},
+{t:"mc",q:"Wat gaf Italiaanse kunstenaars concreet inspiratie en voorbeelden uit de Oudheid?",o:["Ruïnes en beelden die overal in Italië te vinden waren","Schilderijen van Middeleeuwse monniken","Boeken uit Noordwest-Europa","Tekeningen van ontdekkingsreizigers"],a:0},
+{t:"mc",q:"Wat bedoelen we met de term “Renaissance”?",o:["De kunst, cultuur en levensstijl van de Grieken en Romeinen komen opnieuw tot leven.","De Middeleeuwse kunst wordt nog stenger en religieuzer.","Het geloof verdwijnt uit Europa.","Nieuwe werelddelen worden ontdekt."],a:0},
+{t:"mc",q:"Een schilder wil vooral het geloof uitbeelden en let niet op levensechte verhoudingen of diepte. Bij welke periode past dat het best?",o:["De Middeleeuwen","De Renaissance in Italië","De Renaissance in Noordwest-Europa","Het humanisme"],a:0},
+{t:"mc",q:"Welke groepen gaven in Italië veel geld uit aan gebouwen en kunst?",o:["Burgers, vorsten en de paus","Alleen de boeren op het platteland","Alleen kloosterlingen","Buitenlandse handelaren"],a:0},
+{t:"mc",q:"Welke gevolgtrekking kun je maken uit Erasmus’ kritiek op priesters?",o:["Een individu hoefde niet zomaar alles te geloven wat priesters zeiden.","Priesters mochten niet meer preken.","De kerk werd direct afgeschaft.","Alleen monniken mochten de Bijbel lezen."],a:0},
+{t:"mc",q:"Welk werk deed Erasmus dat veel invloed had op het christelijk denken?",o:["Hij vertaalde het Nieuwe Testament opnieuw.","Hij schilderde de Maria Magdalena.","Hij ontwierp de eerste drukpers.","Hij tekende de anatomie van het lichaam."],a:0},
+{t:"mc",q:"Wat is een direct gevolg van de boekdrukkunst voor de verspreiding van kennis?",o:["Boeken werden goedkoper, dus meer mensen konden ze lezen.","Boeken werden zeldzamer en duurder.","Alleen kloosters konden nog boeken maken.","Boeken werden alleen in het Latijn gedrukt."],a:0},
+{t:"mc",q:"Wie staat bekend om zijn studie van de anatomie, waardoor zijn werk levensecht werd?",o:["Leonardo da Vinci","Desiderius Erasmus","Jan van Scorel","Maria Magdalena"],a:0},
+{t:"mc",q:"Hoeveel tijd zat er ongeveer tussen het begin van de Renaissance in Italië en in Noordwest-Europa?",o:["Ongeveer twee eeuwen","Ongeveer tien jaar","Ongeveer vijftig jaar","Ongeveer vijf eeuwen"],a:0},
+{t:"mc",q:"Dorp, gilde en klooster hadden in het Middeleeuwse mensbeeld iets gemeen. Wat?",o:["Het waren groepen waar je bij hoorde en waarin je je plaats had.","Het waren plekken waar nieuwe ideeën werden bedacht.","Het waren de rijkste stadstaten.","Het waren de opdrachtgevers van renaissanceschilders."],a:0},
+{t:"mc",q:"Waarom wordt Maria Magdalena (ca. 1530) van Van Scorel gezien als renaissancewerk, terwijl het onderwerp religieus is?",o:["Het onderwerp is religieus, maar de schilder werkt realistisch met verhoudingen en details.","Het onderwerp is niet religieus maar Grieks.","Het is in Italië geschilderd door een Italiaan.","Het laat geen mens zien maar alleen een symbool."],a:0},
+{t:"mc",q:"Welk motto past bij het humanisme?",o:["Carpe diem: pluk de dag en benut je talenten","Memento mori: bedenk dat je sterft en leef sober","Ora et labora: bid en werk in het klooster","Lex talionis: oog om oog"],a:0},
+// ---------- OPEN ----------
+{t:"open",q:"Verklaar waarom de Renaissance in Italië begon. Noem minstens twee oorzaken.",m:"Italië had rijke stadstaten (zoals Venetië, Florence en Genua) waarvan burgers, vorsten en de paus veel geld uitgaven aan gebouwen en kunst, dus kunstenaars hadden veel werk. Daarnaast stonden er overal ruïnes en beelden uit de Oudheid als voorbeeld en inspiratie. Ook ontstond meer medische kennis van het lichaam, waardoor beelden levensechter werden."},
+{t:"open",q:"Vergelijk de kunst van de Middeleeuwen met die van de Renaissance op minstens twee punten.",m:"In de Middeleeuwen ging het om het idee, het geloof, en niet om levensechte figuren. In de Renaissance is kunst realistisch: juiste verhoudingen, veel details en perspectief (diepte). Renaissancekunstenaars namen de Grieken en Romeinen als voorbeeld en keken goed naar het echte lichaam."},
+{t:"open",q:"Leg uit hoe het werk van Jan van Scorel laat zien dat de Renaissance zich verspreidde naar Noordwest-Europa.",m:"Van Scorel leerde rond 1520 de nieuwe stijl in Italië en nam die mee terug. In zijn Maria Magdalena (ca. 1530) schildert hij een religieus onderwerp realistisch. Zo kwam de renaissancestijl via kunstenaars die naar Italië reisden naar het noorden."},
+{t:"open",q:"Verklaar hoe de rijkdom van de Italiaanse stadstaten leidde tot meer en betere kunst.",m:"Rijke burgers, vorsten en de paus hadden geld en wilden dat laten zien met mooie gebouwen en kunstwerken. Daardoor was er veel werk voor kunstenaars. Zij konden zich ontwikkelen en elkaar overtreffen, waardoor de kunst zich snel verbeterde."},
+{t:"open",q:"Vergelijk het mensbeeld van de Middeleeuwen met dat van het humanisme. Gebruik de begrippen memento mori en carpe diem.",m:"In de Middeleeuwen hoorde je bij een groep (dorp, gilde, klooster) en telde alleen het hiernamaals: memento mori, bedenk dat je sterft. Bij het humanisme is ieder mens een uniek individu en is het leven op aarde waardevol: carpe diem. Je gebruikt je talenten en streeft naar roem, rijkdom en macht, en zet je in voor je stad."},
+{t:"open",q:"Leg uit waarom het humanisme goed paste bij de rijke Italiaanse burgers.",m:"De burgers bestuurden hun stad zelf en waren rijk door hun eigen talent en inzet. Het humanisme zegt dat je je talenten moet gebruiken, mag streven naar roem, rijkdom en macht en je moet inzetten voor je stad. Dat sloot aan bij hun levenshouding en maakte hun succes ook geloofwaardig."},
+{t:"open",q:"Verklaar welke rol de boekdrukkunst speelde bij de verspreiding van het humanisme.",m:"Door de boekdrukkunst werden boeken sneller en goedkoper gemaakt en dus door veel meer mensen gelezen. Werken van Erasmus en andere humanisten konden daardoor snel door heel Europa verspreid worden."},
+{t:"open",q:"Leg uit wat Erasmus met Lof der zotheid (1511) bereikte en wat dit zegt over zijn kijk op het geloof.",m:"Erasmus spotte met hebzuchtige, domme en verwaande priesters en monniken. Hij liet zien dat je niet zomaar alles hoefde te geloven wat priesters zeiden. Hij bleef zelf gelovig, maar vond dat geestelijken zich beter moesten gedragen en dat mensen zelf mochten nadenken."},
+{t:"open",q:"Beoordeel de stelling: “Humanisten keerden zich af van het geloof.” Beargumenteer je antwoord.",m:"De stelling klopt maar half. Humanisten vonden het aardse leven waardevol en mochten genieten, maar het geloof bleef belangrijk. Erasmus vertaalde zelfs het Nieuwe Testament opnieuw en schreef over geloof. Wel bekritiseerden ze priesters en monniken en wilden ze zelf nadenken."},
+{t:"open",q:"Leg uit waarom ruïnes en beelden uit de Oudheid in Italië bijdroegen aan het ontstaan van de Renaissance.",m:"In Italië stonden overal resten van de Romeinse tijd. Kunstenaars en geleerden konden die bestuderen en gebruiken als voorbeeld en inspiratie. Zo kwamen kunst, cultuur en levensstijl van de Oudheid opnieuw tot leven."},
+{t:"open",q:"Verklaar hoe meer medische kennis ervoor zorgde dat beelden en schilderijen levensechter werden.",m:"Door meer kennis van de bouw van het lichaam (anatomie), zoals bij Leonardo da Vinci, konden kunstenaars spieren, botten en verhoudingen juist weergeven. Daardoor zagen figuren er echt uit in plaats van alleen symbolisch."},
+{t:"open",q:"Beargumenteer of Erasmus een typische humanist was. Gebruik minstens twee kenmerken uit de stof.",m:"Ja. Erasmus bestudeerde en vertaalde oorspronkelijke teksten (het Nieuwe Testament opnieuw). Hij schreef over geloof, bestuur en opvoeding, en vond dat ook meisjes onderwijs moesten krijgen. Hij zag mensen als individuen die zelf mochten nadenken en bekritiseerde ondeugdelijke priesters. Tegelijk bleef hij gelovig, net als andere humanisten."},
+{t:"open",q:"Leg uit welk effect de ontdekkingsreizen vanaf ongeveer 1500 hadden op het denken over het geloof.",m:"Door de ontdekkingsreizen leerden mensen nieuwe werelden en andere ideeën kennen. Daardoor gingen ze zelfstandiger nadenken, ook over het geloof, en namen ze minder vanzelfsprekend aan wat de kerk of priesters zeiden."},
+{t:"open",q:"Vergelijk de rol van de groep in de Middeleeuwen met de rol van het individu in het humanisme. Geef een voorbeeld bij elk.",m:"Middeleeuwen: je identiteit kwam uit de groep waar je bij hoorde, bijvoorbeeld je dorp, gilde of klooster. Humanisme: ieder mens is uniek en mag zijn talenten gebruiken, bijvoorbeeld een Italiaanse koopman die roem en rijkdom nastreeft en zich inzet voor zijn stad."},
+{t:"open",q:"Beoordeel wat het belangrijkst was voor het ontstaan van de Renaissance in Italië: het geld van de stadstaten of de voorbeelden uit de Oudheid. Beargumenteer.",m:"Een goed antwoord kiest en onderbouwt. Voorbeeld: geld was het belangrijkst, want zonder opdrachtgevers die betaalden hadden kunstenaars geen werk gehad, ook al stonden er ruïnes. Of: de Oudheid was het belangrijkst, want zonder voorbeelden had er geen wedergeboorte kunnen zijn. Sterk antwoord noemt dat beide samen nodig waren."},
+{t:"open",q:"Verklaar waarom Erasmus’ idee dat ook meisjes onderwijs moesten krijgen past bij het humanisme.",m:"Het humanisme ziet ieder mens als uniek individu met talenten die ontwikkeld moeten worden. Als je talenten wilt gebruiken, heb je onderwijs nodig. Dat geldt dus ook voor meisjes."},
+{t:"open",q:"Leg uit waarom het woord “wedergeboorte” goed past bij de periode van de Renaissance.",m:"De kunst, cultuur en levensstijl van de klassieke Oudheid (Grieken en Romeinen) kwamen opnieuw tot leven. Het ging dus niet om iets totaal nieuws, maar om iets uit het verleden dat opnieuw tot bloei kwam."},
+{t:"open",q:"Analyseer het verband tussen het lezen van oorspronkelijke teksten door humanisten en hun kritiek op priesters en monniken.",m:"Doordat humanisten teksten zelf in de oorspronkelijke vorm lazen, konden ze zelf nagaan wat er stond en zich een eigen mening vormen. Zo zagen ze dat priesters en monniken zich soms niet gedroegen volgens wat ze preekten, en leerden ze mensen kritisch te kijken."},
+{t:"open",q:"Bedenk zelf een modern onderwerp (bijvoorbeeld een voetbalwedstrijd of een pauze op school) en beschrijf hoe een renaissanceschilder dit zou schilderen. Noem drie kenmerken van renaissancekunst.",m:"Voorbeeld: een voetbalwedstrijd. De spelers hebben juiste verhoudingen en echte spieren (realisme en anatomie). Je ziet veel details, zoals rimpels in de shirts en gezichten van het publiek. Het veld loopt naar achteren met perspectief, zodat er diepte is. Een middeleeuwse schilder zou vooral een boodschap of idee laten zien."},
+{t:"open",q:"Bedenk een kort gesprek van minstens vier zinnen tussen een Middeleeuwse monnik en een humanistische Italiaanse koopman over wat belangrijk is in het leven. Laat de verschillen in denken zien.",m:"Voorbeeld. Monnik: “Het leven is kort, memento mori, het gaat om het hiernamaals.” Koopman: “Ik geloof ook, maar het leven op aarde is waardevol: carpe diem. Ik gebruik mijn talenten om rijk te worden en mijn stad te helpen.” Monnik: “Ik hoor bij mijn klooster en volg de regels.” Koopman: “Ik ben een uniek persoon en kies zelf mijn weg.”"},
+{t:"open",q:"Beoordeel of het terecht is dat Maria Magdalena (ca. 1530) van Van Scorel een renaissanceschilderij wordt genoemd, terwijl het onderwerp religieus is. Beargumenteer.",m:"Ja, want de renaissance gaat vooral om de manier van schilderen, niet om het onderwerp. Het werk is realistisch, met juiste verhoudingen en details. Het onderwerp was religieus, wat bij de tijd past, omdat het geloof belangrijk bleef. In de Middeleeuwen zou het meer om het idee en minder om levensechte figuren zijn gegaan."},
+{t:"open",q:"Verklaar waarom de Renaissance in Noordwest-Europa later begon dan in Italië.",m:"De Renaissance ontstond in Italië door rijke stadstaten, veel ruïnes en opdrachtgevers. De nieuwe stijl moest van daaruit verspreid worden, bijvoorbeeld doordat kunstenaars zoals Van Scorel naar Italië reisden, het leerden en meenamen. Dat kostte tijd, dus het kwam pas in de 16e eeuw in het noordwesten."},
+{t:"open",q:"Verklaar waarom Erasmus’ boeken veel mensen bereikten en welk effect dat kon hebben op hun denken.",m:"Door de boekdrukkunst waren boeken sneller en goedkoper en werden ze veel gelezen. Lezers kregen zo kritische ideeën over priesters en geloof te zien en gingen zelfstandiger nadenken."},
+{t:"open",q:"Vergelijk carpe diem en memento mori: bij welke periode hoort welke gedachte en wat zegt dit over hoe mensen naar het leven op aarde keken?",m:"Memento mori hoort bij de Middeleeuwen: bedenk dat je sterft, het hiernamaals is belangrijker dan het leven op aarde. Carpe diem hoort bij het humanisme: pluk de dag, het aardse leven is waardevol, benut je talenten en geniet. Het verschil zit dus in hoeveel waarde men aan het leven op aarde hechtte."},
+{t:"open",q:"Een stad heeft veel Romeinse ruïnes maar is arm. Beoordeel of de Renaissance hier waarschijnlijk zou beginnen. Beargumenteer.",m:"Waarschijnlijk niet. Ruïnes geven inspiratie, maar zonder rijke opdrachtgevers (burgers, vorsten, paus) is er weinig geld voor kunst en hebben kunstenaars weinig werk. In Italië kwam het geld van rijke stadstaten erbij."},
+{t:"open",q:"Leg uit waarom humanisten oorspronkelijke Griekse en Romeinse teksten wilden lezen en wat dat opleverde.",m:"Ze wilden weten wat de schrijvers echt bedoelden, zonder dat de teksten christelijk werden verdraaid. Zo ontdekten ze een nieuwe kijk op de mens en de wereld, waarbij het individu en het aardse leven belangrijk waren."},
+{t:"open",q:"Leg uit waarom ook de paus als opdrachtgever van kunst een rol speelde en wat dit zegt over de verhouding tussen de Renaissance en het geloof.",m:"De paus gaf, net als burgers en vorsten, veel geld uit aan gebouwen en kunst, dus kunstenaars hadden werk. Dat laat zien dat de Renaissance niet tegen het geloof was: religieuze onderwerpen bleven belangrijk, maar werden op een nieuwe, realistische manier uitgebeeld."},
+{t:"open",q:"Analyseer hoe de boekdrukkunst en de ontdekkingsreizen elk bijdroegen aan het zelfstandiger nadenken van mensen.",m:"Door de boekdrukkunst konden veel mensen goedkoop teksten lezen en zelf vergelijken, bijvoorbeeld de kritiek van Erasmus. De ontdekkingsreizen lieten mensen nieuwe werelden en andere ideeën zien, waardoor vanzelfsprekende dingen ter discussie kwamen te staan. Samen leidde dit tot kritischer denken, ook over het geloof."},
+{t:"open",q:"Beoordeel de uitspraak: “In de Middeleeuwen konden schilders gewoon niet goed schilderen, daarom zijn hun figuren niet levensecht.” Beargumenteer.",m:"Dit klopt maar deels niet. In de Middeleeuwen ging het niet om levensechte figuren maar om het idee, het geloof. Schilders hadden andere doelen. Pas in de Renaissance kwamen realisme, juiste verhoudingen en perspectief, mede door meer anatomische kennis en voorbeelden uit de Oudheid."},
+{t:"open",q:"Verklaar hoe de Renaissance, het humanisme en de boekdrukkunst met elkaar samenhangen.",m:"De Renaissance haalde de Oudheid terug, daarbij bestudeerden humanisten de oude teksten en kwam er een nieuwe kijk op de mens. De boekdrukkunst zorgde dat deze ideeën, bijvoorbeeld van Erasmus, snel en goedkoop door Europa verspreid werden. Zo versterkten ze elkaar."}
+];
+
+// ===== LOGICA =====
+var form = document.getElementById('toets');
+var checkBtn = document.getElementById('check');
+var againBtn = document.getElementById('again');
+var scoreEl = document.getElementById('score');
+var current = [];
+var seen = {mc:[], open:[]};
+
+function shuffle(a){
+  a = a.slice();
+  for (var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+function pick(type, n){
+  var all = [];
+  BANK.forEach(function(q,i){ if(q.t===type) all.push(i); });
+  var pool = all.filter(function(i){ return seen[type].indexOf(i) < 0; });
+  if (pool.length < n){ seen[type] = []; pool = all; }
+  var chosen = shuffle(pool).slice(0,n);
+  seen[type] = seen[type].concat(chosen);
+  return chosen;
+}
+function mixOrder(items){
+  // geen drie van hetzelfde type achter elkaar
+  for (var tries=0; tries<200; tries++){
+    var s = shuffle(items), ok = true;
+    for (var i=2;i<s.length;i++){
+      if (BANK[s[i]].t===BANK[s[i-1]].t && BANK[s[i-1]].t===BANK[s[i-2]].t){ ok=false; break; }
+    }
+    if (ok) return s;
+  }
+  return items;
+}
+function esc(s){ var d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+
+function render(){
+  var ids = mixOrder(pick('mc',5).concat(pick('open',5)));
+  current = [];
+  var html = '';
+  ids.forEach(function(id, n){
+    var q = BANK[id], card = '';
+    card += '<section class="q" id="q'+n+'"><p class="qnum">Vraag '+(n+1)+'</p><p class="qtext">'+esc(q.q)+'</p>';
+    if (q.t==='mc'){
+      var order = shuffle([0,1,2,3]);
+      current.push({t:'mc', order:order, a:q.a});
+      order.forEach(function(oi, k){
+        card += '<label class="opt" id="o'+n+'_'+k+'"><input type="radio" name="q'+n+'" value="'+k+'"><span>'+esc(q.o[oi])+'</span></label>';
+      });
+      card += '<p class="verdict" hidden></p>';
+    } else {
+      current.push({t:'open', m:q.m});
+      card += '<textarea name="q'+n+'" aria-label="Jouw antwoord op vraag '+(n+1)+'" placeholder="Typ hier je antwoord"></textarea>';
+      card += '<div class="model" hidden><b>Modelantwoord</b>'+esc(q.m)+'</div>';
+    }
+    card += '</section>';
+    html += card;
+  });
+  form.innerHTML = html;
+  scoreEl.textContent = '';
+  checkBtn.disabled = false;
+  window.scrollTo({top:0});
+}
+
+function check(){
+  var good = 0, mcCount = 0;
+  current.forEach(function(c, n){
+    var sec = document.getElementById('q'+n);
+    if (c.t==='mc'){
+      mcCount++;
+      var picked = form.querySelector('input[name="q'+n+'"]:checked');
+      var correctK = c.order.indexOf(c.a);
+      form.querySelectorAll('input[name="q'+n+'"]').forEach(function(i){ i.disabled = true; });
+      var v = sec.querySelector('.verdict');
+      v.hidden = false;
+      document.getElementById('o'+n+'_'+correctK).classList.add('right');
+      if (picked && +picked.value === correctK){
+        good++; sec.classList.add('ok');
+        v.className = 'verdict good'; v.textContent = 'Goed!';
+      } else {
+        sec.classList.add('no');
+        if (picked) document.getElementById('o'+n+'_'+picked.value).classList.add('wrong');
+        v.className = 'verdict bad';
+        v.textContent = (picked ? 'Fout.' : 'Niet beantwoord.') + ' Het juiste antwoord staat groen gemarkeerd.';
+      }
+    } else {
+      sec.querySelector('.model').hidden = false;
+      sec.querySelector('textarea').readOnly = true;
+    }
+  });
+  scoreEl.textContent = 'Multiple choice: ' + good + ' van ' + mcCount + ' goed. Vergelijk bij de open vragen je eigen antwoord met het modelantwoord.';
+  checkBtn.disabled = true;
+}
+
+checkBtn.addEventListener('click', check);
+againBtn.addEventListener('click', render);
+
+// thema
+var root = document.documentElement;
+try { var saved = localStorage.getItem('toets-thema'); if (saved) root.setAttribute('data-theme', saved); } catch(e){}
+document.getElementById('theme').addEventListener('click', function(){
+  var cur = root.getAttribute('data-theme');
+  if (!cur) cur = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  var next = cur === 'dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme', next);
+  try { localStorage.setItem('toets-thema', next); } catch(e){}
+});
+
+render();
+</script>
+</body>
+</html>
